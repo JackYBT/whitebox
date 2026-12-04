@@ -66,9 +66,9 @@ The fitted SF19 evaluation scales were an explored alternative; game-result tuni
 The release adapts the original update equations to a serial local backend, with a deterministic chain seed and no remote-service dependency:
 
 ```sh
-python3 tools/build.py tune
+python3 tools/build.py tune --out build-tune
 cd fitting/aclean
-python3 spsa.py NEW_CHAIN 32 6+0.06
+SPSA_BIN=../../build-tune/bin python3 spsa.py NEW_CHAIN 32 6+0.06
 ```
 
 This example plays 64 tuning games. Use a new chain name to avoid modifying the archived histories. Only one match runs at a time; each engine uses one thread. Final constants can be baked with `tools/bake.py` after creating the base tree expected by that historical helper. For exact shipped constants use the release component check above.

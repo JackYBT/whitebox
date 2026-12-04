@@ -1,0 +1,115 @@
+{
+  "pass": true,
+  "source": "release payload copied without repository history or build products",
+  "commands": [
+    [
+      "tools/verify_checksums.py"
+    ],
+    [
+      "tools/build.py",
+      "--all",
+      "--jobs",
+      "3"
+    ],
+    [
+      "tools/refold.py"
+    ],
+    [
+      "tools/rebuild_aclean.py"
+    ],
+    [
+      "tools/check_components.py"
+    ],
+    [
+      "tools/fit_smoke.py"
+    ],
+    [
+      "tools/reproduce.py",
+      "--skip-build",
+      "--pairs",
+      "2"
+    ]
+  ],
+  "network_used_for_build_or_match": false,
+  "build": {
+    "arch": "apple-silicon",
+    "jobs": 3,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)",
+    "binaries": {
+      "sf16": "e8f0e08c200e01af35db4a124b4dae6cd42c4f2e886b94e911b6842833a38c3c",
+      "t3254": "17b0f53418c4ac745706e1ebd36c150ef5923fd42720168a4280a1a7d66c64b9",
+      "w5": "471abcf7c969035d82e0f885ac21925000c004dcaa94135ab4102747fa86caf2",
+      "w8": "c1ab1265c2dda3953981caa36120c46f3964b83a028902f4de89bc2b787d314e",
+      "w9": "a5a4969a78f147f3245e33c080569e9ded899d737d83af91418f2a2581b72fbd",
+      "w10": "655ac1bb71cdd10820b4a5a80e00a3db8fed1a10333cd92e76b717f9f1e806d3",
+      "F": "2b447f5342ee756f800ecbee6d8ec9a34cd12203b32da1c50b02e1f4bc834b6b",
+      "aclean": "64fc650feadd778116239e7c30e751656a7a3e48ca861b5adc6d127083d1786a",
+      "pairs-t3254": "4266661b4743426bfbddc53b412cb02240741e197c1d4c2e925a3fb667ea693b",
+      "pairs-w8": "420b0215883afa3e95e08cd72947a50e3b0ca3ddf24c73e9ba79cf14ae772d93",
+      "minimalist": "7ba0d6862522ea2dcb8480a3f7f95dd57ab9aeca0aa676558385e3544e6748b9",
+      "tune": "823cccf102a4f3fa45e54f697f0c01958c987620a02e380ab7bb1bf66467a293",
+      "fastchess": "a8bbda28193f6754c7dc3b7a2db4785fe160bc64a769f98e4b06aa3b8b0d8572",
+      "train_tables_r4": "cc12244cb6ada4c5fde3a71a3f59f80460a3bfb1970efb322e43b09209308361",
+      "fit_pairs": "225dfd25a353c70a6c3d5ebe25600844099c3221d6111a6d071a3e57217d2dce"
+    }
+  },
+  "match": {
+    "purpose": "small-scale reproduction of the F versus T3254 experiment; not an Elo confirmation",
+    "a": "F",
+    "b": "t3254",
+    "tc": "10+0.1",
+    "threads_per_engine": 1,
+    "hash_mib": 16,
+    "nnue": false,
+    "pairs": 2,
+    "games": 4,
+    "plies_validated": 582,
+    "illegal_moves": 0,
+    "W": 2,
+    "D": 1,
+    "L": 1,
+    "opening_offset": 0,
+    "sha_a": "2b447f5342ee756f800ecbee6d8ec9a34cd12203b32da1c50b02e1f4bc834b6b",
+    "sha_b": "17b0f53418c4ac745706e1ebd36c150ef5923fd42720168a4280a1a7d66c64b9",
+    "pgn_sha256": "5b6cbc24f9a44de17229f8c2347c43e40311ab84c177a8f17b99cb8792dee24a",
+    "results": [
+      {
+        "fen": "r1bqkb1r/2pn1pp1/1pn1p2p/p2pP3/3P4/2P2N2/PP1NBPPP/R1BQK2R w KQkq - 2 9",
+        "white": "A",
+        "result": "1-0",
+        "plies": 175,
+        "termination": "normal"
+      },
+      {
+        "fen": "r1bqkb1r/2pn1pp1/1pn1p2p/p2pP3/3P4/2P2N2/PP1NBPPP/R1BQK2R w KQkq - 2 9",
+        "white": "B",
+        "result": "1-0",
+        "plies": 141,
+        "termination": "normal"
+      },
+      {
+        "fen": "r1b1kb1r/p1pq1pp1/1pn1p2p/3pP3/3P2nP/5NP1/PPPB1P2/RN1QKB1R w KQkq - 1 9",
+        "white": "A",
+        "result": "1-0",
+        "plies": 171,
+        "termination": "normal"
+      },
+      {
+        "fen": "r1b1kb1r/p1pq1pp1/1pn1p2p/3pP3/3P2nP/5NP1/PPPB1P2/RN1QKB1R w KQkq - 1 9",
+        "white": "B",
+        "result": "1/2-1/2",
+        "plies": 95,
+        "termination": "normal"
+      }
+    ]
+  },
+  "fit_smoke": {
+    "rows": 1024,
+    "iterations": 2,
+    "w10_fit_dimensions": 34721,
+    "w10_output_bytes": 277784,
+    "pair_scheme": 2,
+    "pass": true,
+    "scope": "fitting pipeline smoke only; not the final trained coefficients"
+  }
+}

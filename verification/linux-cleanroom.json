@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "elapsed_seconds": 387.0951986312866,
+  "commands": [
+    [
+      "tools/build.py",
+      "--all",
+      "--jobs",
+      "4"
+    ],
+    [
+      "tools/refold.py"
+    ],
+    [
+      "tools/check_components.py"
+    ],
+    [
+      "tools/fit_smoke.py"
+    ],
+    [
+      "tools/reproduce.py",
+      "--skip-build",
+      "--pairs",
+      "2"
+    ]
+  ],
+  "stdout": {
+    "tools/build.py": "Built sf16 edbc8fc14ca8eadfbfb8e1f2f2408a2e995d9a5fe674f2e5a8b3f9abe71df204\nBuilt t3254 0e71bd0bdf84697ccdf9750da032eed2710ccd14e3859b15642f8aec6f15ea74\nBuilt w5 0b87d248e5ed6e1857b69683c852483ddc47b7d78c3d210a9b64894832af101a\nBuilt w8 8c7465639a2451d3f5a1f7258b7890b48ff6e3d8730245763be6b984b7034656\nBuilt w9 814a6590ac9fcb5623094a997eff92c537349a1fe8bd85960957df01242e0fbc\nBuilt w10 51e902414616f4197db17ea6029f48ef3a4d737d9151c8b9661d832c17b841b8\nBuilt F 183298182eec5c7b23b19c95dc41b2b76e054bc01962560c04ea48640088923c\nBuilt aclean 97ad7c0933dcb49a686f751710c16df9d2fb5ea0453c7b0df5ba70c615f8e4ef\nBuilt pairs-t3254 d230e4c0d3c7220748670cf998f7bb0a125b8e48a60b5afe0df8d1b1d84219bb\nBuilt pairs-w8 cdb5520dc21d2348e4791260385bcec80a6a48de528f6e8c6793ba884d27684e\nBuilt minimalist ba946b3d7e98046aa2c0109ea7cd52a07552969aa1b0813e25289b9204339683\nBuilt tune f0f4bc6e033a6fe6a9c235eb0ba964a46669381a4fa8670782bd8707c66c9281\n",
+    "tools/refold.py": "{\n  \"check\": \"w10 and F table regeneration\",\n  \"scores\": 18734,\n  \"sha256\": \"cf4766726e7d48ddc503bd5d4740a3b87a2a358c9679c057fcdb8b5d95838adc\",\n  \"pass\": true\n}\n",
+    "tools/check_components.py": "{\n  \"check\": \"F = w10 + w8-fit piece pairs at 70 percent + AClean\",\n  \"source_files_equal\": 62,\n  \"pair_header_sha256\": \"c98206eb71c659ea5623ee3109ad8e66906a440cb1732faf2b5af93dca9482bc\",\n  \"aclean_header_sha256\": \"1df3ab44f994a9c8b8c6bf47985f4523f70875058613d1e5ad187011559d93cd\",\n  \"pass\": true\n}\n",
+    "tools/fit_smoke.py": "{\n  \"rows\": 1024,\n  \"iterations\": 2,\n  \"w10_fit_dimensions\": 34721,\n  \"w10_output_bytes\": 277784,\n  \"pair_scheme\": 2,\n  \"pass\": true,\n  \"scope\": \"fitting pipeline smoke only; not the final trained coefficients\"\n}\n",
+    "tools/reproduce.py": "{\n  \"purpose\": \"small-scale reproduction of the F versus T3254 experiment; not an Elo confirmation\",\n  \"a\": \"F\",\n  \"b\": \"t3254\",\n  \"tc\": \"10+0.1\",\n  \"threads_per_engine\": 1,\n  \"hash_mib\": 16,\n  \"nnue\": false,\n  \"pairs\": 2,\n  \"games\": 4,\n  \"plies_validated\": 619,\n  \"illegal_moves\": 0,\n  \"W\": 2,\n  \"D\": 1,\n  \"L\": 1,\n  \"opening_offset\": 0,\n  \"sha_a\": \"183298182eec5c7b23b19c95dc41b2b76e054bc01962560c04ea48640088923c\",\n  \"sha_b\": \"0e71bd0bdf84697ccdf9750da032eed2710ccd14e3859b15642f8aec6f15ea74\",\n  \"pgn_sha256\": \"65414e89be1f544555d17928faebc758c19aeeefa71780490ad60cd250a7db9c\"\n}\n"
+  },
+  "source_manifest_sha256": "a77443bcea1cd78d10f5da366c6c6b622af77400532e31535f4ef75619a8d549",
+  "source_files": 529,
+  "network_during_commands": false
+}

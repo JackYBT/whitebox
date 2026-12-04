@@ -1,0 +1,1083 @@
+{
+  "pass": true,
+  "verified_release_inputs": 269,
+  "scope": "all engine and dependency source, patches, tables, fixed fitting-smoke data, invoked build/replay tools and reconstruction inputs",
+  "files": [
+    {
+      "path": "tables/w10/sf19_tables.h",
+      "sha256": "cf4766726e7d48ddc503bd5d4740a3b87a2a358c9679c057fcdb8b5d95838adc"
+    },
+    {
+      "path": "tables/F/pairs_table.h",
+      "sha256": "c98206eb71c659ea5623ee3109ad8e66906a440cb1732faf2b5af93dca9482bc"
+    },
+    {
+      "path": "tables/F/sf19_tables.h",
+      "sha256": "cf4766726e7d48ddc503bd5d4740a3b87a2a358c9679c057fcdb8b5d95838adc"
+    },
+    {
+      "path": "tables/F/tp.h",
+      "sha256": "1df3ab44f994a9c8b8c6bf47985f4523f70875058613d1e5ad187011559d93cd"
+    },
+    {
+      "path": "tools/build.py",
+      "sha256": "eed0fbd1c69c8a926a44b5119ba5cd2236820c776d777e3624ddf9d848cbc060"
+    },
+    {
+      "path": "tools/refold.py",
+      "sha256": "225ffca59163f336910ec639704cbfc35da46d4db3ca6f3ec663567f5d838fc9"
+    },
+    {
+      "path": "tools/fit_smoke.py",
+      "sha256": "bca51dc66a6eb58c248f02eb846fcd051a801ed38c41231f22d25c9c3c2ab879"
+    },
+    {
+      "path": "tools/reproduce.py",
+      "sha256": "f3af8a666a8091099ab11d9ab89770893980d3d528a3abe910fb5f585a56379d"
+    },
+    {
+      "path": "tools/check_components.py",
+      "sha256": "91527bef076378a8271ddf8ef1dd907d38bd857c38943440438b4953f45d03d6"
+    },
+    {
+      "path": "fitting/gemini/build_w10_trees.py",
+      "sha256": "29c80d747cd021fec7b7b644cbaaeb65f97b3a1f11330ead881879fccb8fc416"
+    },
+    {
+      "path": "fitting/gemini/build_w9_trees.py",
+      "sha256": "383597e6512172e3f8dcbe8376fabab0ebe84e042d5078850efab0136eaa7b17"
+    },
+    {
+      "path": "fitting/gemini/analysis/train_tables_r4.cpp",
+      "sha256": "4bb587b5c551c059a4f1eb68949eca5ba56676c60568382648b07bc4bcb0890a"
+    },
+    {
+      "path": "fitting/pairs/tools/buckets.h",
+      "sha256": "45b9090c305e96d99aecac9c19baf757cfbbb4621c735ae82ca5d86792a64312"
+    },
+    {
+      "path": "fitting/pairs/tools/fit_pairs.cpp",
+      "sha256": "77aa3e5cbf5e41e9f1ff1b41c0d7e181be0c93b021dcfa69fec77df376b886c1"
+    },
+    {
+      "path": "fitting/aclean/params.json",
+      "sha256": "5da9cd517970602523b29d10d4b9a93d2c5b42e229409d6b7cf31f2737555231"
+    },
+    {
+      "path": "fitting/aclean/tools/apply_tp.py",
+      "sha256": "e19af69caf071f7d44e60711d4d90b9cee9810b7d0bc9af92cbdf5138a993211"
+    },
+    {
+      "path": "fitting/aclean/tools/gen_tp.py",
+      "sha256": "2b1f96dcfaa7d0d215a3e3b25071350f9f483e1d0f3f95255978634c754899ba"
+    },
+    {
+      "path": "fitting/aclean/spsa/AClean.json",
+      "sha256": "192466bfd382c1e61763d14c6051c0f6461f9a66291369bc55f96d6c46198b9c"
+    },
+    {
+      "path": "fitting/stack/tools/pairs.cpp",
+      "sha256": "8b78bf859c67d4f2b8ffe25d4902210fc1649d4525133c19b986f0b7cf71790f"
+    },
+    {
+      "path": "fitting/stack/tools/pairs.h",
+      "sha256": "742614c83625f2c2fd31fd572efd04bbf1b51b75e5a0185db3f7054cd60b715a"
+    },
+    {
+      "path": "fitting/stack/tools/patch_pairs.py",
+      "sha256": "4102636a839fa95b12358d741a51a04c815a2d8f449f2127e383610d508a5978"
+    },
+    {
+      "path": "fitting/stack/tools/pairdump.inc",
+      "sha256": "5767f24a7f24ae958509a3c7a182cb34e2f9ef0e83b34c9eff4e4da56e06c95e"
+    },
+    {
+      "path": "fitting/stack/tools/patch_aclean.py",
+      "sha256": "0a6e17744712db56e076c2ad3d742a49227f1f0f464146c8e59f576ba3a81904"
+    },
+    {
+      "path": "fitting/stack/fits/d1_champ_sc2.h",
+      "sha256": "d1f787a1b98573cd43249e11619046d5d459636ee1411aee5ddcf0d1ebcccfa9"
+    },
+    {
+      "path": "patches/w5-on-sf16.diff",
+      "sha256": "3bfc73ecfd68741b8554045f13d7873102c9bffb2bf519064ffbbc8331316d5f"
+    },
+    {
+      "path": "patches/w8-on-sf16.diff",
+      "sha256": "d9c2c12017cb368d2990ed68b1fbb94513003edc07e174e595bac62fd3618041"
+    },
+    {
+      "path": "patches/w9-on-sf16.diff",
+      "sha256": "e4edc1f2ce47dc5803af264351674ee78952607b55967e93b5a70afbf061e913"
+    },
+    {
+      "path": "patches/AClean-on-T3254.diff",
+      "sha256": "6d7298cfe9c7fb1e56f218330f8b71d63c81f1d241d2188369e2b005879a788e"
+    },
+    {
+      "path": "patches/T3254.diff",
+      "sha256": "021285be05649c6f95ac97723e762589a83e5a3520b4e1e35952b9a3adece59d"
+    },
+    {
+      "path": "patches/pairs-on-T3254.diff",
+      "sha256": "40eadd7cc81aed320d46d6170b5979f5fe8a263303439e5a6551ea8efeda784f"
+    },
+    {
+      "path": "patches/w10-on-sf16.diff",
+      "sha256": "77e5ae5c1c71a0a68564dc8ddd077a5c031931a41bea31872711b3f1fb564f30"
+    },
+    {
+      "path": "patches/minimalist-on-T3254.diff",
+      "sha256": "bdc18e850c54bad42416e3668e1190c2578d4ec105dd5859beb570f1897686c0"
+    },
+    {
+      "path": "patches/pairs-on-w8.diff",
+      "sha256": "7204341a1915ddd96eaae0626fd3ed1cfa29457e562bde41104f5f54ffe1a0e0"
+    },
+    {
+      "path": "patches/F-on-T3254.diff",
+      "sha256": "8e6614f443c682fc986566d04eb4d591e6d18400b186c9645ead4fadc49f3c2d"
+    },
+    {
+      "path": "data/smoke/corpus_d9.bin",
+      "sha256": "773efe06146fd92247d03a70270f2e20f893738e2b02f51a3f5242eff19deb1a"
+    },
+    {
+      "path": "data/smoke/corpus_w3coord.bin",
+      "sha256": "c75c76b990a8d4dc07fde1f03d9637af8649ed57b15385f154bf9d94528cfbd4"
+    },
+    {
+      "path": "data/smoke/corpus_sf19.bin",
+      "sha256": "b389ad30d50ca300fa0a43c0bcdc7d0c077ab1476379858e6b84ef20a7bf8949"
+    },
+    {
+      "path": "data/smoke/corpus_cfeats.bin",
+      "sha256": "776cbaeeeb9569c0c550119e5a703d370c889f1525b681a5cdb456eafc5bc4eb"
+    },
+    {
+      "path": "data/smoke/corpus_champ_dump.bin",
+      "sha256": "a71318ec8c51275c89493fda64c4344b5347882857450526e178a21970d374f3"
+    },
+    {
+      "path": "data/smoke/corpus.fens",
+      "sha256": "b8ea92ba3257cd9e4e0697fa233da1d89e8a127dec9b6a16fec0c40201397114"
+    },
+    {
+      "path": "data/smoke/corpus_sf16.bin",
+      "sha256": "1c193ff89c651f1ad5df2f5261fd41952565120cd78be20750709f7df4c48b73"
+    },
+    {
+      "path": "data/smoke/corpus_meta.tsv",
+      "sha256": "3ac35a7a8e70ab2607db537bc8df502cb2edb24632a7503b00126450f913404e"
+    },
+    {
+      "path": "engine/stockfish16/AUTHORS",
+      "sha256": "ba6bf120e4236fcdb3b2474537fb72fd8a9d10d237d3471ada94eb5c05a99583"
+    },
+    {
+      "path": "engine/stockfish16/src/endgame.h",
+      "sha256": "6ad13e1b483d579dfdf1ed4a3d95271d3164caccb5ed88a70f2db6940c44280b"
+    },
+    {
+      "path": "engine/stockfish16/src/thread.cpp",
+      "sha256": "b4a876aa9ea1ec75981b8982153ceeb348768ea518edfb4e92e50bfdd551d59f"
+    },
+    {
+      "path": "engine/stockfish16/src/psqt.h",
+      "sha256": "4e06fc4593de42214dfe4f99db3fbe0f6b7b717fd8c9a26a59db530a6746cf91"
+    },
+    {
+      "path": "engine/stockfish16/src/timeman.cpp",
+      "sha256": "ec99b77f78d7c08e17d3e979878445dbd2af29575b504f3173df46bb10ee0cff"
+    },
+    {
+      "path": "engine/stockfish16/src/ucioption.cpp",
+      "sha256": "084d61f9d3df142fd4463edefd5497b1aa8932c25ca7945c01792f638e1ee719"
+    },
+    {
+      "path": "engine/stockfish16/src/types.h",
+      "sha256": "753265557bf076f82a673712b2eacdcf469b29960c683fa6bb12480c8e7c69cf"
+    },
+    {
+      "path": "engine/stockfish16/src/misc.cpp",
+      "sha256": "8928065260b74d90e1a728987100a62fc6db1fc558efb82c7cfecfaa2c9f3925"
+    },
+    {
+      "path": "engine/stockfish16/src/tune.h",
+      "sha256": "06fef5e0a6ef6ed514c98cc62b0af2d6623aaa0192a45e29de211ac227e2956e"
+    },
+    {
+      "path": "engine/stockfish16/src/misc.h",
+      "sha256": "dae41b34c19c52ed762f2d3fd0d0da3810a3ef3a59c955976348bfc27adc40e8"
+    },
+    {
+      "path": "engine/stockfish16/src/bitboard.cpp",
+      "sha256": "243487053611235bd809174dce62e9da6e39ead291b8b51a6cd83f8e4c21ef44"
+    },
+    {
+      "path": "engine/stockfish16/src/Makefile",
+      "sha256": "1e9437905846f641e2b7df285eebf2cbda4edd44442fbe65dd381ab2ada18c76"
+    },
+    {
+      "path": "engine/stockfish16/src/material.h",
+      "sha256": "b6b5961b5f8506e7d9dea4da691937de54b13a6a01ac8cf2a39d016666230fdc"
+    },
+    {
+      "path": "engine/stockfish16/src/psqt.cpp",
+      "sha256": "920761c4df831805c5fee168c03176e64bf3650e3ee5b6e65954fd67b9fdec9c"
+    },
+    {
+      "path": "engine/stockfish16/src/benchmark.cpp",
+      "sha256": "e8b2d8f6d665633eedf41a240d79a9d76161c1424b9d64adc6ecd0fbc9fb3f5a"
+    },
+    {
+      "path": "engine/stockfish16/src/movepick.cpp",
+      "sha256": "2426b9dde439dc639cb96250a6081064a25885f7396a3c61ad36216242a92b17"
+    },
+    {
+      "path": "engine/stockfish16/src/bitboard.h",
+      "sha256": "e193886ada3798bb67ee4874d1bdce0a18f17c156a9d91cb12c621a5da18da87"
+    },
+    {
+      "path": "engine/stockfish16/src/tune.cpp",
+      "sha256": "fbde5e9b1956cb7bc2a7112ecc9ea8bd39ecdee400a75553c74b77874aa29c31"
+    },
+    {
+      "path": "engine/stockfish16/src/pawns.h",
+      "sha256": "b07f80a7b55cc59263cb24688c9483516e0c893d5ad6d5a96165d3c570261921"
+    },
+    {
+      "path": "engine/stockfish16/src/bitbase.cpp",
+      "sha256": "cbb96a06fdf261e28642e9d4b6ae8dd7e9e3560650fe8daf1351a0e4ca3d93d3"
+    },
+    {
+      "path": "engine/stockfish16/src/evaluate.cpp",
+      "sha256": "c0c814796c7edba60b59edf040a0a2b39c6bc925adabe78a4019712630782792"
+    },
+    {
+      "path": "engine/stockfish16/src/thread.h",
+      "sha256": "4cc995835abb29712718ec020b0425cee87147b5b483b3455257e4dbc9a486ab"
+    },
+    {
+      "path": "engine/stockfish16/src/movegen.h",
+      "sha256": "e8dad9e10473300dfca1893ab2cfcd6a5e744296bb03ed10e22f0a7d6f26b6f5"
+    },
+    {
+      "path": "engine/stockfish16/src/search.cpp",
+      "sha256": "21b79baa7ce9dabec5b3b9e3854bed9869a1935277247832e550cf395bccd644"
+    },
+    {
+      "path": "engine/stockfish16/src/thread_win32_osx.h",
+      "sha256": "a297576dc275cdfd569d788235fbfcca5fb8288c1f19bd8a35a3b4ef24f7929c"
+    },
+    {
+      "path": "engine/stockfish16/src/movepick.h",
+      "sha256": "c3e9c19b5473d4b40f6a364f3c9b63ceac837b813c946f2f17c22b91930167e0"
+    },
+    {
+      "path": "engine/stockfish16/src/evaluate.h",
+      "sha256": "414a0b8e13208f27d591e23b1895a673eb47c91c7a9c4b5cdd6262b797549b42"
+    },
+    {
+      "path": "engine/stockfish16/src/pawns.cpp",
+      "sha256": "e29450bdc5dfd459cfedba7b2a4b6573b5595dfbcf1d85e6c6831da5640f5cf2"
+    },
+    {
+      "path": "engine/stockfish16/src/benchmark.h",
+      "sha256": "c4f7de7e55ce9ce642a9288422dc34c181543d65b43d2ccf0ea4105f04ae0a22"
+    },
+    {
+      "path": "engine/stockfish16/src/movegen.cpp",
+      "sha256": "176fd00cdeabee562acad85343b914e915175537671f728406139a52af4e8c2c"
+    },
+    {
+      "path": "engine/stockfish16/src/material.cpp",
+      "sha256": "bc71b5c7bb26fd5654ea76e179b00e7aa3047daeafb9f1fa1e785ff78f915b8b"
+    },
+    {
+      "path": "engine/stockfish16/src/tt.cpp",
+      "sha256": "d132fb235050916682ea258de2dc8825712d370216342f46f64d7977ee1557ba"
+    },
+    {
+      "path": "engine/stockfish16/src/search.h",
+      "sha256": "0315da06df74b0921fb9b876cb4ba8989f2b66efaf053f48ec74c77b898651be"
+    },
+    {
+      "path": "engine/stockfish16/src/tt.h",
+      "sha256": "e14e2f3f75b4bebeb023c7da9ea552030d927f1c4c7a5e1b0088a87c4c6b72a1"
+    },
+    {
+      "path": "engine/stockfish16/src/main.cpp",
+      "sha256": "bbdc1ff0e69c4a5fdca52339c97a6eaa327c401547ec8eae714dbec314c238a0"
+    },
+    {
+      "path": "engine/stockfish16/src/uci.h",
+      "sha256": "3366538bb9f62d57e6d7a6d512b09ad2fe4fec451bb791c504be12a50a1fb044"
+    },
+    {
+      "path": "engine/stockfish16/src/position.h",
+      "sha256": "c62c08d4a81f1dc1192f2dd1e832462baec65a2e3e914707f2f22986db0a115e"
+    },
+    {
+      "path": "engine/stockfish16/src/timeman.h",
+      "sha256": "65a1c90e8327bfb821ade836fe7ee897d2225d1e94e2c53f3044d8ca390a85a5"
+    },
+    {
+      "path": "engine/stockfish16/src/position.cpp",
+      "sha256": "d902766a3be782ebcfa772aaee4fbbbb23ae1d2255c652d5cc2142c114abdf71"
+    },
+    {
+      "path": "engine/stockfish16/src/uci.cpp",
+      "sha256": "18236e39358cb664546cc3eb03654c9624861dcc26de77fd42510b6a65ff1cdb"
+    },
+    {
+      "path": "engine/stockfish16/src/endgame.cpp",
+      "sha256": "0dadd0e4c406c033d3e11da8e6ef76a69498a04ef45ae3a16864c51bcd76079e"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/evaluate_nnue.cpp",
+      "sha256": "3aabd23edbcdb6e4f0c80de02e4d9a628069054f78d0dfdc6f7e090fe92912cd"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/nnue_common.h",
+      "sha256": "27239208788246f114980e3779e8303733bf3a55fef00350853e69ed248a524b"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/nnue_feature_transformer.h",
+      "sha256": "c72d550662bf949cc81cb90d19eea5b4d5ead88cfd524eea4edb4edadca2787e"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/evaluate_nnue.h",
+      "sha256": "f172ce2bbc7a6e8d42adae21a4d9b0c93b5385057ad83590de30e47174bc6686"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/nnue_accumulator.h",
+      "sha256": "889b6c0c054475167f8aabb59652b6f29ee0cf375a340efcad7e5341418282bf"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/nnue_architecture.h",
+      "sha256": "07516f9900a1d13a8adcb3f40d44c998db3881c35b27391d59fa895e17cbb19b"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/layers/affine_transform.h",
+      "sha256": "3722df83cb0222d11c226277c39b67159bddb3727f51bc0b6e93e576b5e19867"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/layers/sqr_clipped_relu.h",
+      "sha256": "79aefe888449f9a28120f5ad485c208d5db9055d00307dd866ab6319c2feb47c"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/layers/affine_transform_sparse_input.h",
+      "sha256": "e9c011b1a13955eae8f03c9f2eb99c2fc5d735a24764ea1314409b61d42579b3"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/layers/clipped_relu.h",
+      "sha256": "e1368f723f909633552c21c94f31f8f902ce647183ce907908f7aec257e1ee8a"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/layers/simd.h",
+      "sha256": "63121ccea08a7743ab4114e06d67c8e20594e07b740b9674fd28980db21122e6"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/features/half_ka_v2_hm.cpp",
+      "sha256": "db19e6835e017e58a16f31fe12c32895ebd5622ef477030b2b6b21c4ed60f154"
+    },
+    {
+      "path": "engine/stockfish16/src/nnue/features/half_ka_v2_hm.h",
+      "sha256": "145ce4b4136ad866569626ba60c7b3459f9dc3827988de0cd697e32a74088b6d"
+    },
+    {
+      "path": "engine/stockfish16/src/syzygy/tbprobe.cpp",
+      "sha256": "13afc9284c6bfdb01cde4b22461f5b17cac9ed1bf948a0b3f19844c0345ca009"
+    },
+    {
+      "path": "engine/stockfish16/src/syzygy/tbprobe.h",
+      "sha256": "e8675f3fcd95fbbb39e1bd0eb20c7d4d36c3c1488fa49e7ac3dfab432f0588db"
+    },
+    {
+      "path": "engine/stockfish16/src/incbin/UNLICENCE",
+      "sha256": "80f60d0578200231dac96e2a42bf508f22ce8540b96f96777b649498656842ff"
+    },
+    {
+      "path": "engine/stockfish16/src/incbin/incbin.h",
+      "sha256": "0f2dd87917154badb8837c6ced77a5a39b7434f53b6f6381fe9695e0ab07dfee"
+    },
+    {
+      "path": "vendor/CHESS-LICENSE.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "vendor/chess/syzygy.py",
+      "sha256": "e10e74b0b8174e85428945a975dfc2d67f521c6c5d941e998bdfca26f9ebf754"
+    },
+    {
+      "path": "vendor/chess/polyglot.py",
+      "sha256": "8dc20733bdc1297a9e8993a76737ba4f328a99185ae94b311ddbb5342fce32fc"
+    },
+    {
+      "path": "vendor/chess/__init__.py",
+      "sha256": "a1ab1fcf720b9ccc9e6277217afeafc910975210b274821757674385dd88f854"
+    },
+    {
+      "path": "vendor/chess/engine.py",
+      "sha256": "40a1407749ea43b4ed3174f0603e0316a9c971b8943113fbea5be47c82bde22b"
+    },
+    {
+      "path": "vendor/chess/svg.py",
+      "sha256": "32840c66e33bf55ea2de49eadc856d45dc3cd661b87a0a1ea99d8b6c3b143b99"
+    },
+    {
+      "path": "vendor/chess/gaviota.py",
+      "sha256": "2ba4d8ebceb5538e52ace325dfbd71358596c52b4799911c77fe666b79df164d"
+    },
+    {
+      "path": "vendor/chess/pgn.py",
+      "sha256": "0e280ee44cb3c27cde903c40fe166419df71a030b05793c63f3e0ffffd6ff0c4"
+    },
+    {
+      "path": "vendor/chess/variant.py",
+      "sha256": "fc0b384707fc9ffb9348c4683fc430ee4ed5b601d9cc40cf7fc5ecda2d9cc431"
+    },
+    {
+      "path": "vendor/fastchess/LICENSE",
+      "sha256": "5860e7607afbf4c7e91bad5549b71d16fc4eceb90f0c671cd77a343ae7461a2a"
+    },
+    {
+      "path": "vendor/fastchess/Makefile",
+      "sha256": "4e67001958438b1030370367416a193c9fb07a32e0b6d55aba180cdcfe89a206"
+    },
+    {
+      "path": "vendor/fastchess/app/Makefile",
+      "sha256": "bd2c0a18ca245b1cf732d076dcbe8ec98908acabf4c30457d6c8a9ebbbf84337"
+    },
+    {
+      "path": "vendor/fastchess/app/configuration/spawn.cpp",
+      "sha256": "3c99ec3355bf50fd3bd853a5f539777273bea947858d026543f310cd81883c32"
+    },
+    {
+      "path": "vendor/fastchess/app/configuration/spawn_np.cpp",
+      "sha256": "5ce00dce8225c3a36ec7dd03dac2725436700b3a56cf38afc100e753672a4c30"
+    },
+    {
+      "path": "vendor/fastchess/app/configuration/spawn-check.mk",
+      "sha256": "68ab876805d8804ed6bb2fd3dd225c49c0f3f0b8ee8abc8c1da9999b800d00e5"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/json.hpp",
+      "sha256": "bb4bc6e4868371dee0a629c5c27d20d259626a6d37367d29a213430589ea3a45"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/expected.hpp",
+      "sha256": "1093fe25fb623c554866a09afb2f545f6a3ba83bd11c95976b4692a0d9c3c7ce"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/chess.hpp",
+      "sha256": "de387ae9e154a46d05416fbb147a05028ac33473d35514dca38a121e25bec6aa"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/argv_split.hpp",
+      "sha256": "d3f43ad6e22aa0cf252367f799b851a91a2daefab9c299f2e37f15c4565d01dc"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/LICENSE",
+      "sha256": "a65fcc5a1095fc33cc37e4fff69366e49d7e92f613558a2b95ed1b70e33758b4"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/ostream.h",
+      "sha256": "f3d624f543e74a837910a635b8f7b1e04dc8fbaee3ef34b86d3e8ec077827385"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/format-inl.h",
+      "sha256": "d888aa021ee32fb04d843c17e5a6653c85b1b242246adb242ec20dce9204b461"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/ranges.h",
+      "sha256": "e81bb7b20aa884db81143fea8eac41e4da82f9c4f54694ce6a89905de9383928"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/xchar.h",
+      "sha256": "84d263074870c4fe3cb663df2102dddf12a34e8e2032c46757f3274502daacd9"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/core.h",
+      "sha256": "f31b773958c81aec1006519c879458d3158f74d8a82e64f0b8c8372082220779"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/enum.h",
+      "sha256": "56cc7e8b2bcc6b6d83b1001248e2c1fb1fc52caa3047d0aed798b4b65804445e"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/chrono.h",
+      "sha256": "092c61932f3a53f771e9d4c65f625a72767b3adf3b669bda2c32f0b49298abcd"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/os.h",
+      "sha256": "812c0d7e95991caef7e6ef1bd4e8508dc930f615600e78e1121b3eb5dbc8bf20"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/color.h",
+      "sha256": "80db3364b9f5b8247f4012d05d1353be1d0aed7c1b5bd65bdcd2817d50b64e7c"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/args.h",
+      "sha256": "b105f72e62d7eb403c12c4c0ba22a94d42344b20206664814bf9568c6785fc83"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/printf.h",
+      "sha256": "380cbb6439d294988da719795ca4e8fe57a5f6a1c9fa9badf5e708fb649dd74e"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/compile.h",
+      "sha256": "c8d933b1cdf923d2d39295a402c17488dd1afc96456185465e15155ef4255dfd"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/format.h",
+      "sha256": "04811fd5b46c82b574ead469612e5ad7b5a46a34230b743b6f1a053f2265b3e1"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/fmt-c.h",
+      "sha256": "3f2acf7887a3d68e261e3a2ece6777213016348b80520864176f2553e9cf60a2"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/std.h",
+      "sha256": "2c439a27e697511c82b15b4dba452196d77b2a0f74e595041089068d0dbc6ba4"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/include/fmt/base.h",
+      "sha256": "2f5945de9d42002ded554467ae6411927b25dae678f8588113e820cb4370004a"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/support/Android.mk",
+      "sha256": "3bed3cd78eda81bab8836b2ba69da50e88a1781760fb4219a35236bb34b58e6f"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/src/fmt-c.cc",
+      "sha256": "379195df3c22ebfa74e663c01e23e3564fa5cff062d54cd837414468a24057aa"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/src/os.cc",
+      "sha256": "16906d8fa90bc17952a091d4d696232a431c79f3be8b707b1972e997853fae5b"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/src/format.cc",
+      "sha256": "5ccc4d8a363bd5c570782bc3dd92020664b1aa89de2d48b3b87d040c8c7bcc02"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/fmt/src/fmt.cc",
+      "sha256": "cfd30492a209b0d068a4f73f45e907e15421392ffdd2a4863bd75097007fd822"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/doctest/doctest.hpp",
+      "sha256": "6dc7f1030379c0ed9235a3a0a464d10b2515343a57a808b8af5dda430593c5fe"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/gzip/gzstream.cpp",
+      "sha256": "648be229a32bde007023ebec7285f690e57fadf9627455c2448e8d079effb584"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/gzip/gzstream.h",
+      "sha256": "7c600d376d0fb0570b0e9eae06dbecd25e436a7431ee1a181fb428ac5c2c9053"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/tbchess.c",
+      "sha256": "a71e518099b10a24ba16586e79048b11c26ecf141ad0b7d8d43fcbb9ecc0e17d"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/tbconfig.h",
+      "sha256": "63cd1647b273c6fc06cc002bbdc77d81af397003e21fbc9ddd86d7bb4f5de126"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/LICENSE",
+      "sha256": "f82c38bf86482e75743c1d8e8ad02c82f95c6ccc1ba8744051f8a6a9c6ff85a1"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/stdendian.h",
+      "sha256": "f51598cf66cafa889560623d742eba88bcb460fd1c81e603f80712111a7821eb"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/api.h",
+      "sha256": "3f4e7765419fd5f4ea6d415e3ca6d1107ce67e2ac58c64babf923719ec89c012"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/tbprobe.cpp",
+      "sha256": "909b505093b6e2414908697ebc1acd2d64962468a8c06ce4e6a3d463f6dfcdf8"
+    },
+    {
+      "path": "vendor/fastchess/app/third_party/pyrrhic/tbprobe.h",
+      "sha256": "daf40197413dfa7ff00560f30cc70e8489a528be6861c5954117b43dec88c9db"
+    },
+    {
+      "path": "vendor/fastchess/app/src/main.cpp",
+      "sha256": "68e4a6995082d983c25a67324a479f8dc63f8cbdead53f81144fe8098fdf3069"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/epd.hpp",
+      "sha256": "89d1e0598050fe3eed44aeab20c9769b8014c9312ae15f813308b68fbe3602e3"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/enums.hpp",
+      "sha256": "211f99836ef180cebc6f04e55c999938f5e3086981c276f813273df5b19e6877"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/events.hpp",
+      "sha256": "019dff14d75b5d9bec585951a2a53598a435145191cc9d8e018346e6bed4269c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/draw_adjudication.hpp",
+      "sha256": "4291f17e44501746c5eab8c48791a6b015c77f674cb1ba5c51a8dfdb9d2822cd"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/score.hpp",
+      "sha256": "27efa75447debc9fc40c1f1e41adb62993de53094760997bcf1c18fcb8f29801"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/sprt.hpp",
+      "sha256": "caaa5913d6432fb88c7cee1ceff6cceb931e2a6782c9c7aac7c84a12e301af6f"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/tb_adjudication.hpp",
+      "sha256": "d7414e96fc6f1cd7fda0e82125a7de90d6acdd6e69f5c98b0783143faa1f9ab2"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/opening.hpp",
+      "sha256": "0e2f1f7f957b8b2e63ff70bb99540e8416c37b6aba6d579f54cb6d0d844b92c8"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/engine_config.hpp",
+      "sha256": "3c2a9aa3d3a3b5e15ef99d484cdc79a365188f8ba7a69fdadf6651c5436be16b"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/tournament.hpp",
+      "sha256": "0045ea1fd80833537ae90117f9158d8bf195dd057fe9f705f4bfc789693f3900"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/match_data.hpp",
+      "sha256": "e4dbeb65ef21b57941835d708fc48f777611303ec71e5b6210c60b57239933d9"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/log.hpp",
+      "sha256": "4ca174fadf5e8bef052c1aa92eb7c42cd4b7b81b345e0c0650cf03e4f0e6c3f5"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/resign_adjudication.hpp",
+      "sha256": "fef987622300a29c80a98a60e0cfeea3fefda962e18c3e2dd38e4cbd0a02bf39"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/pgn.hpp",
+      "sha256": "c469e115e380ec83c9a7f01df874788da834ccfe09c9036c0f10f139d4ca118f"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/max_moves_adjudication.hpp",
+      "sha256": "cbe2ef75109854cff8ba1b17e6c9ebff5357bc7282fa4a6efdc70756193a35f1"
+    },
+    {
+      "path": "vendor/fastchess/app/src/types/exception.hpp",
+      "sha256": "35c5879e15425aa787db1a19380c7ccd356ab478c88e67162397f08655e30d08"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/rand.hpp",
+      "sha256": "896ba9fd23e77663d09fe11d70a485adfcf7f565be9ab5ab4dec5a0e7b79602c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/crc32.hpp",
+      "sha256": "50c1a1c85fa926904c5160e8703c5d659b6dd0b0fb9699fc91068f7336f66742"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/helper.hpp",
+      "sha256": "cfaee952bdcff4ef5b39537d075a03618835edfda77bc3cae422de94789638e6"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/globals/globals.cpp",
+      "sha256": "8298adeb43847d1612e8bdef3485bd91ada41b4586e345385de1440197f164b1"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/globals/globals.hpp",
+      "sha256": "92dcd456300685bad5d7cf9436890581faa59e9a4363499b511f001b81834416"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/logger/logger.hpp",
+      "sha256": "186b7640a34f9121d40f0f95c8f23c0bfaf90930403294ad321c2a86a51e7f0c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/logger/logger.cpp",
+      "sha256": "6ebab957d08889ea3d190b82cd00122ed269d0acff451b4374a4d7e8c0b189a7"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/memory/scope_guard.hpp",
+      "sha256": "799658d74bd0b986231e5441c022156d6b6c7baa935624980a2d003990b50e00"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/memory/cache.hpp",
+      "sha256": "3609314ca433cba0a6d4e9099273051f5e26750f23acefe5b9c920d9f6651643"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/memory/heap_str.hpp",
+      "sha256": "022ee4eae09997b6b50d10ba497f13814a6a53747606878b6d4f4b8bf684d11a"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/config/config.hpp",
+      "sha256": "bfab818b136e0e33d2748d4616461585b272f1f0d2a21f4c1c8be08eb9958596"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/printing/printing.cpp",
+      "sha256": "ab5baa1eaa3d84dc7e3ea9250b9277ecdfa26e554d7ee438ee04c3d7e3ad47e9"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/printing/printing.h",
+      "sha256": "c56bfd202ddb2b30a084a2f271e4dcc629802e7d6d4d8463935485d9d6cb6f0c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/filesystem/file_writer.hpp",
+      "sha256": "e71cda1c5898ec7894a297ecb174805a33956ef8578fa79c26647823ebdef667"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/filesystem/fd_limit.hpp",
+      "sha256": "d14eaa86c4bd7461c6ac769631f45d5a8be9ee12f60b8dd06caaa4223405c6ff"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/time/time.hpp",
+      "sha256": "0ac8c3244a030c5137e585472498fa0b8b1c21e26d30468078979c23fa1f6fba"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/time/time.cpp",
+      "sha256": "f66767035c5fcb57cfcbe6c7ce733b018fe2911d8ac977358b4e8c5253d6b99e"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/events/events.hpp",
+      "sha256": "9e8b5d2fd740c6f3aee898d2ffcc0d1f1c823907bb5c86322abe5eb2a992fb4c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/events/events.cpp",
+      "sha256": "566396d501a17c78cb01bc21ed9e06db6924c893005670b39458124677683ce7"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/threading/threadpool.hpp",
+      "sha256": "2ad2aa1400b313121a716c10ac33810d06d011feb510f170fd93736cfe30d509"
+    },
+    {
+      "path": "vendor/fastchess/app/src/core/threading/thread_vector.hpp",
+      "sha256": "a5d3366722fc0a9b18d87d91000cd64683d4ae94a71e2bb123d4695bd64b9e6b"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/affinity.hpp",
+      "sha256": "7b18aa603d3a595062bb6c9396a08dcf5418f9a3370348f022f001e922743b70"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/affinity_manager.hpp",
+      "sha256": "13a15a4921bf6368171377ef1624b52dbc3f82859055134549d2d1b778d0eb0c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/cpuinfo/cpuinfo_mac.hpp",
+      "sha256": "52a1f9a9d4ee719b4891da175dd2fd19cf5dea85d3079a30be80364aab5d8f3c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/cpuinfo/cpuinfo_win.hpp",
+      "sha256": "4b01654392a55b509bbeb29c6aebd1e27730c91ee2e8d845878504e4e3137724"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/cpuinfo/cpu_info.hpp",
+      "sha256": "10b2fb47b5db8d6ebbf27f71d27c0aa8883da338dbd02a44b2025661c94c6d7e"
+    },
+    {
+      "path": "vendor/fastchess/app/src/affinity/cpuinfo/cpuinfo_posix.hpp",
+      "sha256": "9dfd90233851baf79d00d7d611a9e5f5b653291a83abafdbd01d2a57b2c44641"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/epd/epd_builder.hpp",
+      "sha256": "53f0b4c75c29df5289005e7c8489954841fce17ec9908e46efa4217fc0b02ca1"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/pgn/pgn_builder.cpp",
+      "sha256": "106bd2a6cd547f8e3721cfd874673ac724f80b671cdd72039b46d508d7e1555a"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/pgn/openings_data.cpp",
+      "sha256": "0afb1ca5aebb36c59adde1bea65b3c35ea2cfd3957be11e05eed3481d5b8d708"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/pgn/openings_data.hpp",
+      "sha256": "c0406f075530169618d19bca11d5a42d1b5f368a92fc725bf3a830249ef92a5f"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/pgn/pgn_builder.hpp",
+      "sha256": "b7af2404c61707c08c008fa8213b4ff9f9600cc2fd342e3555a4c0b3369ce539"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/pgn/pgn_gen.hpp",
+      "sha256": "264dec001c2198d972f36a3a45f92d96ef4cb767e70826b634996a7642f3dfef"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/timecontrol/timecontrol.cpp",
+      "sha256": "8505515169a09a37c1fa02c6e08c089af4c1fb31f95152a88d1b713c9c61364a"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/timecontrol/timecontrol.hpp",
+      "sha256": "c749d67f6b9d5023f26446d7c4e1fa73c4768ee9af86e27b5a654c25fbf96609"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/pgn_reader.hpp",
+      "sha256": "02c310e545149ca7115784f7dd28eaee28e965b384c99f90a0bc6055c26bf5ae"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/opening_book.cpp",
+      "sha256": "369e2195c61d81d827930a7f33f040cbe2dac34cd9463690c251e81aaa78b637"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/epd_reader.cpp",
+      "sha256": "55e6cdee0c028f083f3976bb813b92c5afe986775641075309915dad399b4dec"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/opening.hpp",
+      "sha256": "c8fd5d56d8dc7316bd8a5aadbef61ff636c91a90bd10a603a48960764f27e6d4"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/epd_reader.hpp",
+      "sha256": "c2228925d1e65ac967c4137c0bbd4983a7a514a56f6472219ec9898f023d6167"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/opening_book.hpp",
+      "sha256": "1dc9e6bb43000e513f904c9727d386dcd07e611afdcc29523ec4ed238f6ac871"
+    },
+    {
+      "path": "vendor/fastchess/app/src/game/book/pgn_reader.cpp",
+      "sha256": "f4e93ffbdcb27640525530ede7db40f84c2c982bf9658b779ac60e5d964627d4"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/sanitize.hpp",
+      "sha256": "539570aae30c3e74f301e37a07d281b1cd64506d65d2ef420237cc894a1f5cd2"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/cli_args.hpp",
+      "sha256": "9f878c34e08ef388393849b4fb547e6b51b4de4f9baff1d1c6c883111fd969fa"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/cli.hpp",
+      "sha256": "ace1d5a502101e10ef63ed14b06f6328af5a32c4117b428164cf19d048f83792"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/man.hpp",
+      "sha256": "e5cf233c8605407803dd90f15c5b584ec1dc9c0c60ef7f54a5ebea8b7fbfbca6"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/sanitize.cpp",
+      "sha256": "4594f76086490aa30eff2b5f18e06a76ff5fb931bd0d8c6248356617755bcc5c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/cli/cli.cpp",
+      "sha256": "48c9fb6c57f7090697e6a30b109f0af135cff1237e5923387bf5fc392d79f887"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/syzygy.cpp",
+      "sha256": "65ef92fca923663cc8bdab0f5af98ad66a4436ecac79bbd2ff19571c614e9786"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/stats.hpp",
+      "sha256": "7a6b845637ef50e7a5e4bbf01ed13b81453e46f3b4035544d7796b4fbfc26289"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/scoreboard.hpp",
+      "sha256": "b779ef6390151c57ee3f6e504589a84a0622f62e72295adecf48e96e1aeeb6a5"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/game_events.hpp",
+      "sha256": "ce94caac9ea777d9979eb33d2d07d03990885b5e3bb3e9b4ea58fd4f4ec110b5"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/timeout_tracker.hpp",
+      "sha256": "e3c0603208e0c06765a269a27730d403a4925410a0837234c6aef2dc11c9ae70"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/syzygy.hpp",
+      "sha256": "e98446fef52adfc3272578b6fe383545acc1067ee46e0dac241c57e8b6f400c6"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/player.hpp",
+      "sha256": "08025470a2c48094407b14185b451794f846a99e35e1198529ecea5877989190"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/game_pair.hpp",
+      "sha256": "44d451ca263dcac618ac95f51a12ba5afa31f91cb012fe59001c5a1f6f7e7f8f"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/match/match.cpp",
+      "sha256": "eb0fc806bfa2744d8786b9ebc0ce5cd6b28273ffc3e9e3237047232d63ba36b5"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/match/match.hpp",
+      "sha256": "1c3f8248619a5600cbb986ce0ead02763f699e43f96e8b7749228117a6e9cc7c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/sprt/sprt.cpp",
+      "sha256": "255f59bcc2619cf497eaea2198d89eb8582bcf88e7c6706f98baa46690a62a9d"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/sprt/sprt.hpp",
+      "sha256": "b24639f49b144628ce3bf3e21c7cb04c93626f41acff2beb514cf111e88544d8"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/tournament_manager.cpp",
+      "sha256": "faa641c0bcb4be5062d4dde4cca213bcf02e74d396e6f6d2bab7ec50fcbc98ee"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/tournament_manager.hpp",
+      "sha256": "ac3c9cfd45fa2cc5f029400a42c9ff1de53c248683fdda8e04282045edf5b94f"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/schedule/base_scheduler.hpp",
+      "sha256": "b843ec9842aa90b61544e94f7af0d698255f9f376a06f0830c6fb5902231b263"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/schedule/scheduler.hpp",
+      "sha256": "2f3fd58b28515fdf2a4b0ddfe245dfc99be585b0ffc044d1a76390286fece246"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/gauntlet/gauntlet.hpp",
+      "sha256": "c4fc563bce7d57af65b94c206d602ee5beb43c4c789514af8a54ccc7b98e3921"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/gauntlet/scheduler.hpp",
+      "sha256": "01a04245c9aad83f4112be14d2f471c51a37a74aa4ebaf3b509d2d49e8667743"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/roundrobin/roundrobin.hpp",
+      "sha256": "23addae4d80fc10741e6f52c6af3503741726d1c9e2cae74bffec7f872f6c7e3"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/roundrobin/scheduler.hpp",
+      "sha256": "aec467b3f99b235c4883cf26c1bd94c69a6c810e7ed0fb50df893bfbae6679fe"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/roundrobin/roundrobin.cpp",
+      "sha256": "17a429c3a01640aa9ad274b492cbd897cf6c66ecab11b4b50238ca2d6debf528"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/base/tournament.cpp",
+      "sha256": "c47d8fb2d81347f2612d54b289ce501ed9c73285ff6e18f8d5a18ac7d9459fec"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/tournament/base/tournament.hpp",
+      "sha256": "2050af8ca07331f280dd68d0fe41afd8ae236caaa55d84bfd54c35afde7a9ed1"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/output/output_fastchess.hpp",
+      "sha256": "6352301a6788f5d85c6e6d559a8ba8d7fd7350b1183c998a3b5baa161aa86137"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/output/output_cutechess.hpp",
+      "sha256": "24b580b3dbf503401d977df6dceafc2c31bd0adca307b1f4b62609f9d6b5f702"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/output/output.hpp",
+      "sha256": "7a76f643e7299ec27af1af7554b0ae95ffc7e0663c9974e65960915b10285eda"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/output/output_factory.hpp",
+      "sha256": "b71d52ea6f27448296999e49d842eb2d4b63f4a0e6c3fb8c2edc2421fd0b4ea4"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/elo/elo_pentanomial.hpp",
+      "sha256": "346850af199889c36ded439a27d9fee2dd289328c62fa100db102eb5db274da8"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/elo/elo_wdl.hpp",
+      "sha256": "2bcd320d71a16372e1aba75ff298e48fa5a798391e3ba6f27917fc368930b644"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/elo/elo.hpp",
+      "sha256": "e5b050e173cdaab26bc9a2f410edc9c0612adca02677fd805d9b5a0d31bedcd1"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/elo/elo_pentanomial.cpp",
+      "sha256": "4398722703656fd46bd2855b629ff525c5bb0b4d9dc876043263eea74a25778c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/matchmaking/elo/elo_wdl.cpp",
+      "sha256": "55d7618bd67bea7f4574d28b4ee67ecefacd3911244210b1416382845b8205f6"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/compliance.hpp",
+      "sha256": "cc09b634b5516a052e5c77e316dba580d16e13d27c4115cee6af8a8b3f589979"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/uci_engine.hpp",
+      "sha256": "47046269a7f03ac9f49f500ff4cb74473a5127f2a63621ff63d0128f04e8c640"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/uci_engine.cpp",
+      "sha256": "8d4366ef96e33c5ef242180222547a5ae01fb9cfcc7238f77afb1cf52430ac89"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/button_option.hpp",
+      "sha256": "7aff3f1b397efc2a1363ad5f56462aa9018dd269cd155825175328850336eb99"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/option_factory.hpp",
+      "sha256": "244e3365d9fe75a00d5dc7e3ffe98e72ad85ac60b907a4784143603014f63317"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/combo_option.hpp",
+      "sha256": "44df98ce9b81bad3086108c196b19a4ea670f3d6841366498df05e80b05a52a4"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/spin_option.hpp",
+      "sha256": "db43bd1e46b93a36384c0d9b87e5ca7f6c52cd8581aa6344bd07318adf63f373"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/string_option.hpp",
+      "sha256": "685047dbd8f2949943ff59a9450c49553f981c8675af51fe415105257399db16"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/options.hpp",
+      "sha256": "8ef7d85a512a005570911d631fbcb2dc9e0773c6f0a392e9cfb83cf9bdb9db8b"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/check_option.hpp",
+      "sha256": "9f4cd6b6178ab8673f13233a68cdc099b3085339c718b76aab3674129a869069"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/option/ucioption.hpp",
+      "sha256": "ac24bad9ba28107921afdc3477aec01ac48e1b0d67e37723fabf8470e4e9519e"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/process_win.hpp",
+      "sha256": "fd9d625294f1fa46f48054b788055438c85a6c3edc95571ddc70e0cbaca33953"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/line_buffer.hpp",
+      "sha256": "4286a6a7a492bce6309ba68355dc1be86301d5a7b35c4adaa1ca962002a7bb3a"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/test.cpp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/signal.hpp",
+      "sha256": "084d5d96120e5f80d11cdcdad954a9725eae7f90eb951a78133338c3ff28431c"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/interrupt.hpp",
+      "sha256": "8c20940017044ea1138def456da236d1c8342292b2542844804de2810b309897"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/anon_pipe.hpp",
+      "sha256": "0d1ec33ab7356bef4b6b587f0993eb07fef8b6142357a5119b5f2667c81b818e"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/iprocess.hpp",
+      "sha256": "33682a545de8144bb255498e7397822167b708f0d4169ee32f99b6c7ad1da64b"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/process_posix.hpp",
+      "sha256": "37e62bb91f9c6558de16882756dd24532832113b2c4b7be16edb152e53f7f453"
+    },
+    {
+      "path": "vendor/fastchess/app/src/engine/process/pipe.hpp",
+      "sha256": "55cb9758613e2d12aaf3e45866862f0d23d02a409b78fa7ee435b18af4f8c765"
+    },
+    {
+      "path": "fitting/gemini/analysis/w10_weights/w10_ppfull_ph4bc_u50.bin",
+      "sha256": "3a71f6bac3cc13a35f4204f225fef16bb6f3c758c5df635305c0b10bcb9d4905"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "native_full_copy": true,
+  "linux_source_copy": true,
+  "engines_built_each_platform": 12,
+  "tools_built_each_platform": 3,
+  "stored_w10_header_regenerated": true,
+  "F_source_files_reconstructed": 62,
+  "aclean_changed_integer_constants": 26,
+  "confirmed_games_replayed": 94000,
+  "confirmed_legal_plies": 13384195,
+  "all_recorded_historical_games": 548404,
+  "opening_and_colour_pairing_checks": 20,
+  "data_inputs_unpacked_and_hashed": 20,
+  "data_raw_bytes": 1708118594,
+  "net_in_player": false,
+  "full_training_campaign_rerun": false,
+  "full_refit_rerun": false
+}

@@ -1,0 +1,9 @@
+{
+  "rows": 1024,
+  "iterations": 2,
+  "w10_fit_dimensions": 34721,
+  "w10_output_bytes": 277784,
+  "pair_scheme": 2,
+  "pass": true,
+  "scope": "fitting pipeline smoke only; not the final trained coefficients"
+}
