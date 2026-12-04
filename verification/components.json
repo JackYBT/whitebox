@@ -1,0 +1,7 @@
+{
+  "check": "F = w10 + w8-fit piece pairs at 70 percent + AClean",
+  "source_files_equal": 62,
+  "pair_header_sha256": "c98206eb71c659ea5623ee3109ad8e66906a440cb1732faf2b5af93dca9482bc",
+  "aclean_header_sha256": "1df3ab44f994a9c8b8c6bf47985f4523f70875058613d1e5ad187011559d93cd",
+  "pass": true
+}

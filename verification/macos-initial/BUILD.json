@@ -1,0 +1,14 @@
+{
+  "arch": "apple-silicon",
+  "jobs": 4,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)",
+  "binaries": {
+    "F": "2b447f5342ee756f800ecbee6d8ec9a34cd12203b32da1c50b02e1f4bc834b6b",
+    "t3254": "17b0f53418c4ac745706e1ebd36c150ef5923fd42720168a4280a1a7d66c64b9",
+    "w10": "655ac1bb71cdd10820b4a5a80e00a3db8fed1a10333cd92e76b717f9f1e806d3",
+    "sf16": "e8f0e08c200e01af35db4a124b4dae6cd42c4f2e886b94e911b6842833a38c3c",
+    "fastchess": "a8bbda28193f6754c7dc3b7a2db4785fe160bc64a769f98e4b06aa3b8b0d8572",
+    "train_tables_r4": "cc12244cb6ada4c5fde3a71a3f59f80460a3bfb1970efb322e43b09209308361",
+    "fit_pairs": "225dfd25a353c70a6c3d5ebe25600844099c3221d6111a6d071a3e57217d2dce"
+  }
+}

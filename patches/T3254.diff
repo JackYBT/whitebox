@@ -1,0 +1,38 @@
+--- a/src/evaluate.cpp
++++ b/src/evaluate.cpp
+@@ -38,6 +38,24 @@
+ #include "incbin/incbin.h"
+ #include "nnue/evaluate_nnue.h"
+ 
++#include <algorithm>
++namespace Stockfish::SF19Tempo3254 {
++
++// Rule 1 from SF19TO15-GEMINI (../verify-principles/patches/B.patch, ../rebase-sf16/trees/gem):
++// WDL-calibrated smooth tempo indexed by material units u in [0..24] (32..54 pre-rule50).
++constexpr int TempoByUnits[25] = {
++    32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
++    44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 54
++};
++
++inline int side_to_move_tempo(const Position& pos) {
++    int units = pos.count<KNIGHT>() + pos.count<BISHOP>()
++              + 2 * pos.count<ROOK>() + 4 * pos.count<QUEEN>();
++    return TempoByUnits[std::min(units, 24)];
++}
++
++} // namespace Stockfish::SF19Tempo3254
++
+ // Macro to embed the default efficiently updatable neural network (NNUE) file
+ // data in the engine binary (using incbin.h, by Dale Weiler).
+ // This macro invocation will declare the following three variables
+@@ -1034,8 +1052,8 @@
+     // Evaluation grain
+     v = (v / 16) * 16;
+ 
+-    // Side to move point of view
+-    v = (pos.side_to_move() == WHITE ? v : -v);
++    // Side to move point of view (+ SF19 WDL-calibrated smooth tempo 32..54)
++    v = (pos.side_to_move() == WHITE ? v : -v) + Value(SF19Tempo3254::side_to_move_tempo(pos));
+ 
+     return v;
+   }

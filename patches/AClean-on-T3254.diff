@@ -1,0 +1,307 @@
+--- a/src/evaluate.cpp
++++ b/src/evaluate.cpp
+@@ -35,6 +35,7 @@
+ #include "thread.h"
+ #include "timeman.h"
+ #include "uci.h"
++#include "tp.h"
+ #include "incbin/incbin.h"
+ #include "nnue/evaluate_nnue.h"
+ 
+@@ -51,7 +52,8 @@
+ inline int side_to_move_tempo(const Position& pos) {
+     int units = pos.count<KNIGHT>() + pos.count<BISHOP>()
+               + 2 * pos.count<ROOK>() + 4 * pos.count<QUEEN>();
+-    return TempoByUnits[std::min(units, 24)];
++    (void)TempoByUnits;
++    return std::min(TP::TempoBase + std::min(units, 24) * TP::TempoSlope16 / 16, TP::TempoCap);
+ }
+ 
+ } // namespace Stockfish::SF19Tempo3254
+@@ -301,6 +303,11 @@
+ 
+ #undef S
+ 
++  // Scale an evaluation component (middlegame and endgame percent)
++  inline Score sc(Score s, int m, int e) {
++    return make_score(mg_value(s) * m / 100, eg_value(s) * e / 100);
++  }
++
+   // Evaluation class computes and stores attacks tables and other working data
+   template<Tracing T>
+   class Evaluation {
+@@ -325,6 +332,8 @@
+     Pawns::Entry* pe;
+     Bitboard mobilityArea[COLOR_NB];
+     Score mobility[COLOR_NB] = { SCORE_ZERO, SCORE_ZERO };
++    mutable int hangCnt[COLOR_NB] = { 0, 0 };
++    mutable int safePawnCnt[COLOR_NB] = { 0, 0 };
+ 
+     // attackedBy[color][piece type] is a bitboard representing all squares
+     // attacked by a given color and piece type. Special "piece types" which
+@@ -687,7 +696,8 @@
+ 
+         b =  ~attackedBy[Them][ALL_PIECES]
+            | (nonPawnEnemies & attackedBy2[Us]);
+-        score += Hanging * popcount(weak & b);
++        hangCnt[Us] = popcount(weak & b);
++        score += Hanging * hangCnt[Us];
+ 
+         // Additional bonus if weak piece is only protected by a queen
+         score += WeakQueenProtection * popcount(weak & attackedBy[Them][QUEEN]);
+@@ -705,7 +715,8 @@
+     // Bonus for attacking enemy pieces with our relatively safe pawns
+     b = pos.pieces(Us, PAWN) & safe;
+     b = pawn_attacks_bb<Us>(b) & nonPawnEnemies;
+-    score += ThreatBySafePawn * popcount(b);
++    safePawnCnt[Us] = popcount(b);
++    score += ThreatBySafePawn * safePawnCnt[Us];
+ 
+     // Find squares where our pawns can push on the next move
+     b  = shift<Up>(pos.pieces(Us, PAWN)) & ~pos.pieces();
+@@ -997,11 +1008,11 @@
+     // Initialize score by reading the incrementally updated scores included in
+     // the position object (material + piece square tables) and the material
+     // imbalance. Score is computed internally from the white point of view.
+-    Score score = pos.psq_score() + me->imbalance();
++    Score score = pos.psq_score() + sc(me->imbalance(), TP::ImbMg, TP::ImbEg);
+ 
+     // Probe the pawn hash table
+     pe = Pawns::probe(pos);
+-    score += pe->pawn_score(WHITE) - pe->pawn_score(BLACK);
++    score += sc(pe->pawn_score(WHITE) - pe->pawn_score(BLACK), TP::PawnMg, TP::PawnEg);
+ 
+     // Early exit if score is high
+     auto lazy_skip = [&](Value lazyThreshold) {
+@@ -1019,22 +1030,22 @@
+ 
+     // Pieces evaluated first (also populates attackedBy, attackedBy2).
+     // Note that the order of evaluation of the terms is left unspecified.
+-    score +=  pieces<WHITE, KNIGHT>() - pieces<BLACK, KNIGHT>()
++    score +=  sc(pieces<WHITE, KNIGHT>() - pieces<BLACK, KNIGHT>()
+             + pieces<WHITE, BISHOP>() - pieces<BLACK, BISHOP>()
+             + pieces<WHITE, ROOK  >() - pieces<BLACK, ROOK  >()
+-            + pieces<WHITE, QUEEN >() - pieces<BLACK, QUEEN >();
++            + pieces<WHITE, QUEEN >() - pieces<BLACK, QUEEN >(), TP::PiecesMg, TP::PiecesEg);
+ 
+-    score += mobility[WHITE] - mobility[BLACK];
++    score += sc(mobility[WHITE] - mobility[BLACK], TP::MobMg, TP::MobEg);
+ 
+     // More complex interactions that require fully populated attack bitboards
+-    score +=  king<   WHITE>() - king<   BLACK>()
+-            + passed< WHITE>() - passed< BLACK>();
++    score +=  sc(king<   WHITE>() - king<   BLACK>(), TP::KingMg, TP::KingEg)
++            + sc(passed< WHITE>() - passed< BLACK>(), TP::PassMg, TP::PassEg);
+ 
+     if (lazy_skip(LazyThreshold2))
+         goto make_v;
+ 
+-    score +=  threats<WHITE>() - threats<BLACK>()
+-            + space<  WHITE>() - space<  BLACK>();
++    score +=  sc(threats<WHITE>() - threats<BLACK>(), TP::ThrMg, TP::ThrEg)
++            + sc(space<  WHITE>() - space<  BLACK>(), TP::SpaceMg, 100);
+ 
+ make_v:
+     // Derive single value from mg and eg parts of score
+@@ -1055,6 +1066,9 @@
+     // Side to move point of view (+ SF19 WDL-calibrated smooth tempo 32..54)
+     v = (pos.side_to_move() == WHITE ? v : -v) + Value(SF19Tempo3254::side_to_move_tempo(pos));
+ 
++    // The side to move can cash in threats before the opponent reacts
++    v += TP::StmHang * hangCnt[pos.side_to_move()] + TP::StmPawnThreat * safePawnCnt[pos.side_to_move()];
++
+     return v;
+   }
+ 
+@@ -1094,7 +1108,7 @@
+   }
+ 
+   // Damp down the evaluation linearly when shuffling
+-  v = v * (200 - pos.rule50_count()) / 214;
++  v = v * (TP::EvalScale - pos.rule50_count()) / 214;
+ 
+   // Guarantee evaluation does not hit the tablebase range
+   v = std::clamp(v, VALUE_TB_LOSS_IN_MAX_PLY + 1, VALUE_TB_WIN_IN_MAX_PLY - 1);
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -33,6 +33,7 @@
+ #include "timeman.h"
+ #include "tt.h"
+ #include "uci.h"
++#include "tp.h"
+ #include "syzygy/tbprobe.h"
+ #include "nnue/evaluate_nnue.h"
+ 
+@@ -64,7 +65,7 @@
+ 
+   // Futility margin
+   Value futility_margin(Depth d, bool improving) {
+-    return Value(140 * (d - improving));
++    return Value(TP::FutMargin * (d - improving));
+   }
+ 
+   // Reductions lookup table, initialized at startup
+@@ -72,7 +73,7 @@
+ 
+   Depth reduction(bool i, Depth d, int mn, Value delta, Value rootDelta) {
+     int r = Reductions[d] * Reductions[mn];
+-    return (r + 1372 - int(delta) * 1073 / int(rootDelta)) / 1024 + (!i && r > 936);
++    return (r + TP::LmrBase - int(delta) * TP::LmrDeltaMul / int(rootDelta)) / 1024 + (!i && r > 936);
+   }
+ 
+   constexpr int futility_move_count(bool improving, Depth depth) {
+@@ -162,7 +163,7 @@
+ void Search::init() {
+ 
+   for (int i = 1; i < MAX_MOVES; ++i)
+-      Reductions[i] = int((20.57 + std::log(Threads.size()) / 2) * std::log(i));
++      Reductions[i] = int((TP::RedMul / 100.0 + std::log(Threads.size()) / 2) * std::log(i));
+ }
+ 
+ 
+@@ -348,7 +349,7 @@
+ 
+           // Reset aspiration window starting size
+           Value prev = rootMoves[pvIdx].averageScore;
+-          delta = Value(10) + int(prev) * prev / 15799;
++          delta = Value(TP::AspDelta) + int(prev) * prev / 15799;
+           alpha = std::max(prev - delta,-VALUE_INFINITE);
+           beta  = std::min(prev + delta, VALUE_INFINITE);
+ 
+@@ -757,7 +758,7 @@
+     // Step 7. Razoring (~1 Elo).
+     // If eval is really low check with qsearch if it can exceed alpha, if it can't,
+     // return a fail low.
+-    if (eval < alpha - 456 - 252 * depth * depth)
++    if (eval < alpha - TP::RazorBase - TP::RazorQuad * depth * depth)
+     {
+         value = qsearch<NonPV>(pos, ss, alpha - 1, alpha);
+         if (value < alpha)
+@@ -768,7 +769,7 @@
+     // The depth condition is important for mate finding.
+     if (   !ss->ttPv
+         &&  depth < 9
+-        &&  eval - futility_margin(depth, improving) - (ss-1)->statScore / 306 >= beta
++        &&  eval - futility_margin(depth, improving) - (ss-1)->statScore / TP::FutStatDiv >= beta
+         &&  eval >= beta
+         &&  eval < 24923) // larger than VALUE_KNOWN_WIN, but smaller than TB wins
+         return eval;
+@@ -779,7 +780,7 @@
+         && (ss-1)->statScore < 17329
+         &&  eval >= beta
+         &&  eval >= ss->staticEval
+-        &&  ss->staticEval >= beta - 21 * depth - improvement / 13 + 258
++        &&  ss->staticEval >= beta - TP::NmpDepthMul * depth - improvement / TP::NmpImpDiv + TP::NmpBase
+         && !excludedMove
+         &&  pos.non_pawn_material(us)
+         && (ss->ply >= thisThread->nmpMinPly))
+@@ -787,7 +788,7 @@
+         assert(eval - beta >= 0);
+ 
+         // Null move dynamic reduction based on depth and eval
+-        Depth R = std::min(int(eval - beta) / 173, 6) + depth / 3 + 4;
++        Depth R = std::min(int(eval - beta) / TP::NmpRDiv, 6) + depth / 3 + 4;
+ 
+         ss->currentMove = MOVE_NULL;
+         ss->continuationHistory = &thisThread->continuationHistory[0][0][NO_PIECE][0];
+@@ -836,7 +837,7 @@
+         && !ttMove)
+         depth -= 2;
+ 
+-    probCutBeta = beta + 168 - 61 * improving;
++    probCutBeta = beta + TP::ProbCutMargin - TP::ProbCutImp * improving;
+ 
+     // Step 11. ProbCut (~10 Elo)
+     // If we have a good enough capture (or queen promotion) and a reduced search returns a value
+@@ -985,13 +986,13 @@
+               if (   !givesCheck
+                   && lmrDepth < 7
+                   && !ss->inCheck
+-                  && ss->staticEval + 197 + 248 * lmrDepth + PieceValue[EG][pos.piece_on(to_sq(move))]
++                  && ss->staticEval + TP::CapFutBase + TP::CapFutMul * lmrDepth + PieceValue[EG][pos.piece_on(to_sq(move))]
+                    + captureHistory[movedPiece][to_sq(move)][type_of(pos.piece_on(to_sq(move)))] / 7 < alpha)
+                   continue;
+ 
+               Bitboard occupied;
+               // SEE based pruning (~11 Elo)
+-              if (!pos.see_ge(move, occupied, Value(-205) * depth))
++              if (!pos.see_ge(move, occupied, Value(-TP::CapSeeMul) * depth))
+               {
+                  if (depth < 2 - capture)
+                     continue;
+@@ -1025,13 +1026,13 @@
+ 
+               history += 2 * thisThread->mainHistory[us][from_to(move)];
+ 
+-              lmrDepth += history / 7011;
++              lmrDepth += history / TP::HistDiv;
+               lmrDepth = std::max(lmrDepth, -2);
+ 
+               // Futility pruning: parent node (~13 Elo)
+               if (   !ss->inCheck
+                   && lmrDepth < 12
+-                  && ss->staticEval + 112 + 138 * lmrDepth <= alpha)
++                  && ss->staticEval + TP::QuietFutBase + TP::QuietFutMul * lmrDepth <= alpha)
+                   continue;
+ 
+               lmrDepth = std::max(lmrDepth, 0);
+@@ -1495,7 +1496,7 @@
+         if (PvNode && bestValue > alpha)
+             alpha = bestValue;
+ 
+-        futilityBase = bestValue + 200;
++        futilityBase = bestValue + TP::QsFutBase;
+     }
+ 
+     const PieceToHistory* contHist[] = { (ss-1)->continuationHistory, (ss-2)->continuationHistory,
+--- a/src/tp.h
++++ b/src/tp.h
+@@ -0,0 +1,48 @@
++// Named numbers used by the night-claude principles (generated by tools/gen_tp.py).
++#ifndef TP_H_INCLUDED
++#define TP_H_INCLUDED
++namespace Stockfish::TP {
++constexpr int FutMargin      =   149;  // child futility margin per depth (SF16+T3254: 140)
++constexpr int FutStatDiv     =   318;  // futility: statScore divisor (SF16+T3254: 306)
++constexpr int RazorBase      =   463;  // razoring base margin (SF16+T3254: 456)
++constexpr int RazorQuad      =   256;  // razoring margin per depth^2 (SF16+T3254: 252)
++constexpr int NmpDepthMul    =    21;  // null move: eval bar drop per depth (SF16+T3254: 21)
++constexpr int NmpImpDiv      =    14;  // null move: improvement divisor (SF16+T3254: 13)
++constexpr int NmpBase        =   269;  // null move: static eval bar above beta (SF16+T3254: 258)
++constexpr int NmpRDiv        =   177;  // null move: reduction eval divisor (SF16+T3254: 173)
++constexpr int ProbCutMargin  =   168;  // probcut margin above beta (SF16+T3254: 168)
++constexpr int ProbCutImp     =    63;  // probcut margin cut when improving (SF16+T3254: 61)
++constexpr int LmrBase        =  1381;  // LMR base offset (1024 = 1 ply) (SF16+T3254: 1372)
++constexpr int LmrDeltaMul    =  1070;  // LMR window-delta weight (SF16+T3254: 1073)
++constexpr int RedMul         =  2093;  // LMR table multiplier x100 (SF16+T3254: 2057)
++constexpr int CapFutBase     =   194;  // capture futility base (SF16+T3254: 197)
++constexpr int CapFutMul      =   251;  // capture futility per lmrDepth (SF16+T3254: 248)
++constexpr int CapSeeMul      =   197;  // capture SEE prune per depth (SF16+T3254: 205)
++constexpr int QuietFutBase   =   114;  // quiet futility base (SF16+T3254: 112)
++constexpr int QuietFutMul    =   150;  // quiet futility per lmrDepth (SF16+T3254: 138)
++constexpr int HistDiv        =  6822;  // history to lmrDepth divisor (SF16+T3254: 7011)
++constexpr int AspDelta       =    10;  // aspiration window initial delta (SF16+T3254: 10)
++constexpr int QsFutBase      =   201;  // qsearch futility margin (SF16+T3254: 200)
++constexpr int TempoBase      =    31;  // side-to-move bonus with no pieces (SF16+T3254: 32)
++constexpr int TempoSlope16   =    15;  // side-to-move bonus per material unit x16 (SF16+T3254: 16)
++constexpr int TempoCap       =    54;  // side-to-move bonus cap (SF16+T3254: 54)
++constexpr int StmHang        =     0;  // side-to-move extra per hanging enemy piece it attacks (SF16+T3254: 0)
++constexpr int StmPawnThreat  =     0;  // side-to-move extra per enemy piece attacked by a safe pawn (SF16+T3254: 0)
++constexpr int ImbMg          =   100;  // imbalance scale mg % (SF16+T3254: 100)
++constexpr int ImbEg          =   100;  // imbalance scale eg % (SF16+T3254: 100)
++constexpr int PawnMg         =   100;  // pawn structure scale mg % (SF16+T3254: 100)
++constexpr int PawnEg         =   100;  // pawn structure scale eg % (SF16+T3254: 100)
++constexpr int PiecesMg       =   100;  // piece placement scale mg % (SF16+T3254: 100)
++constexpr int PiecesEg       =   100;  // piece placement scale eg % (SF16+T3254: 100)
++constexpr int MobMg          =   100;  // mobility scale mg % (SF16+T3254: 100)
++constexpr int MobEg          =    95;  // mobility scale eg % (SF16+T3254: 100)
++constexpr int KingMg         =    94;  // king safety scale mg % (SF16+T3254: 100)
++constexpr int KingEg         =   100;  // king safety scale eg % (SF16+T3254: 100)
++constexpr int PassMg         =   100;  // passed pawn scale mg % (SF16+T3254: 100)
++constexpr int PassEg         =   100;  // passed pawn scale eg % (SF16+T3254: 100)
++constexpr int ThrMg          =   104;  // threats scale mg % (SF16+T3254: 100)
++constexpr int ThrEg          =   105;  // threats scale eg % (SF16+T3254: 100)
++constexpr int SpaceMg        =    96;  // space scale mg % (SF16+T3254: 100)
++constexpr int EvalScale      =   191;  // final damping numerator (v*(X-rule50)/214) (SF16+T3254: 200)
++} // namespace Stockfish::TP
++#endif

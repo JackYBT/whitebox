@@ -1,0 +1,26 @@
+[
+  {
+    "path": "fitting/pairs/tools/label_sf19.py",
+    "before_sha256": "da98f98f01466208578b8a68f905836e0958a5e1200c0f48e93ac492670f3c29",
+    "after_sha256": "be19181c35f4a1a8493c75bf075c3ef98f16c782c583d2a9270027a70bd1a63d",
+    "purpose": "resolve release inputs and use a local, bounded tuning backend"
+  },
+  {
+    "path": "fitting/stack/tools/label_sf19.py",
+    "before_sha256": "da98f98f01466208578b8a68f905836e0958a5e1200c0f48e93ac492670f3c29",
+    "after_sha256": "be19181c35f4a1a8493c75bf075c3ef98f16c782c583d2a9270027a70bd1a63d",
+    "purpose": "resolve release inputs and use a local, bounded tuning backend"
+  },
+  {
+    "path": "fitting/stack/tools/patch_aclean.py",
+    "before_sha256": "63c38e0674716b1cde692eb3b5180756f548f5c7c3c6417181b20e3ddb14ffe5",
+    "after_sha256": "d1e4cacc8441816b23e7346eca16ec116efd3a0a0bf8d237bf44864e114449cc",
+    "purpose": "resolve release inputs and use a local, bounded tuning backend"
+  },
+  {
+    "path": "fitting/aclean/spsa.py",
+    "before_sha256": "a8e76593c58c88789120c61d0e68ef3c1e053b4c3e766af42c69c81574c0c6ef",
+    "after_sha256": "98477211f5787d9d08632d243722eb4955a42dc18f7232411ed168f15f32ad3f",
+    "purpose": "resolve release inputs and use a local, bounded tuning backend"
+  }
+]

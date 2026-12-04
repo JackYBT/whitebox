@@ -1,0 +1,18 @@
+{
+  "F": {
+    "result_sets": 11,
+    "recorded_games": 36000
+  },
+  "pairs": {
+    "result_sets": 32,
+    "recorded_games": 50000
+  },
+  "gemini": {
+    "result_sets": 195,
+    "recorded_games": 246880
+  },
+  "aclean": {
+    "result_sets": 55,
+    "recorded_games": 215524
+  }
+}

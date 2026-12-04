@@ -1,0 +1,152 @@
+{
+  "w1_base_psqt": {
+    "table_sizes": {
+      "BASE_PSQT": 208
+    },
+    "total_scores": 208,
+    "new_scores": 0,
+    "mask": "0x0001",
+    "scale": 1.0,
+    "weight_file": "base_psqt_q.bin"
+  },
+  "w1_base_psqt_zm": {
+    "table_sizes": {
+      "BASE_PSQT": 208
+    },
+    "total_scores": 208,
+    "new_scores": 0,
+    "mask": "0x0001",
+    "scale": 1.0,
+    "weight_file": "base_psqt_q_zm.bin"
+  },
+  "w1_pawn2d": {
+    "table_sizes": {
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147
+    },
+    "total_scores": 537,
+    "new_scores": 537,
+    "mask": "0x00c0",
+    "scale": 1.0,
+    "weight_file": "pawn2d_q.bin"
+  },
+  "w1_kpsq4z": {
+    "table_sizes": {
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250
+    },
+    "total_scores": 2682,
+    "new_scores": 2682,
+    "mask": "0x0028",
+    "scale": 1.0,
+    "weight_file": "kpsq4z_box_q.bin"
+  },
+  "w1_core_pos": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147
+    },
+    "total_scores": 3427,
+    "new_scores": 3219,
+    "mask": "0x00e9",
+    "scale": 1.0,
+    "weight_file": "core_pos_q.bin"
+  },
+  "w1_compact": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_FLANK": 608,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147,
+      "QLESS_PSQT": 208,
+      "KING_SQ_Q": 128,
+      "FAST_STRAT": 64
+    },
+    "total_scores": 2003,
+    "new_scores": 1795,
+    "mask": "0x31e3",
+    "scale": 1.0,
+    "weight_file": "compact_q.bin"
+  },
+  "w1_allpos_q": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147,
+      "QLESS_PSQT": 208,
+      "OPEN_PSQT": 208,
+      "KK_CASTLE": 152,
+      "KING_SQ_Q": 128,
+      "FAST_STRAT": 64
+    },
+    "total_scores": 4187,
+    "new_scores": 3979,
+    "mask": "0x3be9",
+    "scale": 1.0,
+    "weight_file": "allpos_q.bin"
+  },
+  "w1_allpos_q60": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147,
+      "QLESS_PSQT": 208,
+      "OPEN_PSQT": 208,
+      "KK_CASTLE": 152,
+      "KING_SQ_Q": 128,
+      "FAST_STRAT": 64
+    },
+    "total_scores": 4187,
+    "new_scores": 3979,
+    "mask": "0x3be9",
+    "scale": 0.6,
+    "weight_file": "allpos_q.bin"
+  },
+  "w1_allpos_zm": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147,
+      "QLESS_PSQT": 208,
+      "OPEN_PSQT": 208,
+      "KK_CASTLE": 152,
+      "KING_SQ_Q": 128,
+      "FAST_STRAT": 64
+    },
+    "total_scores": 4187,
+    "new_scores": 3979,
+    "mask": "0x3be9",
+    "scale": 1.0,
+    "weight_file": "allpos_q_zm.bin"
+  },
+  "w1_full_qd9": {
+    "table_sizes": {
+      "BASE_PSQT": 208,
+      "KPSQ_4Z": 2432,
+      "KBOX_5x5": 250,
+      "PAWN_PAIRS": 390,
+      "SHELTER_2D": 147,
+      "QLESS_PSQT": 208,
+      "OPEN_PSQT": 208,
+      "MAT_IMB": 41,
+      "KK_CASTLE": 152,
+      "KING_SQ_Q": 128,
+      "FAST_STRAT": 64
+    },
+    "total_scores": 4228,
+    "new_scores": 3979,
+    "mask": "0x3fe9",
+    "scale": 0.75,
+    "weight_file": "full_qd9.bin"
+  }
+}

@@ -1,0 +1,226 @@
+# Founders of the Stockfish project and Fishtest infrastructure
+Tord Romstad
+Marco Costalba
+Joona Kiiski
+Gary Linscott
+
+# Authors and inventors of NNUE, training, and NNUE port
+Yu Nasu
+Motohiro Isozaki
+Hisayori Noda
+
+# All other authors of Stockfish code
+Aditya
+Adrian Petrescu
+Ajith Chandy Jose
+Alain Savard
+Alayan Feh
+Alexander Kure
+Alexander Pagel
+Alfredo Menezes
+Ali AlZhrani
+Andreas Matthies
+Andrei Vetrov
+Andrew Grant
+Andrey Neporada
+Andy Duplain
+Antoine Champion
+Aram Tumanian
+Arjun Temurnikar
+Artem Solopiy
+Auguste Pop
+Balint Pfliegel
+Ben Chaney
+Ben Koshy
+Bill Henry
+Bojun Guo
+borg323
+Boštjan Mejak
+braich
+Brian Sheppard
+Bruno de Melo Costa
+Bruno Pellanda
+Bryan Cross
+candirufish
+Chess13234
+Chris Cain
+clefrks
+Dale Weiler
+Daniel Axtens
+Daniel Dugovic
+Dan Schmidt
+Dariusz Orzechowski
+David
+David Zar
+Daylen Yang
+Deshawn Mohan-Smith
+Dieter Dobbelaere
+DiscanX
+Dominik Schlösser
+double-beep
+Douglas Matos Gomes
+Dubslow
+Eduardo Cáceres
+Eelco de Groot
+Elvin Liu
+erbsenzaehler
+Ernesto Gatti
+Fabian Beuke
+Fabian Fichter
+Fanael Linithien
+fanon
+Fauzi Akram Dabat
+Felix Wittmann
+gamander
+Gary Heckman
+George Sobala
+gguliash
+Giacomo Lorenzetti
+Gian-Carlo Pascutto
+Goh CJ
+Gontran Lemaire
+Goodkov Vasiliy Aleksandrovich
+Gregor Cramer
+GuardianRM
+Guy Vreuls
+Günther Demetz
+Henri Wiechers
+Hiraoka Takuya
+homoSapiensSapiens
+Hongzhi Cheng
+Ivan Ivec
+Jacques B.
+Jake Senne
+Jan Ondruš
+Jared Kish
+Jarrod Torriero
+Jean-Francois Romang
+Jean Gauthier
+Jekaa
+Jerry Donald Watson
+jjoshua2
+Jonathan Buladas Dumale
+Jonathan Calovski
+Jonathan McDermid
+Joost VandeVondele
+Joseph Ellis
+Joseph R. Prostko
+Jörg Oster
+Julian Willemer
+jundery
+Justin Blanchard
+Kelly Wilson
+Ken Takusagawa
+Kian E
+kinderchocolate
+Kiran Panditrao
+Kojirion
+Krystian Kuzniarek
+Leonardo Ljubičić
+Leonid Pechenik
+Liam Keegan
+Linmiao Xu
+Linus Arver
+loco-loco
+Lub van den Berg
+Luca Brivio
+Lucas Braesch
+Lyudmil Antonov
+Maciej Żenczykowski
+Malcolm Campbell
+Mark Tenzer
+marotear
+Matt Ginsberg
+Matthew Lai
+Matthew Sullivan
+Max A.
+Maxim Masiutin
+Maxim Molchanov
+Michael An
+Michael Byrne
+Michael Chaly
+Michael Stembera
+Michael Whiteley
+Michel Van den Bergh
+Miguel Lahoz
+Mikael Bäckman
+Mike Babigian
+Mira
+Miroslav Fontán
+Moez Jellouli
+Mohammed Li
+Muzhen J
+Nathan Rugg
+Nguyen Pham
+Nicklas Persson
+Nick Pelling
+Niklas Fiekas
+Nikolay Kostov
+Norman Schmidt
+notruck
+Ofek Shochat
+Ondrej Mosnáček
+Ondřej Mišina
+Oskar Werkelin Ahlin
+Pablo Vazquez
+Panthee
+Pascal Romaret
+Pasquale Pigazzini
+Patrick Jansen
+Peter Schneider
+Peter Zsifkovits
+PikaCat
+Praveen Kumar Tummala
+Prokop Randáček
+Rahul Dsilva
+Ralph Stößer
+Raminder Singh
+renouve
+Reuven Peleg
+Richard Lloyd
+Rodrigo Exterckötter Tjäder
+Rodrigo Roim
+Ronald de Man
+Ron Britvich
+rqs
+Rui Coelho
+Ryan Schmitt
+Ryan Takker
+Sami Kiminki
+Sebastian Buchwald
+Sergei Antonov
+Sergei Ivanov
+Sergio Vieri
+sf-x
+Shahin M. Shahin
+Shane Booth
+Shawn Varghese
+Siad Daboul
+Stefan Geschwentner
+Stefano Cardanobile
+Stefano Di Martino
+Steinar Gunderson
+Stéphane Nicolet
+Syine Mineta
+Thanar2
+thaspel
+theo77186
+Tomasz Sobczyk
+Tom Truscott
+Tom Vijlbrief
+Torsten Franz
+Torsten Hellwig
+Tracey Emery
+tttak
+Unai Corzo
+Uri Blass
+Vince Negri
+Viren
+windfishballad
+xefoci7612
+zz4032
+
+# Additionally, we acknowledge the authors and maintainers of fishtest,
+# an amazing and essential framework for Stockfish development!
+#
+# https://github.com/glinscott/fishtest/blob/master/AUTHORS

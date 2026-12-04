@@ -1,0 +1,9 @@
+{
+  "release_tag": "sf_19",
+  "git_commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "repo_url": "https://github.com/official-stockfish/Stockfish",
+  "default_net": "nn-1a298aa575a0.nnue",
+  "default_net_bytes": 98511183,
+  "default_net_sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+  "architecture": "SFNNv16 (HalfKAv2_hm + FullThreats + PP_3Wide, L1=1024, L2=32, L3=32, 8 buckets)"
+}

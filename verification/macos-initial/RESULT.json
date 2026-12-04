@@ -1,0 +1,78 @@
+{
+  "purpose": "small-scale reproduction of the F versus T3254 experiment; not an Elo confirmation",
+  "a": "F",
+  "b": "t3254",
+  "tc": "10+0.1",
+  "threads_per_engine": 1,
+  "hash_mib": 16,
+  "nnue": false,
+  "pairs": 4,
+  "games": 8,
+  "plies_validated": 1182,
+  "illegal_moves": 0,
+  "W": 3,
+  "D": 2,
+  "L": 3,
+  "opening_offset": 0,
+  "sha_a": "2b447f5342ee756f800ecbee6d8ec9a34cd12203b32da1c50b02e1f4bc834b6b",
+  "sha_b": "17b0f53418c4ac745706e1ebd36c150ef5923fd42720168a4280a1a7d66c64b9",
+  "pgn_sha256": "60ddd2a47a16cd3714d11bb92f8e2ed9d454ee37a779b0d0f38a60a2973519a0",
+  "results": [
+    {
+      "fen": "r1bqkb1r/2pn1pp1/1pn1p2p/p2pP3/3P4/2P2N2/PP1NBPPP/R1BQK2R w KQkq - 2 9",
+      "white": "A",
+      "result": "0-1",
+      "plies": 184,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1bqkb1r/2pn1pp1/1pn1p2p/p2pP3/3P4/2P2N2/PP1NBPPP/R1BQK2R w KQkq - 2 9",
+      "white": "B",
+      "result": "1-0",
+      "plies": 187,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1b1kb1r/p1pq1pp1/1pn1p2p/3pP3/3P2nP/5NP1/PPPB1P2/RN1QKB1R w KQkq - 1 9",
+      "white": "A",
+      "result": "1-0",
+      "plies": 191,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1b1kb1r/p1pq1pp1/1pn1p2p/3pP3/3P2nP/5NP1/PPPB1P2/RN1QKB1R w KQkq - 1 9",
+      "white": "B",
+      "result": "1-0",
+      "plies": 149,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1bqk2r/1ppnbppp/p3pn2/2Pp4/3P3P/1QN1PN2/PP3PP1/R1B1KB1R w KQkq - 1 9",
+      "white": "A",
+      "result": "1-0",
+      "plies": 123,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1bqk2r/1ppnbppp/p3pn2/2Pp4/3P3P/1QN1PN2/PP3PP1/R1B1KB1R w KQkq - 1 9",
+      "white": "B",
+      "result": "0-1",
+      "plies": 134,
+      "termination": "normal"
+    },
+    {
+      "fen": "rn1qkbnr/p2p1pp1/bp2p2p/8/4PB2/2NQ1N2/PP3PPP/3RKB1R w Kkq - 4 9",
+      "white": "A",
+      "result": "1/2-1/2",
+      "plies": 65,
+      "termination": "normal"
+    },
+    {
+      "fen": "rn1qkbnr/p2p1pp1/bp2p2p/8/4PB2/2NQ1N2/PP3PPP/3RKB1R w Kkq - 4 9",
+      "white": "B",
+      "result": "1/2-1/2",
+      "plies": 149,
+      "termination": "normal"
+    }
+  ]
+}

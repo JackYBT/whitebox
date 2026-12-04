@@ -1,0 +1,301 @@
+{
+  "pass": true,
+  "claims": [
+    {
+      "component": "F",
+      "tag": "C1",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/F/books/book.txt",
+          "sha256": "d1adb33cc7bca8401484fb494c20d045b27b3bd4a0a7fb2886486fde92a70e0f"
+        },
+        {
+          "book": "evidence/F/books/confirm.txt",
+          "sha256": "9d30cb9652d4bf0c1e3ca12f6bb6c52697c9f3997fa90823af2116a5bd9e602d"
+        }
+      ]
+    },
+    {
+      "component": "F",
+      "tag": "C1L",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/F/books/book.txt",
+          "sha256": "d1adb33cc7bca8401484fb494c20d045b27b3bd4a0a7fb2886486fde92a70e0f"
+        },
+        {
+          "book": "evidence/F/books/confirm.txt",
+          "sha256": "9d30cb9652d4bf0c1e3ca12f6bb6c52697c9f3997fa90823af2116a5bd9e602d"
+        }
+      ]
+    },
+    {
+      "component": "F",
+      "tag": "C2",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/F/books/book.txt",
+          "sha256": "d1adb33cc7bca8401484fb494c20d045b27b3bd4a0a7fb2886486fde92a70e0f"
+        },
+        {
+          "book": "evidence/F/books/confirm.txt",
+          "sha256": "9d30cb9652d4bf0c1e3ca12f6bb6c52697c9f3997fa90823af2116a5bd9e602d"
+        }
+      ]
+    },
+    {
+      "component": "F",
+      "tag": "C2L",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/F/books/book.txt",
+          "sha256": "d1adb33cc7bca8401484fb494c20d045b27b3bd4a0a7fb2886486fde92a70e0f"
+        },
+        {
+          "book": "evidence/F/books/confirm.txt",
+          "sha256": "9d30cb9652d4bf0c1e3ca12f6bb6c52697c9f3997fa90823af2116a5bd9e602d"
+        }
+      ]
+    },
+    {
+      "component": "pairs",
+      "tag": "C1_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/pairs/books/book.txt",
+          "sha256": "801fa4d10bf92ee83e953d4e568661e55ea283a60fba353832aec979385a6ffd"
+        },
+        {
+          "book": "evidence/pairs/books/confirm.txt",
+          "sha256": "d6f2f79283c46ccd4ba43eb2cd2e0501050b75d1cff1e1a794f0758c07b87747"
+        }
+      ]
+    },
+    {
+      "component": "pairs",
+      "tag": "C1_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/pairs/books/book.txt",
+          "sha256": "801fa4d10bf92ee83e953d4e568661e55ea283a60fba353832aec979385a6ffd"
+        },
+        {
+          "book": "evidence/pairs/books/confirm.txt",
+          "sha256": "d6f2f79283c46ccd4ba43eb2cd2e0501050b75d1cff1e1a794f0758c07b87747"
+        }
+      ]
+    },
+    {
+      "component": "pairs",
+      "tag": "C2_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/pairs/books/book.txt",
+          "sha256": "801fa4d10bf92ee83e953d4e568661e55ea283a60fba353832aec979385a6ffd"
+        },
+        {
+          "book": "evidence/pairs/books/confirm.txt",
+          "sha256": "d6f2f79283c46ccd4ba43eb2cd2e0501050b75d1cff1e1a794f0758c07b87747"
+        }
+      ]
+    },
+    {
+      "component": "pairs",
+      "tag": "C2_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/pairs/books/book.txt",
+          "sha256": "801fa4d10bf92ee83e953d4e568661e55ea283a60fba353832aec979385a6ffd"
+        },
+        {
+          "book": "evidence/pairs/books/confirm.txt",
+          "sha256": "d6f2f79283c46ccd4ba43eb2cd2e0501050b75d1cff1e1a794f0758c07b87747"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_MAIN_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/book.txt",
+          "sha256": "694a8922e9f3e07ad68414bf7264c7827ab754ee41fc61c69568c9698ea6c821"
+        },
+        {
+          "book": "evidence/gemini/books/confirm_final.txt",
+          "sha256": "b5e76065acc351d56aa36c68033f0d95b1f711ac1b4401e2e782e86f366b3788"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_MAIN_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/book.txt",
+          "sha256": "694a8922e9f3e07ad68414bf7264c7827ab754ee41fc61c69568c9698ea6c821"
+        },
+        {
+          "book": "evidence/gemini/books/confirm_final.txt",
+          "sha256": "b5e76065acc351d56aa36c68033f0d95b1f711ac1b4401e2e782e86f366b3788"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_MIN_10",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/book.txt",
+          "sha256": "694a8922e9f3e07ad68414bf7264c7827ab754ee41fc61c69568c9698ea6c821"
+        },
+        {
+          "book": "evidence/gemini/books/confirm_final.txt",
+          "sha256": "b5e76065acc351d56aa36c68033f0d95b1f711ac1b4401e2e782e86f366b3788"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_MIN_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/book.txt",
+          "sha256": "694a8922e9f3e07ad68414bf7264c7827ab754ee41fc61c69568c9698ea6c821"
+        },
+        {
+          "book": "evidence/gemini/books/confirm_final.txt",
+          "sha256": "b5e76065acc351d56aa36c68033f0d95b1f711ac1b4401e2e782e86f366b3788"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R2_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r2_final.txt",
+          "sha256": "1f7cfc35a3150bc96a65d92f33caf38fad0d7e02d9a0481b7ed548e8e98b62a2"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R2_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r2_final.txt",
+          "sha256": "1f7cfc35a3150bc96a65d92f33caf38fad0d7e02d9a0481b7ed548e8e98b62a2"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R3_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r3_final.txt",
+          "sha256": "d87cc3abb9f03eeea2ac3e1a5d246bc36998784b7be2e1dbc714169d1adf03ad"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R3_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r3_final.txt",
+          "sha256": "d87cc3abb9f03eeea2ac3e1a5d246bc36998784b7be2e1dbc714169d1adf03ad"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R4_10",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r4_final.txt",
+          "sha256": "af432eb1ece725699f61e0f531c6e0b9d67ecad806ed219c5d07d2d4a1ce5f6f"
+        }
+      ]
+    },
+    {
+      "component": "gemini",
+      "tag": "CONF_R4_60",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/gemini/books/confirm_r4_final.txt",
+          "sha256": "af432eb1ece725699f61e0f531c6e0b9d67ecad806ed219c5d07d2d4a1ce5f6f"
+        }
+      ]
+    },
+    {
+      "component": "aclean",
+      "tag": "CONF_STC",
+      "pairs": 8000,
+      "distinct_positions": 8000,
+      "covering_source_books": [
+        {
+          "book": "evidence/aclean/books/book.txt",
+          "sha256": "bc7a055cfad89a75952c5d3611eb6742711f1e20e8c6a4f9e13f0631773358cb"
+        },
+        {
+          "book": "evidence/aclean/books/confirm.txt",
+          "sha256": "d39d9e8b6e9f762d1b89af85fdd0621f1f68070e16d78bccc730b375ff30880e"
+        }
+      ]
+    },
+    {
+      "component": "aclean",
+      "tag": "CONF_LTC",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/aclean/books/book.txt",
+          "sha256": "bc7a055cfad89a75952c5d3611eb6742711f1e20e8c6a4f9e13f0631773358cb"
+        },
+        {
+          "book": "evidence/aclean/books/ltc.txt",
+          "sha256": "d25d48fbea88b26b08727d3d90212d00227d1fc136b15c27c4f06b4112d1abc2"
+        }
+      ]
+    }
+  ]
+}

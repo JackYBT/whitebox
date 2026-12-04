@@ -1,0 +1,142 @@
+[
+ {
+  "tag": "CONF_STC",
+  "label": "AClean CONFIRM 10+0.1 (16k fresh)",
+  "nps": "0.965 [0.947, 0.982]"
+ },
+ {
+  "tag": "CONF_LTC",
+  "label": "AClean CONFIRM 60+0.6 (1k fresh)",
+  "nps": "0.965"
+ },
+ {
+  "tag": "S_AClean",
+  "label": "AClean screen 10+0.1",
+  "nps": "0.965 [0.947, 0.982]"
+ },
+ {
+  "tag": "S_AC",
+  "label": "AC (mean A,C) screen",
+  "nps": "0.954 [0.933, 0.976]"
+ },
+ {
+  "tag": "S_ALL3",
+  "label": "ALL3 (mean A,B,C) screen",
+  "nps": "0.943 [0.920, 0.966]"
+ },
+ {
+  "tag": "S_B",
+  "label": "B (SF19-net-seeded) screen",
+  "nps": "0.910 [0.891, 0.928]"
+ },
+ {
+  "tag": "ABL_ACS",
+  "label": "Ablation: AClean search+tempo only (8k)",
+  "nps": "0.969 [0.954, 0.984]"
+ },
+ {
+  "tag": "ABL_ACE",
+  "label": "Ablation: AClean eval numbers only (8k)",
+  "nps": "0.983 [0.965, 1.002]"
+ },
+ {
+  "tag": "S2_DE",
+  "label": "Round 2 DE screen",
+  "nps": "0.988 [0.962, 1.014]"
+ },
+ {
+  "tag": "S2_DE_vs_AClean",
+  "label": "Round 2 DE vs AClean (head-to-head)",
+  "nps": "1.001 vs AClean"
+ },
+ {
+  "tag": "S3_GACS",
+  "label": "Run 2: G + AClean search, vs G (8k)",
+  "nps": "0.963 [0.945, 0.980] vs G"
+ },
+ {
+  "tag": "S3_GSP",
+  "label": "Run 2: G + SPSA mean (25), vs G (8k)",
+  "nps": "1.004 [0.983, 1.024] vs G"
+ },
+ {
+  "tag": "S3_GSPC",
+  "label": "Run 2: G_SPC (3 numbers), vs G (8k)",
+  "nps": "0.984 [0.961, 1.007] vs G"
+ },
+ {
+  "tag": "CONF3_STC",
+  "label": "Run 2: G_SPC CONFIRM vs G (16k fresh)",
+  "nps": "0.984 vs G"
+ },
+ {
+  "tag": "CONF3_LTC",
+  "label": "Run 2: G_SPC 60+0.6 vs G (1k fresh)",
+  "nps": "0.984 vs G"
+ },
+ {
+  "tag": "S4_CK350",
+  "label": "R3 champ+KATT 350 vs champ (screen)",
+  "nps": "0.996"
+ },
+ {
+  "tag": "S4_CK350S6",
+  "label": "R3 champ+KATT x0.6 vs champ (screen)",
+  "nps": "~1.0"
+ },
+ {
+  "tag": "S4_CKAD",
+  "label": "R3 champ+KATT v2 vs champ (screen)",
+  "nps": "0.912"
+ },
+ {
+  "tag": "S4_BK350",
+  "label": "R3 T3254+KATT 350 (screen)",
+  "nps": "0.926"
+ },
+ {
+  "tag": "S4_BKAD",
+  "label": "R3 T3254+KATT v2 (screen)",
+  "nps": "0.886"
+ },
+ {
+  "tag": "S5_CKPP",
+  "label": "R3 champ+KPP vs champ (screen)",
+  "nps": "0.986"
+ },
+ {
+  "tag": "S5_BKPP",
+  "label": "R3 T3254+KPP (screen)",
+  "nps": "~1.0"
+ },
+ {
+  "tag": "S5_CMAT",
+  "label": "R3 champ+MAT vs champ (screen)",
+  "nps": "1.012"
+ },
+ {
+  "tag": "S5_BMAT",
+  "label": "R3 T3254+MAT (screen)",
+  "nps": "~1.0"
+ },
+ {
+  "tag": "CONF5_CMAT",
+  "label": "R3 champ+MAT vs champ CONFIRM 16k",
+  "nps": "1.012"
+ },
+ {
+  "tag": "CONF5_BMAT",
+  "label": "R3 T3254+MAT CONFIRM 16k",
+  "nps": "~1.0"
+ },
+ {
+  "tag": "LTC5_CMAT",
+  "label": "R3 champ+MAT vs champ 60+0.6 1k",
+  "nps": "1.012"
+ },
+ {
+  "tag": "LTC5_BMAT",
+  "label": "R3 T3254+MAT 60+0.6 1k",
+  "nps": "~1.0"
+ }
+]

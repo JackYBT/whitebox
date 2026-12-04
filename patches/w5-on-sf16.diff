@@ -1,0 +1,1372 @@
+--- a/src/evaluate.cpp
++++ b/src/evaluate.cpp
+@@ -32,12 +32,31 @@
+ #include "material.h"
+ #include "misc.h"
+ #include "pawns.h"
++#include "sf19_tables.h"
+ #include "thread.h"
+ #include "timeman.h"
+ #include "uci.h"
+ #include "incbin/incbin.h"
+ #include "nnue/evaluate_nnue.h"
+ 
++#include <algorithm>
++namespace Stockfish::SF19Tempo3254 {
++
++// Rule 1 from SF19TO15-GEMINI (../verify-principles/patches/B.patch, ../rebase-sf16/trees/gem):
++// WDL-calibrated smooth tempo indexed by material units u in [0..24] (32..54 pre-rule50).
++constexpr int TempoByUnits[25] = {
++    32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
++    44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 54
++};
++
++inline int side_to_move_tempo(const Position& pos) {
++    int units = pos.count<KNIGHT>() + pos.count<BISHOP>()
++              + 2 * pos.count<ROOK>() + 4 * pos.count<QUEEN>();
++    return TempoByUnits[std::min(units, 24)];
++}
++
++} // namespace Stockfish::SF19Tempo3254
++
+ // Macro to embed the default efficiently updatable neural network (NNUE) file
+ // data in the engine binary (using incbin.h, by Dale Weiler).
+ // This macro invocation will declare the following three variables
+@@ -208,77 +227,76 @@
+ 
+   // MobilityBonus[PieceType-2][attacked] contains bonuses for middle and end game,
+   // indexed by piece type and number of attacked squares in the mobility area.
+-  constexpr Score MobilityBonus[][32] = {
+-    { S(-62,-79), S(-53,-57), S(-12,-31), S( -3,-17), S(  3,  7), S( 12, 13), // Knight
+-      S( 21, 16), S( 28, 21), S( 37, 26) },
+-    { S(-47,-59), S(-20,-25), S( 14, -8), S( 29, 12), S( 39, 21), S( 53, 40), // Bishop
+-      S( 53, 56), S( 60, 58), S( 62, 65), S( 69, 72), S( 78, 78), S( 83, 87),
+-      S( 91, 88), S( 96, 98) },
+-    { S(-60,-82), S(-24,-15), S(  0, 17) ,S(  3, 43), S(  4, 72), S( 14,100), // Rook
+-      S( 20,102), S( 30,122), S( 41,133), S(41 ,139), S( 41,153), S( 45,160),
+-      S( 57,165), S( 58,170), S( 67,175) },
+-    { S(-29,-49), S(-16,-29), S( -8, -8), S( -8, 17), S( 18, 39), S( 25, 54), // Queen
+-      S( 23, 59), S( 37, 73), S( 41, 76), S( 54, 95), S( 65, 95) ,S( 68,101),
+-      S( 69,124), S( 70,128), S( 70,132), S( 70,133) ,S( 71,136), S( 72,140),
+-      S( 74,147), S( 76,149), S( 90,153), S(104,169), S(105,171), S(106,171),
+-      S(112,178), S(114,185), S(114,187), S(119,221) }
++  constexpr Score MobilityBonusQ[2][4][32] = {
++    {
++      { S( -37, -49), S( -56, -59), S( -23, -33), S(  -8, -10), S(   1,   4), S(  12,  11), S(  22,  11), S(  29,  10), S(  32,  13) },
++      { S( -24, -27), S( -11, -30), S(  21, -18), S(  31,   7), S(  42,  20), S(  48,  44), S(  50,  52), S(  55,  58), S(  56,  61), S(  63,  66), S(  66,  76), S(  75,  81), S(  91,  93), S(  95, 100) },
++      { S( -37, -40), S( -28, -14), S(  -3,  26), S(   6,  50), S(  11,  80), S(  18, 101), S(  25, 105), S(  32, 117), S(  39, 124), S(  39, 135), S(  39, 143), S(  43, 148), S(  45, 155), S(  52, 159), S(  57, 165) },
++      { S( -23, -46), S(   0, -15), S(   7,  -1), S(  11,  17), S(  24,  37), S(  33,  53), S(  36,  64), S(  43,  79), S(  47,  94), S(  52, 101), S(  58, 108), S(  61, 114), S(  63, 130), S(  64, 133), S(  64, 137), S(  64, 139), S(  70, 142), S(  68, 146), S(  67, 148), S(  75, 142), S(  83, 145), S(  90, 154), S(  98, 149), S( 101, 153), S( 108, 160), S( 111, 171), S( 115, 182), S( 118, 212) },
++    },
++    {
++      { S( -62, -55), S( -59, -72), S( -18, -30), S(  -9,  -9), S(   3,   6), S(  14,  14), S(  26,  14), S(  35,  18), S(  40,  14) },
++      { S( -45, -35), S( -12, -27), S(  18,  -5), S(  30,  18), S(  38,  32), S(  49,  45), S(  51,  57), S(  59,  60), S(  63,  66), S(  71,  69), S(  79,  71), S(  82,  75), S(  86,  80), S(  91,  76) },
++      { S( -58,-135), S(  -7, -14), S(  13,  34), S(  14,  63), S(   8,  90), S(  14, 107), S(  18, 117), S(  20, 126), S(  28, 136), S(  34, 141), S(  33, 152), S(  43, 155), S(  49, 155), S(  60, 162), S(  67, 166) },
++      { S( -29, -49), S( -16, -29), S(  -8,  -8), S(  -8,  17), S(  18,  39), S(  25,  54), S(  23,  59), S(  37,  73), S(  41,  76), S(  54,  95), S(  65,  95), S(  68, 101), S(  69, 124), S(  70, 128), S(  70, 132), S(  70, 133), S(  71, 136), S(  72, 140), S(  74, 147), S(  76, 149), S(  90, 153), S( 104, 169), S( 105, 171), S( 106, 171), S( 112, 178), S( 114, 185), S( 114, 187), S( 119, 221) },
++    },
+   };
+ 
+   // BishopPawns[distance from edge] contains a file-dependent penalty for pawns on
+   // squares of the same color as our bishop.
+   constexpr Score BishopPawns[int(FILE_NB) / 2] = {
+-    S(3, 8), S(3, 9), S(2, 7), S(3, 7)
++    S(   2,    7), S(   3,    7), S(   2,    6), S(   3,    6)
+   };
+ 
+   // KingProtector[knight/bishop] contains penalty for each distance unit to own king
+-  constexpr Score KingProtector[] = { S(9, 9), S(7, 9) };
++  constexpr Score KingProtector[] = { S(   9,    4), S(   7,    5) };
+ 
+   // Outpost[knight/bishop] contains bonuses for each knight or bishop occupying a
+   // pawn protected square on rank 4 to 6 which is also safe from a pawn attack.
+-  constexpr Score Outpost[] = { S(54, 34), S(31, 25) };
++  constexpr Score Outpost[] = { S(  46,   35), S(  28,   21) };
+ 
+   // PassedRank[Rank] contains a bonus according to the rank of a passed pawn
+   constexpr Score PassedRank[RANK_NB] = {
+-    S(0, 0), S(2, 38), S(15, 36), S(22, 50), S(64, 81), S(166, 184), S(284, 269)
++    S(0, 0), S(   0,   28), S(   9,   29), S(  15,   41), S(  53,   84), S( 169,  207), S( 304,  320)
+   };
+ 
+-  constexpr Score RookOnClosedFile = S(10, 5);
+-  constexpr Score RookOnOpenFile[] = { S(18, 8), S(49, 26) };
++  constexpr Score RookOnClosedFile = S(  12,    2);
++  constexpr Score RookOnOpenFile[] = { S(  23,   10), S(  47,   22) };
+ 
+   // ThreatByMinor/ByRook[attacked PieceType] contains bonuses according to
+   // which piece type attacks which one. Attacks on lesser pieces which are
+   // pawn-defended are not considered.
+   constexpr Score ThreatByMinor[PIECE_TYPE_NB] = {
+-    S(0, 0), S(6, 37), S(64, 50), S(82, 57), S(103, 130), S(81, 163)
++    S(0, 0), S(   6,   37), S(  64,   50), S(  82,   57), S( 103,  130), S(  81,  163)
+   };
+ 
+   constexpr Score ThreatByRook[PIECE_TYPE_NB] = {
+-    S(0, 0), S(3, 44), S(36, 71), S(44, 59), S(0, 39), S(60, 39)
++    S(0, 0), S(   3,   44), S(  36,   71), S(  44,   59), S(   0,   39), S(  60,   39)
+   };
+ 
+   constexpr Value CorneredBishop = Value(50);
+ 
+   // Assorted bonuses and penalties
+-  constexpr Score UncontestedOutpost  = S(  0, 10);
+-  constexpr Score BishopOnKingRing    = S( 24,  0);
+-  constexpr Score BishopXRayPawns     = S(  4,  5);
++  constexpr Score UncontestedOutpost  = S(   0,    6);
++  constexpr Score BishopOnKingRing    = S(  29,   15);
++  constexpr Score BishopXRayPawns     = S(   7,    3);
+   constexpr Score FlankAttacks        = S(  8,  0);
+-  constexpr Score Hanging             = S( 72, 40);
+-  constexpr Score KnightOnQueen       = S( 16, 11);
+-  constexpr Score LongDiagonalBishop  = S( 45,  0);
+-  constexpr Score MinorBehindPawn     = S( 18,  3);
+-  constexpr Score PassedFile          = S( 13,  8);
++  constexpr Score Hanging             = S(  72,   40);
++  constexpr Score KnightOnQueen       = S(  16,   11);
++  constexpr Score LongDiagonalBishop  = S(  34,   20);
++  constexpr Score MinorBehindPawn     = S(  13,   13);
++  constexpr Score PassedFile          = S(  11,    6);
+   constexpr Score PawnlessFlank       = S( 19, 97);
+-  constexpr Score ReachableOutpost    = S( 33, 19);
+-  constexpr Score RestrictedPiece     = S(  6,  7);
+-  constexpr Score RookOnKingRing      = S( 16,  0);
+-  constexpr Score SliderOnQueen       = S( 62, 21);
+-  constexpr Score ThreatByKing        = S( 24, 87);
+-  constexpr Score ThreatByPawnPush    = S( 48, 39);
+-  constexpr Score ThreatBySafePawn    = S(167, 99);
+-  constexpr Score TrappedRook         = S( 55, 13);
+-  constexpr Score WeakQueenProtection = S( 14,  0);
+-  constexpr Score WeakQueen           = S( 57, 19);
++  constexpr Score ReachableOutpost    = S(  29,   24);
++  constexpr Score RestrictedPiece     = S(   6,    7);
++  constexpr Score RookOnKingRing      = S(  33,    2);
++  constexpr Score SliderOnQueen       = S(  62,   21);
++  constexpr Score ThreatByKing        = S(  24,   87);
++  constexpr Score ThreatByPawnPush    = S(  48,   39);
++  constexpr Score ThreatBySafePawn    = S( 167,   99);
++  constexpr Score TrappedRook         = S(  28,    5);
++  constexpr Score WeakQueenProtection = S(  14,    0);
++  constexpr Score WeakQueen           = S(  47,   19);
+ 
+ 
+ #undef S
+@@ -426,7 +444,7 @@
+             score += BishopOnKingRing;
+ 
+         int mob = popcount(b & mobilityArea[Us]);
+-        mobility[Us] += MobilityBonus[Pt - 2][mob];
++        mobility[Us] += MobilityBonusQ[pos.count<QUEEN>() == 0][Pt - 2][mob];
+ 
+         if constexpr (Pt == BISHOP || Pt == KNIGHT)
+         {
+@@ -780,6 +798,8 @@
+             // If blockSq is not the queening square then consider also a second push
+             if (r != RANK_7)
+                 bonus -= make_score(0, king_proximity(Us, blockSq + Up) * w);
++            bonus += SF19Tables::ExistDelta[159] * ((king_proximity(Them, blockSq) * 19 / 4) * w / 16)
++                   - SF19Tables::ExistDelta[160] * ((king_proximity(Us, blockSq) * 2 + (r != RANK_7 ? king_proximity(Us, blockSq + Up) : 0)) * w / 16);
+ 
+             // If the pawn is free to advance, then increase the bonus
+             if (pos.empty(blockSq))
+@@ -806,7 +826,7 @@
+                 if ((pos.pieces(Us) & bb) || (attackedBy[Us][ALL_PIECES] & blockSq))
+                     k += 5;
+ 
+-                bonus += make_score(k * w, k * w);
++                bonus += make_score(k * w, k * w) + SF19Tables::ExistDelta[161] * (k * w / 32);
+             }
+         } // r > RANK_3
+ 
+@@ -980,7 +1000,32 @@
+     // the position object (material + piece square tables) and the material
+     // imbalance. Score is computed internally from the white point of view.
+     Score score = pos.psq_score() + me->imbalance();
++    {
++        int wk = int(pos.square<KING>(WHITE)), wf = (wk & 7) >= 4 ? 1 : 0;
++        int wz = SF19Tables::king_zone(wk ^ (wf * 7));
++        int bk = int(flip_rank(pos.square<KING>(BLACK))), bf = (bk & 7) >= 4 ? 1 : 0;
++        int bz = SF19Tables::king_zone(bk ^ (bf * 7));
++        score += Score(pos.kacc_at(wz * 2 + wf)) - Score(pos.kacc_at(8 + bz * 2 + bf));
++    }
++    if (!pos.count<QUEEN>()) score += Score(pos.kacc_at(SF19Tables::QLESS_SLOT));
++    {
++        int openNum = std::clamp(pos.count<KNIGHT>() + pos.count<BISHOP>() + 2 * pos.count<ROOK>() + 4 * pos.count<QUEEN>() - 16, 0, 8);
++        if (openNum) {
++            Score os = Score(pos.kacc_at(SF19Tables::OPEN_SLOT));
++            score += make_score(mg_value(os) * openNum / 8, eg_value(os) * openNum / 8);
++        }
++    }
++    {
++        if (pos.count<ALL_PIECES>() <= 12)
++            score += Score(pos.kacc_at(SF19Tables::ENDG_SLOT));
++        int closedNum = std::clamp(pos.count<PAWN>() - 8, 0, 8);
++        if (closedNum) {
++            Score cs = Score(pos.kacc_at(SF19Tables::CLOSED_SLOT));
++            score += make_score(mg_value(cs) * closedNum / 8, eg_value(cs) * closedNum / 8);
++        }
++    }
+ 
++
+     // Probe the pawn hash table
+     pe = Pawns::probe(pos);
+     score += pe->pawn_score(WHITE) - pe->pawn_score(BLACK);
+@@ -1011,7 +1056,46 @@
+     // More complex interactions that require fully populated attack bitboards
+     score +=  king<   WHITE>() - king<   BLACK>()
+             + passed< WHITE>() - passed< BLACK>();
++    score += pe->king_extra(WHITE, pos.count<QUEEN>(BLACK) > 0) - pe->king_extra(BLACK, pos.count<QUEEN>(WHITE) > 0);
++    {
++        auto box_pcs = [&](Color us) -> Score {
++            Square ksq = pos.square<KING>(us);
++            Bitboard near = (pos.pieces() ^ pos.pieces(PAWN, KING)) & SF19Tables::KBoxMask[us][ksq];
++            if (!near) return SCORE_ZERO;
++            int oppQ = pos.count<QUEEN>(~us) > 0 ? 1 : 0;
++            const uint8_t* cmap = SF19Tables::KBoxCell[us][ksq];
++            const Score (*pcTbl)[25] = SF19Tables::KboxQByPc[oppQ][us];
++            Score sc = SCORE_ZERO;
++            while (near) { Square sq = pop_lsb(near); sc += pcTbl[pos.piece_on(sq)][cmap[sq]]; }
++            return sc;
++        };
++        score += box_pcs(WHITE) - box_pcs(BLACK);
++    }
++    {
++        int wk = int(pos.square<KING>(WHITE)), bk = int(pos.square<KING>(BLACK));
++        int wf = (wk & 7) >= 4 ? 7 : 0, bf = (bk & 7) >= 4 ? 7 : 0;
++        int sameFlank = (wf == bf) ? 1 : 0;
++        int kzW = SF19Tables::king_zone_4(wk ^ wf);
++        int kzB = SF19Tables::king_zone_4((bk ^ 56) ^ bf);
++        int df = std::abs((wk & 7) - (bk & 7));
++        int drW = (bk >> 3) - (wk >> 3) + 7;
++        int drB = ((wk ^ 56) >> 3) - ((bk ^ 56) >> 3) + 7;
++        score += SF19Tables::KKCastleTable[df * 15 + drW]
++               + SF19Tables::KKCastleTable[120 + (kzW * 4 + kzB) * 2 + sameFlank]
++               - SF19Tables::KKCastleTable[df * 15 + drB]
++               - SF19Tables::KKCastleTable[120 + (kzB * 4 + kzW) * 2 + sameFlank];
++    }
++    {
++        int units = std::min(pos.count<KNIGHT>() + pos.count<BISHOP>() + 2 * pos.count<ROOK>() + 4 * pos.count<QUEEN>(), 24);
++        int qcnt = pos.count<QUEEN>();
++        int qbk = (qcnt >= 2) ? 0 : (qcnt == 1 ? 1 : (units >= 6 ? 2 : 3));
++        int wk = int(pos.square<KING>(WHITE)), bk = int(flip_rank(pos.square<KING>(BLACK)));
++        int wf = wk & 7, bf = bk & 7;
++        score += SF19Tables::KingSqQTable[qbk * 32 + (wk >> 3) * 4 + (wf < 4 ? wf : 7 - wf)]
++               - SF19Tables::KingSqQTable[qbk * 32 + (bk >> 3) * 4 + (bf < 4 ? bf : 7 - bf)];
++    }
+ 
++
+     if (lazy_skip(LazyThreshold2))
+         goto make_v;
+ 
+@@ -1034,8 +1118,8 @@
+     // Evaluation grain
+     v = (v / 16) * 16;
+ 
+-    // Side to move point of view
+-    v = (pos.side_to_move() == WHITE ? v : -v);
++    // Side to move point of view (+ SF19 WDL-calibrated smooth tempo 32..54)
++    v = (pos.side_to_move() == WHITE ? v : -v) + Value(SF19Tempo3254::side_to_move_tempo(pos));
+ 
+     return v;
+   }
+--- a/src/pawns.cpp
++++ b/src/pawns.cpp
+@@ -23,6 +23,7 @@
+ #include "pawns.h"
+ #include "position.h"
+ #include "thread.h"
++#include "sf19_tables.h"
+ 
+ namespace Stockfish {
+ 
+@@ -32,15 +33,15 @@
+   #define S(mg, eg) make_score(mg, eg)
+ 
+   // Pawn penalties
+-  constexpr Score Backward      = S( 6, 19);
+-  constexpr Score Doubled       = S(11, 51);
+-  constexpr Score DoubledEarly  = S(17,  7);
+-  constexpr Score Isolated      = S( 1, 20);
+-  constexpr Score WeakLever     = S( 2, 57);
+-  constexpr Score WeakUnopposed = S(15, 18);
++  constexpr Score Backward = S(2, 14);
++  constexpr Score Doubled = S(8, 47);
++  constexpr Score DoubledEarly = S(11, 11);
++  constexpr Score Isolated = S(0, 8);
++  constexpr Score WeakLever = S(3, 54);
++  constexpr Score WeakUnopposed = S(13, 23);
+ 
+   // Bonus for blocked pawns at 5th or 6th rank
+-  constexpr Score BlockedPawn[2] = { S(-19, -8), S(-7, 3) };
++  constexpr Score BlockedPawn[2] = { S(-16, -14), S(11, 1) };
+ 
+   constexpr Score BlockedStorm[RANK_NB] = {
+     S(0, 0), S(0, 0), S(64, 75), S(-3, 14), S(-12, 19), S(-7, 4), S(-10, 5)
+@@ -72,8 +73,8 @@
+ 
+   // KingOnFile[semi-open Us][semi-open Them] contains bonuses/penalties
+   // for king when the king is on a semi-open or open file.
+-  constexpr Score KingOnFile[2][2] = {{ S(-18,11), S(-6,-3)  },
+-                                     {  S(  0, 0), S( 5,-4) }};
++  constexpr Score KingOnFile[2][2] = {{ S(-13,7), S(4,-1) },
++                                     { S(0,-5), S(-15,4) }};
+ 
+   #undef S
+   #undef V
+@@ -104,7 +105,7 @@
+     Bitboard doubleAttackThem = pawn_double_attacks_bb<Them>(theirPawns);
+ 
+     e->passedPawns[Us] = 0;
+-    e->kingSquares[Us] = SQ_NONE;
++    e->kingSquares[Us] = uint8_t(SQ_NONE);
+     e->pawnAttacks[Us] = e->pawnAttacksSpan[Us] = pawn_attacks_bb<Us>(ourPawns);
+     e->blockedCount += popcount(shift<Up>(ourPawns) & (theirPawns | doubleAttackThem));
+ 
+@@ -169,6 +170,8 @@
+                    + 22 * popcount(support);
+ 
+             score += make_score(v, v * (r - 2) / 4);
++            if (r >= 1 && r <= 6) score += SF19Tables::ExistDelta[194 + r - 1] * (2 + bool(phalanx) - bool(opposed));
++            score += SF19Tables::ExistDelta[200] * popcount(support);
+         }
+ 
+         else if (!neighbours)
+@@ -220,6 +223,29 @@
+   e->scores[WHITE] = evaluate<WHITE>(pos, e);
+   e->scores[BLACK] = evaluate<BLACK>(pos, e);
+ 
++  for (int c = 0; c < 2; ++c) {
++      Color us = Color(c), them = ~us;
++      int our_sq[8], our_n = 0, opp_sq[8], opp_n = 0;
++      Bitboard p1 = pos.pieces(us, PAWN), p2 = pos.pieces(them, PAWN);
++      while (p1 && our_n < 8) our_sq[our_n++] = int(relative_square(us, pop_lsb(p1)));
++      while (p2 && opp_n < 8) opp_sq[opp_n++] = int(relative_square(us, pop_lsb(p2)));
++      Score pp = SCORE_ZERO;
++      for (int i = 0; i < our_n; ++i) {
++          int s1 = our_sq[i];
++          const int16_t* ownRow = SF19Tables::OwnPairSlot[s1];
++          const int16_t* oppRow = SF19Tables::OppPairSlot[s1];
++          for (int j = i + 1; j < our_n; ++j) {
++              int16_t sl = ownRow[our_sq[j]];
++              if (sl >= 0) pp += SF19Tables::PawnPairsTable[sl];
++          }
++          for (int j = 0; j < opp_n; ++j) {
++              int16_t sl = oppRow[opp_sq[j]];
++              if (sl >= 0) pp += SF19Tables::PawnPairsTable[sl];
++          }
++      }
++      e->scores[us] += pp;
++  }
++
+   return e;
+ }
+ 
+@@ -249,6 +275,12 @@
+ 
+       int d = edge_distance(f);
+       bonus += make_score(ShelterStrength[d][ourRank], 0);
++      if (ksq == pos.square<KING>(Us)) {
++          int rel_idx = (file_of(ksq) >= FILE_E) ? (int(center) + 1 - int(f)) : (int(f) - (int(center) - 1));
++          Score sh2 = SF19Tables::Shelter2DTable[rel_idx * 49 + std::min(ourRank, 6) * 7 + std::min(theirRank, 6)];
++          const_cast<Entry*>(this)->kingExtra[Us][0] += sh2;
++          const_cast<Entry*>(this)->kingExtra[Us][1] += sh2;
++      }
+ 
+       if (ourRank && (ourRank == theirRank - 1))
+           bonus -= BlockedStorm[theirRank];
+@@ -270,10 +302,11 @@
+ Score Entry::do_king_safety(const Position& pos) {
+ 
+   Square ksq = pos.square<KING>(Us);
+-  kingSquares[Us] = ksq;
+-  castlingRights[Us] = pos.castling_rights(Us);
++  kingSquares[Us] = uint8_t(ksq);
++  castlingRights[Us] = uint8_t(pos.castling_rights(Us));
+   auto compare = [](Score a, Score b) { return mg_value(a) < mg_value(b); };
+ 
++  kingExtra[Us][0] = kingExtra[Us][1] = SCORE_ZERO;
+   Score shelter = evaluate_shelter<Us>(pos, ksq);
+ 
+   // If we can castle use the bonus after castling if it is bigger
+@@ -293,6 +326,23 @@
+   else while (pawns)
+       minPawnDist = std::min(minPawnDist, distance(ksq, pop_lsb(pawns)));
+ 
++
++  {
++      Bitboard mask = SF19Tables::KBoxMask[Us][ksq];
++      Bitboard op = pos.pieces(Us, PAWN) & mask, tp = pos.pieces(~Us, PAWN) & mask;
++      if (op | tp) {
++          const uint8_t* cmap = SF19Tables::KBoxCell[Us][ksq];
++          Score ke0 = SCORE_ZERO, ke1 = SCORE_ZERO;
++          const Score* own0 = SF19Tables::KboxQByPc[0][Us][make_piece(Us, PAWN)];
++          const Score* own1 = SF19Tables::KboxQByPc[1][Us][make_piece(Us, PAWN)];
++          const Score* opp0 = SF19Tables::KboxQByPc[0][Us][make_piece(~Us, PAWN)];
++          const Score* opp1 = SF19Tables::KboxQByPc[1][Us][make_piece(~Us, PAWN)];
++          while (op) { uint8_t cell = cmap[pop_lsb(op)]; ke0 += own0[cell]; ke1 += own1[cell]; }
++          while (tp) { uint8_t cell = cmap[pop_lsb(tp)]; ke0 += opp0[cell]; ke1 += opp1[cell]; }
++          kingExtra[Us][0] += ke0;
++          kingExtra[Us][1] += ke1;
++      }
++  }
+   return shelter - make_score(0, 16 * minPawnDist);
+ }
+ 
+--- a/src/pawns.h
++++ b/src/pawns.h
+@@ -32,6 +32,7 @@
+ struct Entry {
+ 
+   Score pawn_score(Color c) const { return scores[c]; }
++  Score king_extra(Color c, int oppQ) const { return kingExtra[c][oppQ]; }
+   Bitboard pawn_attacks(Color c) const { return pawnAttacks[c]; }
+   Bitboard passed_pawns(Color c) const { return passedPawns[c]; }
+   Bitboard pawn_attacks_span(Color c) const { return pawnAttacksSpan[c]; }
+@@ -40,7 +41,7 @@
+ 
+   template<Color Us>
+   Score king_safety(const Position& pos) {
+-    return  kingSquares[Us] == pos.square<KING>(Us) && castlingRights[Us] == pos.castling_rights(Us)
++    return  kingSquares[Us] == uint8_t(pos.square<KING>(Us)) && castlingRights[Us] == uint8_t(pos.castling_rights(Us))
+           ? kingSafety[Us] : (kingSafety[Us] = do_king_safety<Us>(pos));
+   }
+ 
+@@ -55,9 +56,10 @@
+   Bitboard passedPawns[COLOR_NB];
+   Bitboard pawnAttacks[COLOR_NB];
+   Bitboard pawnAttacksSpan[COLOR_NB];
+-  Square kingSquares[COLOR_NB];
+   Score kingSafety[COLOR_NB];
+-  int castlingRights[COLOR_NB];
++  Score kingExtra[COLOR_NB][2];
++  uint8_t kingSquares[COLOR_NB];
++  uint8_t castlingRights[COLOR_NB];
+   int blockedCount;
+ };
+ 
+--- a/src/position.h
++++ b/src/position.h
+@@ -27,6 +27,9 @@
+ #include "bitboard.h"
+ #include "evaluate.h"
+ #include "psqt.h"
++#ifdef __SSE2__
++#include <emmintrin.h>
++#endif
+ #include "types.h"
+ 
+ #include "nnue/nnue_accumulator.h"
+@@ -162,6 +165,7 @@
+   bool has_repeated() const;
+   int rule50_count() const;
+   Score psq_score() const;
++  int32_t kacc_at(int i) const { return kacc[i]; }
+   Value psq_eg_stm() const;
+   Value non_pawn_material(Color c) const;
+   Value non_pawn_material() const;
+@@ -202,6 +206,7 @@
+   int gamePly;
+   Color sideToMove;
+   Score psq;
++  alignas(64) int32_t kacc[20];
+   bool chess960;
+ };
+ 
+@@ -410,6 +415,15 @@
+   pieceCount[pc]++;
+   pieceCount[make_piece(color_of(pc), ALL_PIECES)]++;
+   psq += PSQT::psq[pc][s];
++#ifdef __SSE2__
++  for (int i = 0; i < 5; ++i) {
++      __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&kacc[i * 4]));
++      __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&PSQT::kacc[pc][s][i * 4]));
++      _mm_storeu_si128(reinterpret_cast<__m128i*>(&kacc[i * 4]), _mm_add_epi32(a, b));
++  }
++#else
++  for (int i = 0; i < 20; ++i) kacc[i] += PSQT::kacc[pc][s][i];
++#endif
+ }
+ 
+ inline void Position::remove_piece(Square s) {
+@@ -422,6 +436,15 @@
+   pieceCount[pc]--;
+   pieceCount[make_piece(color_of(pc), ALL_PIECES)]--;
+   psq -= PSQT::psq[pc][s];
++#ifdef __SSE2__
++  for (int i = 0; i < 5; ++i) {
++      __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&kacc[i * 4]));
++      __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&PSQT::kacc[pc][s][i * 4]));
++      _mm_storeu_si128(reinterpret_cast<__m128i*>(&kacc[i * 4]), _mm_sub_epi32(a, b));
++  }
++#else
++  for (int i = 0; i < 20; ++i) kacc[i] -= PSQT::kacc[pc][s][i];
++#endif
+ }
+ 
+ inline void Position::move_piece(Square from, Square to) {
+@@ -434,6 +457,16 @@
+   board[from] = NO_PIECE;
+   board[to] = pc;
+   psq += PSQT::psq[pc][to] - PSQT::psq[pc][from];
++#ifdef __SSE2__
++  for (int i = 0; i < 5; ++i) {
++      __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&kacc[i * 4]));
++      __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&PSQT::kacc[pc][to][i * 4]));
++      __m128i c = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&PSQT::kacc[pc][from][i * 4]));
++      _mm_storeu_si128(reinterpret_cast<__m128i*>(&kacc[i * 4]), _mm_add_epi32(a, _mm_sub_epi32(b, c)));
++  }
++#else
++  for (int i = 0; i < 20; ++i) kacc[i] += PSQT::kacc[pc][to][i] - PSQT::kacc[pc][from][i];
++#endif
+ }
+ 
+ inline void Position::do_move(Move m, StateInfo& newSt) {
+--- a/src/psqt.cpp
++++ b/src/psqt.cpp
+@@ -20,9 +20,11 @@
+ #include "psqt.h"
+ 
+ #include <algorithm>
++#include <cstring>
+ 
+ #include "bitboard.h"
+ #include "types.h"
++#include "sf19_tables.h"
+ 
+ namespace Stockfish {
+ 
+@@ -106,6 +108,7 @@
+ {
+ 
+ Score psq[PIECE_NB][SQUARE_NB];
++alignas(64) int32_t kacc[PIECE_NB][SQUARE_NB][20];
+ 
+ // PSQT::init() initializes piece-square tables: the white halves of the tables are
+ // copied from Bonus[] and PBonus[], adding the piece value, then the black halves of
+@@ -119,13 +122,100 @@
+     for (Square s = SQ_A1; s <= SQ_H8; ++s)
+     {
+       File f = File(edge_distance(file_of(s)));
+-      psq[ pc][s] = score + (type_of(pc) == PAWN ? PBonus[rank_of(s)][file_of(s)]
+-                                                 : Bonus[pc][rank_of(s)][f]);
++      Score base_s = score + (type_of(pc) == PAWN ? PBonus[rank_of(s)][file_of(s)]
++                                                  : Bonus[pc][rank_of(s)][f]);
++      int sl = SF19Tables::base_psqt_slot(int(type_of(pc)) - 1, int(s));
++      if (sl >= 0) base_s += SF19Tables::BasePsqtDelta[sl];
++      psq[ pc][s] = base_s;
+       psq[~pc][flip_rank(s)] = -psq[pc][s];
+     }
+   }
++
++  std::memset(kacc, 0, sizeof(kacc));
++  for (int c = 0; c < 2; ++c) {
++      for (int pt0 = 0; pt0 < 6; ++pt0) {
++          Piece pc = make_piece(Color(c), PieceType(pt0 + 1));
++          for (int s = 0; s < 64; ++s) {
++              int rs_w = s, rs_b = s ^ 56;
++              if (pt0 < 5) {
++                  for (int z = 0; z < 4; ++z) {
++                      for (int fl = 0; fl < 2; ++fl) {
++                          int slW = SF19Tables::kpsq_slot(c == 0 ? 0 : 1, pt0, rs_w ^ (fl * 7));
++                          if (slW >= 0) kacc[pc][s][z * 2 + fl] = int32_t(SF19Tables::KpsqTable[z * 608 + slW]);
++                          int slB = SF19Tables::kpsq_slot(c == 1 ? 0 : 1, pt0, rs_b ^ (fl * 7));
++                          if (slB >= 0) kacc[pc][s][8 + z * 2 + fl] = int32_t(SF19Tables::KpsqTable[z * 608 + slB]);
++                      }
++                  }
++              }
++              { int sl = SF19Tables::base_psqt_slot(pt0, c == 0 ? rs_w : rs_b);
++                if (sl >= 0) { Score sc = SF19Tables::QlessPsqtTable[sl]; kacc[pc][s][SF19Tables::QLESS_SLOT] = int32_t(c == 0 ? sc : -sc); } }
++              { int sl = SF19Tables::base_psqt_slot(pt0, c == 0 ? rs_w : rs_b);
++                if (sl >= 0) { Score sc = SF19Tables::OpenPsqtTable[sl]; kacc[pc][s][SF19Tables::OPEN_SLOT] = int32_t(c == 0 ? sc : -sc); } }
++              { int sl = SF19Tables::base_psqt_slot(pt0, c == 0 ? rs_w : rs_b);
++                if (sl >= 0) {
++                    Score s0 = SF19Tables::Free2PsqtTable[sl];
++                    Score s1 = SF19Tables::Free2PsqtTable[208 + sl];
++                    kacc[pc][s][SF19Tables::ENDG_SLOT]   = int32_t(c == 0 ? s0 : -s0);
++                    kacc[pc][s][SF19Tables::CLOSED_SLOT] = int32_t(c == 0 ? s1 : -s1);
++                } }
++          }
++      }
++  }
++
++  std::memset(SF19Tables::KBoxCell, 0, sizeof(SF19Tables::KBoxCell));
++  for (int c = 0; c < 2; ++c) {
++      for (int ksq = 0; ksq < 64; ++ksq) {
++          int rksq = (c == 0) ? ksq : (ksq ^ 56);
++          int kfl = (rksq & 7) >= 4 ? 7 : 0;
++          int mk = rksq ^ kfl;
++          int mkf = mk & 7, mkr = mk >> 3;
++          Bitboard m = 0;
++          for (int sq = 0; sq < 64; ++sq) {
++              int rsq = ((c == 0) ? sq : (sq ^ 56)) ^ kfl;
++              int dx = (rsq & 7) - mkf, dy = (rsq >> 3) - mkr;
++              if (dx >= -2 && dx <= 2 && dy >= -1 && dy <= 3) {
++                  m |= (1ULL << sq);
++                  SF19Tables::KBoxCell[c][ksq][sq] = uint8_t((dy + 1) * 5 + (dx + 2));
++              }
++          }
++          SF19Tables::KBoxMask[c][ksq] = m;
++      }
++  }
++
++  std::memset(SF19Tables::KboxQByPc, 0, sizeof(SF19Tables::KboxQByPc));
++  for (int q = 0; q < 2; ++q)
++      for (int c = 0; c < 2; ++c)
++          for (int pc_c = 0; pc_c < 2; ++pc_c)
++              for (int pt = 1; pt <= 5; ++pt) {
++                  Piece pc = make_piece(Color(pc_c), PieceType(pt));
++                  int base = q * 250 + (pc_c == c ? 0 : 125) + (pt - 1) * 25;
++                  for (int cell = 0; cell < 25; ++cell)
++                      SF19Tables::KboxQByPc[q][c][pc][cell] = SF19Tables::KboxQTable[base + cell];
++              }
++
++  for (int s1 = 0; s1 < 64; ++s1) {
++      int f1 = s1 & 7, r1 = (s1 >> 3) - 1;
++      for (int s2 = 0; s2 < 64; ++s2) {
++          int f2 = s2 & 7, r2 = (s2 >> 3) - 1;
++          int df = std::abs(f1 - f2);
++          if (df > 2 || unsigned(r1) > 5 || unsigned(r2) > 5) {
++              SF19Tables::OwnPairSlot[s1][s2] = -1;
++              SF19Tables::OppPairSlot[s1][s2] = -1;
++          } else {
++              int is_cen = ((f1 >= 2 && f1 <= 5) && (f2 >= 2 && f2 <= 5)) ? 1 : 0;
++              int sl;
++              if (df == 0) { int a = std::min(r1, r2), d = std::max(r1, r2); sl = (a == d) ? -1 : (a * (11 - a) / 2 + (d - a - 1)); }
++              else if (df == 1) { int a = (f1 < f2) ? r1 : r2, d = (f1 < f2) ? r2 : r1; if (std::min(f1, f2) >= 4) std::swap(a, d); sl = 15 + a * 6 + d; }
++              else { int a = (f1 < f2) ? r1 : r2, d = (f1 < f2) ? r2 : r1; if (std::min(f1, f2) + 1 >= 4) std::swap(a, d); sl = 51 + a * 6 + d; }
++              SF19Tables::OwnPairSlot[s1][s2] = (sl >= 0) ? int16_t(is_cen * 87 + sl) : -1;
++              SF19Tables::OppPairSlot[s1][s2] = int16_t(174 + is_cen * 108 + df * 36 + r1 * 6 + r2);
++          }
++      }
++  }
+ }
+ 
+ } // namespace PSQT
++namespace SF19Tables { Bitboard KBoxMask[COLOR_NB][SQUARE_NB]; uint8_t KBoxCell[COLOR_NB][SQUARE_NB][SQUARE_NB]; Score KboxQByPc[2][COLOR_NB][PIECE_NB][25]; int16_t OwnPairSlot[64][64]; int16_t OppPairSlot[64][64]; }
++
+ 
+ } // namespace Stockfish
+--- a/src/psqt.h
++++ b/src/psqt.h
+@@ -28,6 +28,7 @@
+ {
+ 
+ extern Score psq[PIECE_NB][SQUARE_NB];
++  alignas(64) extern int32_t kacc[PIECE_NB][SQUARE_NB][20];
+ 
+ // Fill psqt array from a set of internally linked parameters
+ void init();
+--- a/src/sf19_tables.h
++++ b/src/sf19_tables.h
+@@ -0,0 +1,713 @@
++// Auto-generated readable SF19-distilled classical tables for Wave 5 candidate: w5_free2_nothr_72
++// Mask: 0x05801bc9, scale=0.72, total table Scores=4995 (new=4647), SIMD kacc_n=20
++// Zero neural weights copied: fitted strictly via WDL logistic regression on SF19 oracle evaluations.
++#ifndef SF19_TABLES_H_INCLUDED
++#define SF19_TABLES_H_INCLUDED
++
++#include <algorithm>
++#include <cstdint>
++#include <cstdlib>
++#include "bitboard.h"
++#include "types.h"
++
++namespace Stockfish::SF19Tables {
++
++#define S(mg, eg) make_score(mg, eg)
++
++constexpr int KPSQ_ZONES  = 4;
++constexpr int KACC_N      = 20;
++constexpr int QLESS_SLOT  = 16;
++constexpr int OPEN_SLOT   = 17;
++constexpr int ENDG_SLOT   = 18;
++constexpr int CLOSED_SLOT = 19;
++
++inline int king_zone_4(int mk) {
++    int r = mk >> 3, f = mk & 7;
++    return r >= 2 ? 3 : (f == 3 ? 2 : (f == 2 ? 1 : 0));
++}
++
++inline int king_zone(int mk) {
++    int r = mk >> 3, f = mk & 7;
++    if constexpr (KPSQ_ZONES == 5) { return r >= 4 ? 4 : (r >= 2 ? 3 : (f == 3 ? 2 : (f == 2 ? 1 : 0))); }
++    return king_zone_4(mk);
++}
++
++inline int base_psqt_slot(int pt0, int sq) {
++    if (pt0 == 0) {
++        int r = (sq >> 3) - 1;
++        return (r >= 0 && r <= 5) ? (r * 8 + (sq & 7)) : -1;
++    }
++    int r = sq >> 3, f = sq & 7;
++    int ef = f < 4 ? f : 7 - f;
++    return 48 + (pt0 - 1) * 32 + r * 4 + ef;
++}
++
++inline int kpsq_slot(int is_opp, int pt0, int sq) {
++    int base = is_opp * 304;
++    if (pt0 == 0) {
++        int r = (sq >> 3) - 1;
++        return (r >= 0 && r <= 5) ? (base + r * 8 + (sq & 7)) : -1;
++    }
++    return base + 48 + (pt0 - 1) * 64 + sq;
++}
++
++constexpr Score BasePsqtDelta[208] = {
++  S(  -8,  -4), S(   3,   1), S(   6,  -4), S(  -1,  -1), S(  -1,  -1), S(  -4,   7), S(   4,   5), S( -10,  -3),
++  S(  -7,  -3), S(   4,  -5), S(  -2,   2), S(  -5,  -6), S(  -7, -12), S(  -2,  -8), S(  -8,   2), S(  -4,  -1),
++  S(  -2,  -3), S(   5,   4), S(   2,   2), S(  -5, -12), S( -12,  -6), S(  -2,   0), S(  -1,   8), S(   1,   7),
++  S(  -1,   6), S(   8,   6), S(   1,  -5), S(   7,  -6), S(  -4,  -4), S(  -1,   0), S(  13,   1), S(   5,   3),
++  S(   0,  -3), S(  -2,  -3), S(  -1,  -2), S(   3,  -4), S(  11,   7), S(  -7,   3), S(  -5,  12), S(  22,  13),
++  S(   5,   3), S(  -3,   1), S(  -2,  -2), S(   5,   1), S(   3,   4), S(  -1,   3), S(  -6,  -5), S(   9,   2),
++  S(   3,  -2), S(  -4,   2), S(  -1,   0), S(   7,  -4), S(   3,  -2), S(  -1,   8), S(  -7,  -4), S(  -1, -10),
++  S(   4,  -1), S(  -1,  -1), S(  -8,  -3), S(  -6,  -8), S(   5,  -1), S(   6,   0), S(   2,  -3), S(  -6,  -8),
++  S(  15,   5), S(  10,   7), S(  -5,  -1), S(   0,  -8), S(  -5,  -4), S(   1,   7), S(  -8,   6), S(  -5,   1),
++  S(   2,   6), S(   9,   5), S(   4,   9), S(   5,   5), S( -15, -15), S(   4,   8), S(  -6,   7), S(   0,   2),
++  S(   1,  -5), S(   3,   3), S( -16,  -8), S(  -5, -10), S(   0,  -4), S(  -3, -19), S(  -3,  -1), S(  -6,  -5),
++  S(   1,  -3), S(   3,  -5), S(   5,  -7), S(  -3,   5), S(  -1,  -2), S(   0,  -1), S(  13,   5), S(   6,   1),
++  S(  -3,  -1), S(   2,  -3), S(   4,   6), S(   5,   5), S(   5,   5), S(   4,   2), S(   4,  -2), S(   4,   9),
++  S(  -1,   2), S(  -8,  -1), S(   0,   7), S(  -2,   8), S(   0,  -4), S(  -4,   3), S(  -5,  10), S(  -1,   9),
++  S(  -6, -21), S(  -1, -13), S(  -1, -14), S(   0,  -8), S( -19, -18), S(  -9, -12), S(  -6,  -9), S(  -5, -15),
++  S(  -6, -15), S(  -3,  -5), S(  -8,   2), S(  -4,   4), S(  -6,  -1), S(  -4,   2), S(  -1,  11), S(   4,   7),
++  S(   2,   5), S(  12,   9), S(  15,   8), S(   8,  18), S(   7,   5), S(  12,   6), S(   7,  16), S(  14,  10),
++  S(   2,   6), S(  -9,   3), S(  -3,   1), S(   5,  11), S(   3,  -5), S(   6,   7), S(  -2,   5), S(  -5,   2),
++  S(   1, -11), S(  -4,  -8), S(  -9, -12), S(  -8, -16), S(  -8,  -8), S(  -6, -15), S(  -2, -13), S(  -8, -11),
++  S(  -1,  -3), S(   5,  -6), S(   7,  -2), S(   4,  -4), S(   1,  -3), S(   4,  -1), S(   3,  -2), S(   2,  -6),
++  S(   0,   2), S(   1,  12), S(   8,   5), S(   1,   3), S(   6,   9), S(   8,   7), S(   4,  11), S(   1,   8),
++  S(  -7,  10), S(  -1,   6), S(   6,   8), S(   2,   5), S(  -8,   6), S(  -1,   9), S(   0,  11), S(   0,   8),
++  S(  -4,   0), S(  -2,   6), S( -16,  -6), S( -11,  -8), S(   2,   7), S(  10,   1), S(   6,  -4), S(   9,  -6),
++  S(  -1, -20), S(  -7, -15), S(   7, -19), S(   3, -22), S(  -1,  -8), S(   4, -13), S(   9,  -8), S(   1, -12),
++  S(   1,   4), S(   1,   3), S(  -1,  -9), S(  -2,  -6), S(   0,   7), S(   1,   9), S(  -1,  11), S(  -1,   4),
++  S(  -1,  11), S(  -1,  21), S(   1,  27), S(  -1,  16), S(  -2, -10), S(  -1,  14), S(  -1,  14), S(  -1,  14)
++};
++constexpr Score KpsqTable[2432] = {
++  S(   6, -11), S(  -4,  -9), S(  -6,   3), S(  16,  -4), S(  -8, -10), S(  -7,  -5), S(  -3,   1), S(  -5,   1),
++  S(  -2,  -1), S(   3,  -4), S(  12,   4), S(  -7,  -6), S(  -4, -10), S( -10, -11), S(  -5,  -3), S(  -4,  -2),
++  S(   4,   1), S(   7,   7), S(   1,   2), S(  -1,  -4), S(  -1, -11), S(   2, -13), S(   5, -10), S(   5,  -5),
++  S(   7,   3), S(   1,   8), S(  -7,   6), S(   6,  -1), S(  -1,  -3), S(   8, -15), S(  10,  -7), S(   7,  -2),
++  S(  17,  11), S(   2,   9), S(   5,   4), S(  12,   1), S(   8,   7), S(   1, -11), S(   2,   1), S(  15,  -2),
++  S(   5,   8), S(  -3,  -4), S(   0,   1), S(   6,  13), S(  -1,  -2), S(   3,  -7), S(   2,   3), S(   7,   8),
++  S(   3,  -1), S(   3,  -1), S(  -1, -13), S(   3,  -9), S(   5,  -5), S(   8,   1), S(   9,   1), S(   1,  -3),
++  S(  -1,  -1), S(   3,   2), S(  -4, -10), S(   6,  -8), S(   0,  -6), S(   2,  -2), S(  -2,  -8), S(  -1,   0),
++  S(   1,   6), S( -10,  -8), S(   4,  -6), S(  -1,  -7), S(   1,   0), S(  -2,   1), S(  11,  -2), S(   2,   0),
++  S( -11,  -2), S(   1,  -2), S(  -6,  -9), S(   7,  -4), S(  -5,  -6), S(   5,  -7), S(   5,   2), S(   6,  -6),
++  S(  -1,   0), S(   4,   0), S(   7,  -7), S(  -3,  -4), S(   6,  -2), S(  -2,  -2), S(   0,  -4), S(   5,   1),
++  S(  -1,  -4), S(   0,   1), S(  -1,  -1), S(   1,  -5), S(  -1,  -1), S(   7,  -6), S(   0,  -3), S(  -1,  -2),
++  S(  -2,   3), S(   2,  -4), S(   3,  -1), S(  -1,   0), S(   3,  -1), S(   2,  -2), S(   3,  -1), S(   3,   1),
++  S(   0,   0), S(   2,   2), S(  -1,   2), S(   3,   0), S(   0,   6), S(   0,   3), S(   1,   0), S(  -1,  -1),
++  S(  -1,  -6), S(  -4,   4), S(  16,   1), S(   6, -11), S(   6,   0), S(   2,   0), S(   4,  -2), S(   0,  -2),
++  S(  -9,  -6), S(   8,   4), S(   2,   0), S(  -1,   2), S(  -4,  -7), S(  -3,  -5), S( -12, -11), S(   8,   5),
++  S(   2,  -1), S(  -6,  -7), S(   0,  -2), S(  -8,  -2), S(   4,  -3), S(  -1,  -2), S(   5,  -1), S(   0,   1),
++  S(  -2,  -6), S(   2,  -1), S(  -3,  -4), S(   4,  -1), S(  -3,  -2), S(   5,  -1), S(  -8,  -3), S(   2,  -2),
++  S(  -2,  -3), S(  -1,  -2), S(   2,   7), S(  -1,   1), S(   4,   1), S(  -6,  -9), S(  -3,  -2), S(  -4,  -2),
++  S(  -3,   3), S(  -1,   0), S(  11,   6), S(   2,   4), S(  -1,  -5), S(  -4,  -9), S(   0,   2), S(   1,   2),
++  S(  -3,  -4), S(  -4,   0), S(   2,   5), S(  -3,   1), S(  -1,   3), S(   4,   1), S(   0,  -3), S(  -2,  -1),
++  S(   0,  -4), S(   0,  -1), S(  -3,  -1), S(  -1,   2), S(   1,   3), S(   0,  -1), S(  -1,   2), S(   0,   3),
++  S( -18,  -6), S(   2,   2), S(  -2,  -1), S(   0,   4), S(  -3,   5), S(  -2,   3), S(   2,   3), S(  -1,   6),
++  S( -11, -10), S(  11,  -7), S(  -8,  -4), S(   1,   4), S(   2,   3), S(   4,   1), S(   0,   4), S(   3,   7),
++  S(  -7,  -6), S(  12,   8), S(  -7,   7), S(  -1,   6), S(   2,   7), S(  -2,   2), S(  -6,   2), S(  -1,   5),
++  S(   2,   0), S(   8,   8), S(  -8,   8), S(   5,  11), S(   2,   3), S(   5,   5), S(  -5,   6), S(   3,   4),
++  S(   0,   0), S(  14,  -1), S(   6,  -2), S(   7,   7), S(   6,   4), S(   5,  -1), S(   2,   2), S(   0,  -2),
++  S(   4,  -6), S(   2,   1), S(   4,   4), S(   4,   2), S(   2,   2), S(  -5,  -2), S(  -1,  -5), S(   0,   2),
++  S(   8,  19), S(   4,   9), S(   3,   4), S(  -2,   8), S(   2,   1), S(  -5,   1), S(  -9,   1), S(  -7,  -1),
++  S(  -4,  -1), S(   0,   3), S(  -1,  14), S(  -2,   1), S(  -5,   2), S(  -1,   1), S(   0,   1), S(   1,   3),
++  S(  -5,  -1), S(  -4,  -2), S(  -2,  -5), S(   5,   0), S(  -2,   1), S(   1,   0), S(   2,   1), S(   8,   7),
++  S(  -6,  -4), S(  -4,  -3), S(  -6,  -3), S(   7,  -3), S(  -3,   7), S(  -3,   6), S(  10,   4), S(   7,   4),
++  S(  -6,  -3), S(  -2,   0), S(  -2,   1), S(   3,   4), S(   4,   1), S(  -2,   0), S(   1,   0), S(   3,   7),
++  S(   4,  -3), S(   2,  -1), S(   3,   1), S(   0,  -5), S(   0,  -6), S(   3,  -3), S(   1,  -5), S(   2,   1),
++  S(  -1,   5), S(  -4,   4), S(  -1,   0), S(   3,  -1), S(   0,  -2), S(  -5,  -4), S(   9,   0), S(  -8,   3),
++  S(  -1,   3), S(   4,   5), S(   2,   0), S(  -3,   3), S(   4,  -1), S(   0,   1), S(  -1,  -2), S(   0,   3),
++  S(   4,   4), S(   2,   2), S(  -3,   3), S(   2,   3), S(   1,   1), S(   5,   1), S(  -1,   3), S(  -7,   4),
++  S(   2,   5), S(   1,   4), S(   1,   2), S(   1,   0), S(   0,   3), S(  -3,   2), S(  -1,  -3), S(  -2,   4),
++  S( -10,   9), S(  13,  12), S(   1,  12), S(   1,  -7), S(  -6,  -6), S(  -3,  -7), S(  -2,  -7), S(  -4,   2),
++  S( -19,   1), S(  13,   8), S(  16,  18), S(  -2,   1), S(  -6,   0), S(  -6, -11), S(  -6,  -4), S(  -1,  -3),
++  S(  12,  10), S(  -2,  19), S(  10,  13), S(  -6,  13), S(   1,   2), S(  -7, -12), S(  -9,  -9), S(  -7, -16),
++  S(  -4,  12), S( -14,   6), S( -12,   3), S(  -4,   6), S(   6,   1), S(   2,  -7), S(   1, -16), S(  -9, -12),
++  S(  -7,  10), S(  -9,  -1), S(  -5,   2), S( -12,   4), S(  -1,   1), S(   1,  -1), S(  -5,  -3), S( -12,  -4),
++  S(  -4,   7), S(  -7,  -6), S(   1,  -2), S(   0,  -3), S( -11,   0), S(  -6,  -1), S(  -5,   3), S(  -9,   3),
++  S(   1,   5), S(   0,   0), S(   1,  -5), S(  -2,  -8), S(   1,  -5), S(   1,  -3), S(  -2,  -5), S(  -1,  -1),
++  S(   2,   0), S(  -3,  -2), S(   1,  -5), S(   0,  -7), S(  -7,  -6), S(  -6,  -5), S(  -3,   2), S(  -1,  -1),
++  S(   6,  -3), S(   6,  -9), S(  -1, -13), S(  -8,  -8), S(   3,  -6), S( -12,  -6), S(  -4,  -2), S(   3,  -1),
++  S( -14,   0), S(  -3, -11), S(   6,  -5), S(   0,   0), S(   6,  -4), S(  -4,  -6), S(  -4,  -1), S(   7,   2),
++  S( -13,  -1), S(   3,   1), S(  -5,  -1), S(   5,   0), S(  -2,   2), S(   5,   3), S(   0,   4), S(   8,   5),
++  S(  -6,  -4), S( -12,   3), S(   0,  -1), S(  -3,   1), S(   6,   4), S(   1,   7), S(  11,   9), S(   3,   5),
++  S( -15,  -1), S(   0,   1), S(  -3,   2), S(   4,   7), S(   2,   9), S(   4,   7), S(  11,   5), S(  15,   3),
++  S(  -1,   1), S(   4,   8), S(  -6,   0), S(  -2,   2), S(   8,  10), S(  10,   2), S(  -4,   5), S(  -2,   0),
++  S(  -1,   0), S(  -1,   0), S(   3,   0), S(   1,  -3), S(   0,  -3), S(  -1,  -1), S(   2,  -5), S(   0,  -1),
++  S(  -1,   2), S(   1,   1), S(   0,  -8), S(  -3,  -6), S(  -2,  -5), S(  -6,  -1), S(  -3,  -3), S(  -3,  -1),
++  S(  -3,  -2), S(   8,  -9), S(  -3,  -1), S(  -2,  -8), S(   2,   0), S(  -2,  -3), S(  -6,   1), S(   4,  -7),
++  S(   8,   4), S(   3,   0), S(  -4,  -2), S(  -2,   2), S(  -5,  -7), S(   7,   3), S(  -8,  -6), S(   1,  -3),
++  S(  -3,   3), S(  -2,  -6), S(   2,   4), S(   9,  -2), S(   7,   3), S(  -3,  -8), S(   1,   4), S(   0,  -3),
++  S(   0,  -3), S(   9,   5), S(   3,  -1), S(  10,  -4), S(   3,  -1), S(  -2,   1), S(  -7,  -9), S(  -1,   7),
++  S(   8,   3), S(  20,   2), S(   9,  -2), S(   1,   5), S(  10,   4), S(  -5,  -1), S(  -5,   6), S(  -2, -10),
++  S(  10,   0), S(   6,   2), S(  12,   3), S(   8,  -3), S(   2,   4), S(  11,  14), S(  -6,   0), S( -12,   2),
++  S(   2,   3), S(  -2,  -4), S(   1,  -4), S(   1,   1), S(   4,  -6), S(   1,  -5), S(  -3,  -4), S(  -5,   8),
++  S(  -1, -19), S(  -2, -13), S(   2, -14), S(  -1, -10), S(  -7, -11), S(  -6, -12), S(   1,  -9), S(  -2,  -7),
++  S(   7,   6), S(   3,  -3), S(   1,   1), S(  -7,   0), S(  -9, -10), S( -10, -15), S(  -6, -10), S(  -7,  -8),
++  S(   9,  11), S( -12,  -5), S(   1,   4), S(  -7,  -9), S(  -6, -12), S(  -8, -11), S(   0,  -6), S(   2, -10),
++  S(   8,  13), S(   2,   1), S(   4,   3), S(  -3,  -2), S(  -6,  -8), S(  -3,  -9), S(  -4,  -4), S(  -1,  -8),
++  S(  23,  15), S(  13,   9), S(   5,   8), S(  -9,  -1), S(  -2, -10), S(   1, -10), S(   5,  -8), S(   3,  -5),
++  S(  20,  16), S(  11,  12), S(   8,   8), S( -10,  -1), S(  -5, -18), S(  -5, -11), S(  -4,  -6), S( -10,  -5),
++  S(  18,  21), S(   8,   8), S(  10,   9), S(  -2,  -3), S(  -3, -10), S(  -9, -10), S(   0,  -8), S(  -7,  -3),
++  S(   0,   0), S(   0,   0), S(   1,  -2), S(   1,   2), S(   1,   0), S(   0,  -5), S(   1,   0), S(   0,  -1),
++  S(   0,   0), S(   0,   0), S(   3,   4), S(   3,   3), S( -10, -11), S( -10, -11), S(  -6,  -7), S(   0,  -3),
++  S(  14,  -1), S(  14,   4), S(   5,   3), S(   0,  -1), S( -10,  -4), S( -10, -10), S( -12,  -2), S(  -2,  -4),
++  S(   9,   6), S(   3,  -1), S(  -4,   1), S(  -8,   0), S(  -5,  -8), S(  -6,  -9), S(  -7,  -7), S(  -2,  -7),
++  S(   8,   6), S(   2,  -4), S(  -4,   2), S(  -4,  -4), S(  -5,   5), S(  -5,  -4), S(  -1,  -2), S(   8,  -3),
++  S(   3,   7), S(   5,   6), S(  -4,   5), S(  -1,   3), S(   0,   1), S(   3,  -1), S(   3,   2), S(  12,  -2),
++  S(  -3,   4), S(  -4,   9), S(   2,   7), S(   5,   1), S(  -1,   3), S(   9,  -5), S(  14,   8), S(   5,   0),
++  S(   6,   6), S(   7,   7), S(   4,   4), S(  11,   4), S(   3,  -6), S(  -3,   0), S(   6,  -3), S(   8,   3),
++  S(   9,   3), S(  -6,   0), S(  -7,   5), S(  -9,   3), S(   0,   5), S(   6,   7), S(   2,   6), S(  -9,   3),
++  S(  12,   3), S(   2,   4), S(   3,   9), S( -10,   1), S(  -8,  -3), S(  -7,   0), S(  -3,   3), S(  -6,   2),
++  S(   5,   3), S(  10,  11), S(   2,   4), S(  -4,  -2), S(  -8,  -2), S(  -1,  -4), S(  -2,  -1), S(  -1,  -2),
++  S(   5,   4), S(   6,  10), S(   5,   4), S(   1,  -3), S( -12,   2), S(  -5,  -4), S(   2,  -8), S(  -3,   2),
++  S(  -6,  10), S(  -5,   4), S(   2,   6), S(   4,  -4), S(  -4,   8), S(   4,  -2), S(  -5,   0), S(   2,  -4),
++  S(   1,  -1), S(   0,  -5), S(  -1,   1), S(   3,   0), S(  -1,  -2), S(  -1,  -2), S(  -3,  -2), S(   1,  -5),
++  S(   1,   1), S( -13,   1), S(   1,  -2), S(  -2,  -6), S(  -1,   2), S(  -4,   6), S(  -4,  -1), S(   0,   1),
++  S(   3,   4), S(  -2,   2), S(   1,   1), S(  -3,   4), S(   0,   0), S(  -4,  -2), S(  -6,   0), S(  -1,  -2),
++  S(  -5,  -2), S(   2,  -3), S(  -1,   2), S(  -1,  -1), S(  -3,  -5), S(  -8,   8), S(  -2,   2), S(   2,  -5),
++  S(   5,   3), S(   1,  -1), S(  -3,   6), S(   2,   3), S(  -3,   0), S(  -7,   1), S(   1,   3), S(  -2,   0),
++  S(   1,   0), S(   0,   1), S(   1,  -2), S(   5,  -2), S(   2,   3), S(   4,   4), S(   4,   3), S(  -3,  -3),
++  S(   0,   1), S(   3,   1), S(  -1,   6), S(  -1,   2), S(   5,   3), S(  -2,   3), S(  -1,   3), S(  -3,   1),
++  S(   1,   2), S(   3,   1), S(   0,   1), S(  -1,  -1), S(   1,   6), S(   2,   4), S(   4,   3), S(   2,   2),
++  S(  -2,  -5), S(   0,   0), S(   0,   0), S(  -1,   0), S(   0,   0), S(   0,   2), S(   1,   2), S(   0,   0),
++  S(   0,  -2), S(   2,   0), S(   9,   5), S(  -4,   0), S(  -4,   4), S(  -7,  -3), S(   4,   5), S(   1,   2),
++  S(  -3,   1), S(   8,  -4), S(   1,   5), S(   4,   1), S(  -3,   0), S(   0,   4), S(  -5,   0), S(   2,  -1),
++  S(   3,  -2), S(  -1,   0), S(   6,  -3), S(  -6,   1), S(   0,   3), S(   5,   0), S(   2,   2), S(  -2,   4),
++  S(   0,  -1), S(   1,   2), S(  -1,   3), S(   7,  -2), S(   2,  -5), S(   2,   2), S(  -4,   0), S(   4,   6),
++  S(  -3,   0), S(   7,  -2), S(   3,   4), S(   0,   4), S(   3,   3), S(   0,   0), S(   3,  -1), S(  -3,  -1),
++  S(   2,   2), S(   3,   1), S(   3,   2), S(   2,   0), S(   3,   1), S(  -1,  -1), S(  -3,  -4), S(   2,   2),
++  S(   2,   0), S(   1,   0), S(  -3,   2), S(   2,  -5), S(   0,  -2), S(   2,   3), S(  -1,  -3), S(   0,   2),
++  S(   0,  -2), S(   0,  -2), S(   0,  -2), S(   0,   3), S(  -1,  -5), S(   0,   1), S(   0,   1), S(   0,   0),
++  S( -18, -10), S( -11, -10), S(  -1,  -1), S(   8,  -3), S(  -2,   1), S(  -1,   2), S(  -4,   3), S(   5,   3),
++  S(  -7,  -4), S(  -3,  -1), S(  -4,  -6), S(  -2,  -9), S(   3,   0), S(  -2,   1), S(  -3,   1), S(   0,   7),
++  S(  -5,  -6), S(   0,  -7), S(  -4,  -3), S(  -4,  -2), S(  -6,   3), S(   3,   2), S(  -3,   1), S(  -2,  -2),
++  S(  -6,  -1), S(   1,  -5), S(   1,   0), S(  -1,   0), S(  -2,   1), S(   1,  -3), S(  -5,   3), S(  -2,   1),
++  S(  -3,   2), S(  -1,   0), S(  -2,   1), S(  -8,   0), S(   3,   3), S(   3,   3), S(   3,   1), S(   3,   2),
++  S(   0,   0), S(   2,   2), S(  -2,  -1), S(  -5,  -4), S(   4,   3), S(  -2,  -2), S(   0,  -1), S(   0,   5),
++  S(   1,  -1), S(  -1,   2), S(  -1,  -7), S(   0,  -3), S(   0,  -2), S(  -2,   0), S(   0,  -3), S(  -1,  -5),
++  S(   1,  -4), S(   0,   4), S(  -2,   3), S(  -2,  -4), S(   1,   6), S(   0,   5), S(   3,   2), S(   0,  -2),
++  S(  -2,  -1), S(  -3,   0), S(   1,   1), S(  -4,  -1), S(  -2,  -6), S(  -2,   0), S(   1,  -5), S(  -5,  -3),
++  S(  -4,   0), S(  -6,  -3), S(   1,  -1), S(  -1,  -8), S(  -6,   4), S(  -1,  -3), S(  -3,  -3), S(  -2,  -1),
++  S(  -8,  -2), S(  -1,  -3), S(   2,  -6), S(  -7,   1), S(   9,  -2), S(   5,   1), S(  -1,   0), S(   4,  -2),
++  S(  -1,  -1), S(  -2,   2), S(   1,  -1), S(  -1,   5), S(   1,   3), S(  -2,   0), S(   3,   2), S(   0,   0),
++  S(   3,  -2), S(  -2,   0), S(   1,   1), S(  -3,   5), S(   2,   1), S(  11,   3), S(  -3,   3), S(  -1,   4),
++  S(   7,   4), S(   3,   2), S(  -1,   3), S(  -1,   1), S(   4,   4), S(   2,   1), S(  -2,   2), S(  -1,   1),
++  S(   1,   1), S(   3,   3), S(   0,   2), S(  -2,  -2), S(   2,   0), S(   3,   2), S(   4,   5), S(  -7,   1),
++  S(   0,   2), S(  -1,   2), S(   1,   4), S(  -1,   0), S(   0,   2), S(  -1,   0), S(   1,   3), S(   0,  -3),
++  S(  -2,   0), S(  -1,   4), S(   1,   6), S(   1,   2), S(  -4,  -4), S(  -2,  -9), S(  -3,  -5), S(   1,  -4),
++  S(   0,  -2), S(  -3,   0), S(  -2,  -9), S(   3,  -1), S(  -4,  -9), S(   0,  -9), S(   1, -10), S(   7,  -5),
++  S(  -1,   7), S(  -9,   2), S(   8,  14), S(  -7,   2), S(   2,  -1), S( -13, -11), S(  -4, -16), S(  -6, -13),
++  S(   7,  -1), S(  -8,   1), S(   3,   7), S(  -2,  -2), S(   3,  -1), S(   2, -10), S(   5, -13), S(  -2, -12),
++  S(  10,  -2), S(   0,  -3), S(   2,   2), S(   3,   0), S(   4,  -1), S(   1,  -3), S(   6,  -9), S(  -2,  -6),
++  S(   9,  -1), S(   2,  -6), S(   2,  -3), S(   2,  -4), S(   4,   0), S(  -3,  -3), S(   5,  -3), S(   1,  -2),
++  S(   2,   2), S(   0,   2), S(   0,   0), S(   0,   1), S(   0,   0), S(  -1,  -2), S(  -1,  -1), S(   1,  -2),
++  S(   2,   3), S(   0,  -1), S(  -2,  -3), S(  -1,  -2), S(   0,  -2), S(  -3,  -1), S(  -4,  -6), S(  -2,  -4),
++  S(   0,   4), S(   2,   9), S(  11,   7), S(   2,   2), S(  -1,  -1), S(   1,  -2), S(  -2,  -9), S(  -3,   0),
++  S(   3,   6), S(   8,   6), S(  -5,  -5), S(  -2,   2), S(  -5,   4), S(  -2,  -3), S(  -8,  -8), S(  -4,  -6),
++  S(   7,  -3), S(  -5,  -7), S(   2,  -1), S(  -7,   2), S(   7,   1), S( -10,  -3), S(  -6,   5), S(  -3,  -1),
++  S(   2,   1), S(  -5,   4), S(   2,  -2), S(   0,  -3), S(   6,  -3), S(  -4,   4), S(   7,  -6), S(   1,  -1),
++  S(  -5,   0), S(  -1,  -4), S(   2,  -2), S(  -1,   5), S(   4,   0), S(  -1,   3), S(   3,   3), S(   4,   0),
++  S(  -1,   0), S(   7,   0), S(  -4,  -3), S(  -6,  -4), S(  -2,  -1), S(   3,  -1), S(  -1,   3), S(   0,  -2),
++  S(   0,   2), S(   0,  -1), S(   0,   0), S(   0,   0), S(  -1,  -1), S(   0,  -5), S(  -1,  -3), S(  -1,   1),
++  S(   4,   4), S(   0,   0), S(   1,   0), S(   0,  -1), S(   3,  -7), S(  -4,   1), S(   0,  -5), S(  -2,  -5),
++  S(   5,   7), S(  -1,   2), S(  -2,  -5), S(  -1,  -2), S(   3,   2), S(   2,   4), S(  -3,   1), S(  -4,  -1),
++  S(   3,  -1), S(  -9,   9), S(  -5,  -3), S(   0,  -1), S(   1,  -1), S(   2,   3), S(  -2,  -1), S( -10,  -2),
++  S(   0,  -3), S(  -2,  -3), S( -10,  -6), S(  -2,   3), S(  -6,  -3), S(  -4,   3), S(   1,  -5), S(   1,   2),
++  S(  14,   2), S(  -1,   0), S(  -4,   2), S(  -9,  -2), S(   4,   3), S(  -4,   0), S(  -7,  -1), S( -16,  -4),
++  S(   8,   6), S(   3,   1), S(   7,  -3), S(   3,  -1), S(   4,  -3), S(   1,   1), S(  -4,   6), S(  -5,  -2),
++  S(  -1,  -3), S(  -1,   2), S(   8,  -4), S(   4,   0), S(  -2,  -2), S(   4,  -2), S(   0,  -5), S(  -1,   5),
++  S(   5,   6), S(   0,   4), S(   0,   0), S(   1,   1), S(   1,  -3), S(   0,   3), S(  -2,   2), S(  -5,  -1),
++  S(   1, -15), S(   1,  -9), S(   0,   0), S(   2,  -1), S(  -2,  -3), S(  -2,  -3), S(  -5,  -6), S(  -6,  -5),
++  S(  -1,   7), S(   1,   0), S(  -1,  -1), S(   3,  -1), S(  -2,  -4), S(   0,  -8), S(  -7,  -2), S(  -8,  -8),
++  S(  -6,  -1), S(  -6,   4), S(  -3,   1), S(   6,  -3), S(  -7,  -5), S(  -6, -10), S(  -1, -10), S(  -2,  -9),
++  S(  -3,   0), S(   2,   0), S(   0,   1), S(   7,   2), S(  -6,  -5), S(  -1,  -9), S(  -3,  -8), S(  -2,  -3),
++  S(  -4,   0), S(   9,  13), S(   1,   1), S(   8,   4), S(   1,  -8), S(   0,  -8), S(  -3,  -5), S(  -5,  -4),
++  S(   6,  -1), S(   2,   4), S(  -2,  -1), S(  11,   4), S(  -5,  -3), S(  -3, -11), S(   1,  -3), S(   5,   0),
++  S(  -2,   5), S(   8,  15), S(  11,   1), S(  23,   7), S( -11,  -7), S(  -5,  -9), S(  -2, -10), S(  -4,  -4),
++  S(   4,   3), S(   0,   0), S(   0,   0), S(   0,   0), S(   1,   3), S(   0,   2), S(  -1,   0), S(  -3,  -1),
++  S(   4,   4), S(   0,   0), S(   0,   0), S(   0,   0), S(   2,   1), S(  -3,  -1), S(  -2,   2), S(   1,  -5),
++  S(   6,   1), S(  -2,   0), S(   2,   1), S(  -1,   1), S(   4,   1), S(  -2,  -6), S( -12,  -9), S(  -8,  -6),
++  S(   6,   4), S(   3,   0), S(  -1,   1), S(  -6,   1), S(  -3,   1), S(   1,  -3), S(  -2,  -1), S(  -6,  -3),
++  S(  -7,  -2), S(   4,   5), S(  -1,  -3), S(   1,  -3), S(  -1,  -6), S(   5,   3), S(  -3,   0), S(   1,   1),
++  S(  -1,  -2), S(  11,   0), S(  -4,  -2), S(   2,   4), S(  -4,  -6), S(   1,  -2), S(   1,   0), S(  -6,   0),
++  S(  -5,   0), S(   1,   0), S(  -5,   7), S(   4,   4), S(   1,  -2), S(   0,  -3), S(   2,  -1), S(   4,   2),
++  S(  -4,  -2), S(   1,   0), S(   7,   1), S(  12,   4), S(  -2,   3), S(  -6,  -5), S(   1,  -1), S(  -1,   1),
++  S(  -1,   2), S(   3,  11), S(   2,  -1), S(  11,   5), S( -10,   1), S(  16,   5), S(  12,   7), S(  -3,   6),
++  S(  -4,   4), S(   6,   5), S(   9,   8), S(   5,   8), S(  14,   0), S(  -5,  -2), S(   4,   7), S(   0,   3),
++  S( -12,   4), S(   0,   6), S(   3,   8), S(  -4,   0), S(  -5,  -1), S(   1,   0), S(  -7,   0), S(   4,   6),
++  S(  -8,   3), S(  -2,   4), S(  -6,   3), S(   1,   2), S(  -3,   0), S(  -5,  -2), S(   1,  -5), S(  -3,   2),
++  S(  -8,   4), S(   1,   4), S(  -9,   0), S(  -6,  -1), S(  -5,  -3), S( -18,   0), S(  -6,  -3), S(  -2,   4),
++  S(   0,   7), S(  -2,   1), S(  -2,  -3), S(   0,  -2), S(   0,  -6), S(  -4,   0), S(  -6,   0), S(   1,   2),
++  S(   0,   1), S(  -4,  -4), S(  -2,   2), S(   4,   4), S(  -3,   5), S(  -3,   3), S(   5,   5), S(  -1,   1),
++  S(   6,   0), S(   2,   6), S(   6,   4), S(  -3,   7), S(  -5,  -3), S(  -2,   6), S(   2,   5), S(   1,   0),
++  S(   5,  -2), S(  -3,   0), S(   3,  -2), S(   2,   2), S(  -3,   8), S(  -4,   4), S(   1,   6), S(   2,   5),
++  S(   8,  -1), S(  -3,   1), S(   4,   5), S(  -4,  -1), S(  -5,   5), S(   7,   3), S(  -3,  -2), S(   5,   5),
++  S(   7,   3), S(   3,   1), S( -12,   2), S(  -8,  -2), S(  -5,   2), S(  -7,   3), S(  -6,   4), S(   6,   5),
++  S(   0,  -3), S(  -4,  -1), S(  -4,   2), S(  -8,  -2), S(  -4,  -2), S( -13,  -1), S(   0,   3), S(   0,   2),
++  S(  -2,   1), S(  -1,   4), S(   0,   2), S(   0,  -1), S(  -1,   2), S(  -4,  -1), S(  -2,  -2), S(   1,   3),
++  S(  -2,  -1), S(   0,   1), S(  -4,   0), S(  -1,  -1), S(   0,   2), S(  -1,   1), S(   1,   2), S(  -9,  -6),
++  S(  -5,  -2), S(   0,   0), S( -20,  -5), S(   1,   4), S( -10,  -1), S( -21,   3), S(   2,   0), S(   7,   2),
++  S(   4,  -1), S(   5,  -6), S(  -2,   0), S(  -3,   5), S(  -7,   1), S(   3,   3), S(   3,  -4), S(   1,  -3),
++  S(   5,  -4), S(  -3,  -1), S(   7,   2), S(  -5,   4), S(   2,   3), S(  -5,   0), S(   8,   7), S(  -4,  -2),
++  S(  -1,   3), S(   3,   2), S(   3,  -3), S(  -3,   0), S(  -3,   4), S(   1,   2), S(  -2,  -6), S(  -1,  -3),
++  S(   3,  -2), S(   1,   2), S(  -2,   1), S(  -4,  -4), S(  -5,   0), S(   4,  -3), S(  -4,   0), S(   4,   1),
++  S(   4,  -2), S(  -1,   5), S(  -2,   5), S(   1,   1), S(  -5,   3), S(  -7,  -3), S(   4,  -1), S(  -2,   2),
++  S(  -1,   0), S(  -6,   3), S(  -1,   1), S(  -1,   1), S(   0,   3), S(  -4,  -3), S(  -1,   2), S(   0,   0),
++  S(   1,   0), S(   0,   0), S(  -1,   0), S(   0,   3), S(   0,   1), S(   0,   5), S(  -1,   2), S(  -1,  -2),
++  S(  -9,  -9), S(   0,  -7), S(  -4, -10), S(  -5,  -3), S(  -4,  -7), S(   0,  -2), S(   5,  -5), S(  11,  -2),
++  S(  -5,  -2), S(  -4,  -4), S(   0,  -3), S(  -5,  -7), S(  -5,  -8), S(  -2,   2), S(  -6,  -2), S(   4,  -5),
++  S(   4,   0), S(  -3,  -1), S(  -1,   0), S(   5,   3), S(  -3,  -2), S(   2,   2), S(  -4,   1), S(   3,   3),
++  S(  -4,  -1), S(  -2,   0), S(   0,   4), S(  -2,   1), S(  -4,  -3), S(   4,   4), S(  -1,   3), S(   0,   6),
++  S(   7,   4), S(  -6,   0), S(   0,   0), S(  -2,   0), S(  -4,  -5), S(  -1,   3), S(  -2,   3), S(  -4,   1),
++  S(  -2,   2), S(   1,   4), S(   0,   4), S(  -1,   2), S(  -3,  -2), S(  -2,  -4), S(  -2,  -1), S(   1,   2),
++  S(   1,  -3), S(  -2,  -3), S(   2,   3), S(  -2,   0), S(  -3,  -2), S(  -5,  -5), S(  -7,  -3), S( -10,  -3),
++  S(   2,   5), S(  -1,   4), S(  -1,  -4), S(  -1,   1), S(  -1,   1), S(   0,  -5), S(   0,  -1), S(   1,  -1),
++  S(  -1,  -2), S(  -3,   0), S(  -1,  -2), S(  -7,  -2), S(  -6,   1), S(  -1,  -1), S(   0,  -1), S(   6,  -2),
++  S(   3,  -1), S(   0,  -2), S(   2,  -1), S(   4,   0), S(  -8,   1), S(   2,  -4), S(  -2,  -3), S(  -2,  -2),
++  S(   6,  -1), S(   4,  -1), S(   7,   1), S(   0,  -2), S(   2,   2), S(  -5,   1), S(   3,   2), S(   1,   0),
++  S(  -2,  -1), S(   4,   3), S(  -3,   2), S(   1,   3), S(  -2,   1), S(   2,   6), S(  -5,   0), S(  -2,  -1),
++  S(   6,  -1), S(  -1,   4), S(   4,   6), S(  -3,   1), S(   2,  -1), S(  -5,   1), S(  -4,   1), S(   0,   0),
++  S(   4,   1), S(  -1,   2), S(  -1,   1), S(  -5,  -1), S(   1,   0), S(  -3,   1), S(   5,   3), S(  -1,   1),
++  S(   6,   3), S(  -3,   0), S(   2,   1), S(  -2,   0), S(   1,   3), S(  -2,   0), S(  -7,   0), S(  -3,   1),
++  S(   0,  -1), S(   0,   3), S(   0,   0), S(  -1,  -2), S(   0,   1), S(   1,   1), S(   0,   0), S(  -9,   0),
++  S(  -1, -14), S(  -2,  -8), S(   0,   1), S(   1,   1), S(   0,  -3), S(   7,  -9), S(   2,  -3), S(  -1,  -6),
++  S( -11,  -6), S(  -1,  -4), S(   0,  11), S(  -5,  -4), S(  -1,   3), S(  -2, -13), S(  -4,  -8), S(  -4,   0),
++  S( -20,  -1), S(   7,  -3), S(   4,   2), S(   1,  -1), S(   0,  -4), S(   0,  -7), S( -13, -10), S(  -7, -10),
++  S(  -6,  -3), S(   4,  -1), S(   0,   2), S(   9,   8), S(  11,  -6), S(   6,  -8), S(   4, -11), S(   1,  -7),
++  S(   7,  -1), S(  -3,  -3), S(   2,  -1), S(  10,   4), S(   7,  -2), S(   3,  -5), S(   4,  -4), S(   4,  -5),
++  S(  16,  -6), S(   1,  -4), S(   2,   1), S(   3,  -2), S(  -2,  -5), S(  -2,  -6), S(   2,  -5), S(   7,  -6),
++  S(   9,   8), S(  -1,   0), S(   4,   2), S(   0,   3), S(   0,   2), S(  -1,  -2), S(  -1,  -2), S(   1,  -2),
++  S(  -1,   1), S(   0,  -2), S(   0,  -3), S(   0,  -2), S(   2,   0), S(   3,   0), S(   0,  -3), S(  -2,  -7),
++  S(   1,  -1), S(   0,  -1), S(   0,  -1), S(   5,   2), S(   2,   2), S(   7,   2), S(  -4,  -6), S(  -3,  -9),
++  S(  -1,  -6), S(  -2,   1), S(  -1,   3), S(  -5,  -7), S(  -2,  -3), S(  10,   8), S(  -1,  -5), S( -10, -10),
++  S( -10,  -4), S(  -1,  -5), S(  -6,   0), S(   7,  -5), S(  -6,   5), S(   3,  -1), S(   3,  -2), S(   2,  -2),
++  S(  -2,  -4), S(  -6,  -4), S(  -3,  -2), S(  -9,  -1), S(   3,  -2), S(   1,  -2), S(   6,  -2), S(  -3,   2),
++  S(  -5,   0), S( -10,  -2), S(   1,   4), S(   6,   0), S(  -2,  -1), S(   2,   0), S(  -2,  -2), S(  -1,  -2),
++  S(  -3,   0), S(  -1,  -3), S(  -2,  -3), S(  -6,  -6), S(  -1,  -1), S(  -2,   1), S(   0,  -9), S(   1,   2),
++  S(  -1,  -1), S(   1,   5), S(   1,  -1), S(   0,  -1), S(   0,   0), S(   0,  -5), S(   1,   1), S(   1,  -1),
++  S(   2,   3), S(   5,   2), S(   2,  -2), S(   0,  -1), S(   1,   0), S(   5,   3), S(   4,   7), S(  -2,  -2),
++  S(  -3,   4), S(  -1,   0), S(  -4,  -9), S(  -2,  -6), S(  -2,  -1), S(   1,  10), S(  -3,   0), S(  -6,   2),
++  S(  -1,   3), S(  -5,  -3), S(  -3,  -4), S(  -4,  -2), S(   6,   4), S(  -3,  -4), S(  17,   6), S(  -3,  -1),
++  S(  -2,  -5), S(   6,   6), S(  -5,  -4), S( -15,  -6), S(  -5,   2), S(   2,   2), S(  -5,  -2), S(   2,   7),
++  S(   3,   2), S(   3,   0), S(  -5,   1), S(  -6,  -2), S( -10,   2), S(  -1,  -1), S(  -2,  10), S(  -4,  -8),
++  S(  -3,   2), S(   2,  -1), S(   6,   4), S(  -3,   6), S(  -8,  -2), S( -14,   2), S( -13,   3), S(  -6,   4),
++  S(  -2,   0), S(   2,   1), S(   4,   1), S(  -6,   0), S(  -6,   7), S(  -7,  -3), S(  -7,   0), S(   2,   4),
++  S(   1,  -1), S(   2,   4), S(   0,   0), S(   0,   0), S(   1,   2), S(   1,   2), S(   1,   4), S(  -1,  -2),
++  S(  -4,  -4), S(   9,   3), S(   3,  -2), S(   0,   0), S(   1,  -8), S(   4,   0), S(   3,   0), S(   1,  -1),
++  S(  -4,  -1), S(   0,   2), S(   1,  -2), S(   1,   0), S(   4,  -1), S(   3,  -3), S(  -2,   1), S(   2, -10),
++  S(  -3,  -1), S(   3,  -1), S(  -2,  -4), S(   2,  -1), S(   2,  -3), S(   1,  -4), S(   2,  -3), S(  -7, -11),
++  S(  -1,  -3), S(   3,   4), S(   3,   2), S(  -1,  -1), S(   7,   0), S(  -1,   0), S(   2,  -3), S(   2,  -2),
++  S( -13,  -1), S( -13,  -5), S(   5,   6), S(   4,  -1), S(   9,   6), S(  -3,  -6), S(  -6,  -6), S(  -1,  -5),
++  S(   3,  -6), S(  -1,  -4), S(   7,   5), S(   7,   9), S(   7,   5), S(  -6,  -1), S(   0,  -3), S(  -7,  -6),
++  S(  -6,  -4), S(  -9,  -4), S(   7,   5), S(  -4,  -3), S(  10,   5), S( -18,  -6), S(  -8,  -7), S(  -5,  -4),
++  S(   4,   3), S(   2,   1), S(   0,   0), S(   0,   0), S(   0,   0), S(   2,   5), S(   2,   2), S(   6,   3),
++  S(  -3,  -3), S(   5,   3), S(   0,   0), S(   0,   0), S(   0,   0), S(   2,   1), S(   5,  -4), S(   5,  -1),
++  S(  -8,   0), S(   3,   0), S(  -2,  -2), S(   7,   3), S(  -1,  -1), S(   3,   0), S(   2,   2), S(  -8,  -2),
++  S( -13,  -2), S(  -8,  -3), S(  -2,  -3), S(  14,   4), S(   7,   1), S(   3,  -1), S(  11,  -2), S(   4,  -1),
++  S(  -7,   0), S( -18,  -7), S(   2,  -1), S(  -5,   2), S(  14,   2), S(  -3,  -4), S(  10,   3), S(  -2,   2),
++  S(  -9,  -2), S( -24,   1), S(  -2,  -4), S(  -3,  -3), S(   0,  -1), S(  -2,   0), S(   1,   0), S(   0,   0),
++  S(   1,  -1), S(  -5,  -2), S(  -2,  -1), S(  -4,   0), S(   6,  -6), S(  -2,   0), S(  -4,  -2), S(   0,  -2),
++  S(  -4,  -2), S(  -3,  -2), S(   6,   2), S(  -4,  -1), S(   1,   1), S(  -4,  -2), S(  -7,  -3), S(  -5,   0),
++  S( -12,   6), S(  10,  15), S(  18,  12), S(   0,  12), S(   1,  -2), S(  -1,   4), S(  -2,   7), S(   0,   0),
++  S(  -3,   8), S( -11,  14), S(  13,   9), S(   1,   5), S(  -1,  -1), S(  -3,  -2), S(   6,   0), S(  -5,   0),
++  S(   1,  15), S(   3,  18), S(   4,  17), S(   3,   7), S(  -3,   3), S(  -4,  -1), S( -11,  -1), S(  10,   4),
++  S(   1,  12), S(   1,  20), S(   5,  17), S(  15,   7), S(   2,  -2), S(   8,  -2), S(   4,  -2), S(   6,   5),
++  S(   3,  -2), S(   2,  12), S(   8,  14), S(   5,   3), S(   1,   4), S(   0,   3), S(   5,  -6), S(   3,   0),
++  S(   2,   7), S(   3,  20), S(   3,  24), S(   3,  15), S(   2,   1), S(   2,  -1), S(   2,  -5), S(   0,  -9),
++  S(   0,   3), S(   2,   5), S(   2,   6), S(   1,   6), S(   2,   4), S(  -1,   2), S(  -1,   1), S(   0,   0),
++  S(  -1,   0), S(   4,   7), S(  -3,   7), S(   4,   0), S(  -3,   1), S(   0,  -3), S(   0,   0), S(   1,   3),
++  S(  -2,   1), S(   1,   7), S(   9,  -4), S(   0,   0), S(   0,   0), S(  -4,   0), S(   0,   3), S(   1,   1),
++  S(  -2,   5), S(   4,   8), S(   1,   2), S(  -3,   2), S(   4,  -2), S(   4,   1), S(   0,  -5), S(   1,   1),
++  S(   0,   6), S(   4,   6), S(   5,   4), S(   0,   2), S(   5,   1), S(   0,   2), S(   3,   0), S(   1,  -1),
++  S(   1,   5), S(   1,   7), S(   4,   4), S(   2,   5), S(   3,   5), S(   3,   6), S(   3,   0), S(   0,   1),
++  S(   0,   0), S(   2,   8), S(   2,   5), S(   1,   0), S(   4,   6), S(   0,   5), S(   1,   0), S(   0,   1),
++  S(   0,   3), S(   0,   5), S(   0,   3), S(   0,   2), S(   0,  -1), S(   0,   2), S(   0,   1), S(   0,   0),
++  S(  -1,   1), S(  -2,  -1), S(   0,  -5), S(   0,  -1), S(   1,  -3), S(  -3,  -2), S(  -2,   0), S(   2,   2),
++  S(   0,   1), S( -10,  -1), S(  -5,  -3), S(   1,  -2), S(   3,  -5), S(   1,  -3), S(   2,   4), S(  -2,   1),
++  S(  -3,  -1), S(  -4,  -1), S(  -6,  -2), S(   2,  -2), S(   8,   1), S(   3,   3), S(   4,  -2), S(   1,   3),
++  S(  -2,   2), S(   5,   3), S(   1,   1), S(   3,   3), S(  -1,   4), S(   8,   7), S(   3,   3), S(   0,   1),
++  S(   2,   6), S(   2,   2), S(   3,   7), S(   3,   1), S(   4,   1), S(   1,  -1), S(  -2,   1), S(   1,   2),
++  S(   2,   4), S(   1,   5), S(   4,   6), S(   1,   7), S(   1,  -1), S(   0,  -6), S(   1,  -4), S(   0,  -6),
++  S(   2,   3), S(   1,   5), S(   0,   0), S(   0,   7), S(   1,   3), S(   1,  -2), S(   2,  -4), S(   1,   4),
++  S(   0,   0), S(   0,   4), S(   0,  11), S(   0,   1), S(   0,   3), S(   0,  -2), S(   1,  -1), S(   0,   1),
++  S(  -2,   5), S(  -3,   9), S(   2,   3), S(   1,   4), S(   0,   5), S(   1,   7), S(   4,   7), S(  -9,   5),
++  S(  -4,   0), S(  -4,   4), S(   1,   5), S(   1,  13), S(  -2,   4), S(   2,   9), S(  -2,   7), S(  -1,   4),
++  S(   0,  -1), S(   0,  -2), S(   0,   2), S(   0,  -1), S(   0,   5), S(   1,   4), S(  -1,   7), S(  -1,   7),
++  S(   0,   2), S(  -1,  -1), S(  -3,   4), S(   2,   8), S(   1,   2), S(  -2,   2), S(   0,   3), S(  -1,   3),
++  S(   0,   4), S(   0,  11), S(   2,  15), S(   2,  16), S(   2,   8), S(   1,   4), S(   1,   8), S(  -2,   8),
++  S(   3,   3), S(   5,  10), S(   7,  21), S(   5,  10), S(   6,  12), S(   5,  10), S(   3,  11), S(   0,  11),
++  S(   4,   5), S(   2,   8), S(   1,  14), S(   3,  12), S(   6,  11), S(   1,   4), S(   2,   8), S(   4,   9),
++  S(   0,   2), S(   1,   5), S(  -1,   5), S(   1,   5), S(   1,   4), S(   1,   1), S(   1,   4), S(   0,   7),
++  S(  -1,  -3), S(   1,   2), S(   0,  -1), S(  -1,   0), S(  -3,  -5), S(  -4,  -2), S(   1,   0), S(   0,  -2),
++  S(  -2,  -2), S(   0,   0), S(   0,  -4), S(  -2,  -4), S(  -5,  -3), S(   1,   0), S(  -1,  -1), S(  -1,   1),
++  S(  -1,   0), S(   1,  -1), S(   0,   2), S(  -2,  -2), S(  -1,  -3), S(   2,   2), S(  -1,   0), S(   2,   2),
++  S(   1,   0), S(   2,   2), S(   1,  -3), S(   2,  -2), S(   1,  -2), S(  -2,  -2), S(  -1,   1), S(   1,   5),
++  S(   1,   1), S(   3,   2), S(   1,   0), S(   2,   2), S(  -1,   0), S(   2,   1), S(   2,   2), S(   0,  -3),
++  S(   0,   1), S(  -1,   1), S(   4,   7), S(   2,   6), S(   0,  -1), S(   2,   0), S(   1,  -2), S(  -2,  -1),
++  S(   0,   0), S(   2,  -2), S(   1,   1), S(   1,   3), S(   0,   0), S(   0,   2), S(  -1,  -3), S(  -1,  -1),
++  S(   1,   2), S(   1,   3), S(   2,   6), S(   0,   1), S(   1,   6), S(   1,  -1), S(  -1,   0), S(   0,   0),
++  S(  -1,  -6), S(  -1,   0), S(  -1,   5), S(  -2,   3), S(  -1,  -1), S(  -2, -12), S(  -1,  -1), S(   1,   1),
++  S(   2,   0), S(   0,   4), S(   3,  13), S(   1,  -1), S(  -3,  -4), S(  -3, -12), S(   3,  -7), S(   1,  -7),
++  S(  10,   1), S(   0,   1), S(   2,   1), S(   0, -11), S(   3,  -8), S(  -5,  -7), S(   6,  -5), S(   7,  -7),
++  S(  -4,  -4), S(  -1,   3), S(  -8,   0), S(   2,  -2), S(   7,   0), S(   5,  -5), S(   7,  -6), S(  14, -12),
++  S(  -2,  -2), S(  -2,   0), S(  -4,   0), S(   2,  -1), S(  -3,   3), S(  -1,  -2), S(  10,  -1), S(  10,  -3),
++  S(  -8,  -4), S(  -2,  -6), S(  -1,  -5), S(   1,  -4), S(   3,   7), S(   7,   1), S(  13,  -1), S(   8,  -5),
++  S(   0,   0), S(   0,  -2), S(   0,   5), S(   0,   0), S(   0,  -1), S(   0,  -8), S(   0,  -4), S(   0,  -1),
++  S(   0,   2), S(   1,   5), S(   1,   1), S(   1,   7), S(  -1,   1), S(   0,   0), S(   0,  -3), S(   0,  -6),
++  S(   1,   6), S(  -1,   8), S(   1,  -2), S(   0,   5), S(   1,  -3), S(  -1,   3), S(   0,  -2), S(   0,   2),
++  S(   1,   5), S(   3,   7), S(  -1,   0), S(   1,   7), S(   5,   4), S(   0,   4), S(  -4,   0), S(   1,  -2),
++  S(   1,   3), S(   0,  -2), S(   3,   2), S(  -1,   0), S(   3,  -3), S(   3,   0), S(   0,   0), S(   1,  -2),
++  S(   1,   0), S(   3,  -1), S(   1,  -3), S(   4,   5), S(  -2,   2), S(   7,  -3), S(  -3,  -7), S(  -1,  -3),
++  S(   2,  -2), S(  -2, -11), S(   3,  -7), S(  -6,  -7), S(  -7, -10), S(  -2,  -8), S(   0,  -2), S(   0,  -1),
++  S(   0,  -3), S(   0,  -4), S(   0,   2), S(   0,  -1), S(   1,   1), S(   0,  -4), S(  -1,  -7), S(   0,  -1),
++  S(   0,   6), S(   1,   6), S(   1,   9), S(   0,  -2), S(   0,  -2), S(   1,  -9), S(   0,  -7), S(   0,  -3),
++  S(   1,   2), S(   0,   8), S(   0,   5), S(   1,   3), S(   2,   8), S(  -1,  -6), S(   2, -10), S(   2,  -5),
++  S(   1,   2), S(   1,   2), S(   0,  -2), S(   0,   2), S(  -2,   2), S(   2,   5), S(  -1,  -1), S(   0, -12),
++  S(   3,   0), S(   1,  -7), S(   1,  -1), S(  -3,  -2), S(   0,   0), S(   1,   1), S(   0,   4), S(   1,   0),
++  S(   2,  -1), S(   3,   5), S(   1,   1), S(   3,   0), S(   3,   1), S(   1,   1), S(  -1,   2), S(   1,   1),
++  S(   0,  -1), S(   4,  -4), S(   0,  -1), S(   2,  -6), S(   2,   4), S(   5,   4), S(  -2,   3), S(   2,   7),
++  S(   0,   0), S(   2,  -9), S(  -1,  -1), S(  -1,  -6), S(   5,   3), S(  -1,   0), S(   1,   8), S(  -1,   0),
++  S(   2,  -3), S(   1,  -7), S(  -1,  -2), S(   1,   1), S(   1,   1), S(   1,   1), S(   0,   3), S(  -1,  -1),
++  S(   3,  -8), S(   0,  -6), S(   1,  -2), S(   0,  -4), S(  -1,  -8), S(  -1, -14), S(  -2, -21), S(   0, -15),
++  S(   5,  20), S(   2,   8), S(   1,  15), S(   0,   4), S(   3,   3), S(   3,   1), S(   3,   8), S(   6,  11),
++  S(   2,  -1), S(   0,  -5), S(   1,   1), S(   1,  -2), S(  -2,  -7), S(  -1,  -3), S(   1,  -5), S(   3,  -6),
++  S(   4,   6), S(   2,   1), S(   2,   3), S(   4,   2), S(   2,  -2), S(   1,  -3), S(   2,  -4), S(   2,  -5),
++  S(   3,   1), S(   1,  -4), S(   1,  -3), S(   2,  -2), S(  -1,  -6), S(   0, -11), S(   3,  -4), S(   1, -12),
++  S(   3,   2), S(  -1,   1), S(   1,  -1), S(  -3,  -5), S(  -1,  -3), S(   0,  -8), S(   2, -10), S(   2,  -3),
++  S(   3,  10), S(   2,   4), S(   5,   7), S(   0,   3), S(   1,   1), S(   3,  -2), S(  -1,  -7), S(   1,  -5),
++  S(   4,   2), S(  13,   6), S(   4,  13), S(  -2,   5), S(  -4,  -3), S(  -4,  -4), S(  -5,  -1), S(  -2,  -7),
++  S(   0,  -2), S(   1,   1), S(   0,  -2), S(  -1,  -6), S(  -2, -10), S(  -3, -12), S(  -5, -16), S(  -3, -14),
++  S(   0,  -1), S(  -1,  -3), S(   1,  -2), S(   3,   2), S(  -1,  -3), S(   1,  -3), S(   1,  -1), S(  -1,  -3),
++  S(   0,   0), S(   0,  -2), S(   0,   2), S(  -1,  -3), S(   0,  -7), S(  -1,  -3), S(  -2,  -3), S(   0,  -1),
++  S(   2,   2), S(   0,  -1), S(   1,   2), S(  -1,  -3), S(   0,  -3), S(   0,   3), S(  -2,  -1), S(   0,  -5),
++  S(  -1,   0), S(   3,   6), S(   0,   1), S(   2,   4), S(  -3,   2), S(   2,   4), S(   0,  -4), S(  -2,  -3),
++  S(   2,   0), S(   0,  -3), S(   1,   5), S(  -2,   0), S(   2,   2), S(   0,  -1), S(  -2,  -3), S(   0,   0),
++  S(   0,  -1), S(   1,   0), S(   1,   0), S(   1,   6), S(   3,   1), S(   3,   4), S(   0,  -1), S(   4,   3),
++  S(   0,   0), S(   0,   2), S(   3,   6), S(  -2,   1), S(   3,   5), S(   2,   2), S(   0,   3), S(  -1,   3)
++};
++constexpr Score KboxQTable[500] = {
++  S(  -2,  -3), S(  -9,   2), S(   5,  -6), S(   2,   9), S(   2,   4), S(  -6,  -8), S( -15,   0), S(   0,   0),
++  S(   4,   2), S(  -6,   0), S(   1,  -2), S( -10,  -3), S(  10,  -1), S(  -2,  -6), S(  -1,   6), S(   9,  -3),
++  S(   0,   2), S(  10,   3), S(   0,   6), S(   8,   0), S(   6,  -3), S(  -1,   3), S(   2,   2), S(   1,   3),
++  S(  -5,  -1), S(   2,   5), S(   2,  10), S(   1,   7), S(   4,   0), S(   1,   7), S(  -3,   0), S(  -2,   8),
++  S(   0,   0), S(   0,   6), S(  -3,   2), S(   3,  10), S(  -3,   6), S(  -5,   3), S(  -3,   0), S(   5,   6),
++  S(  -8,   0), S(   0,   6), S(   1,   5), S(   5,   6), S(  -2,   0), S(   2,   1), S(  -4,   2), S(  -3,  -1),
++  S(  -1,   1), S(   2,  -1), S(   0,   4), S(  -1,  -2), S(   0,   0), S(  -5,  -2), S(   6,   2), S(  -6,  -9),
++  S(  -4,  -2), S(   0,   0), S(   4,  -1), S(  -9,  -7), S(   1,   1), S(  -7,  -3), S(   1,   0), S(  -2,   3),
++  S(   4,   1), S(   1,  -5), S(  -2,   1), S(  -8,  -1), S(  -3,   2), S(   1,   1), S(   2,   1), S(  -4,  -1),
++  S(  -4,   1), S(  -3,   5), S(  -1,  -1), S(   0,   5), S(   0,  -1), S( -11,   4), S( -11,  -4), S(  -9,   1),
++  S( -11,   2), S(  -6,  -1), S(   0,   0), S(   4,   2), S(   3,   6), S(  -5,  -6), S(  -2,  -7), S(  -7,   2),
++  S(   0,   1), S(  -9,  -2), S(   0,  -2), S(  -2,  -6), S(   1,   5), S(  -4,  -1), S(  -4,   5), S(   1,   2),
++  S(   1,  -2), S(   3,   0), S(  -2,   4), S(  -9,   3), S(   0,   0), S(   0,   0), S(  -1,  -3), S(  -1,  -3),
++  S(  -1,  -6), S(  -1,  -3), S(   0,   0), S(   0,   0), S(  -3,  -4), S(  -6,  -7), S(   0,  -1), S(  -2,  -2),
++  S(  -3,  -4), S(  -3,  -2), S(  -4,  -2), S(  -1,   2), S(   0,  -1), S(  -1,   0), S(  -2,   0), S(   1,   7),
++  S(  -1,   1), S(   1,   4), S(  -1,   2), S(   1,   6), S(   0,   2), S(   0,  12), S(   1,   7), S(   2,  22),
++  S(   1,  11), S(   0,  10), S(  -1,  19), S(   1,  -4), S(   0,   0), S(   6,   0), S(   0,  13), S(  -1,  12),
++  S(   0,   0), S(   0,  -4), S(   0,   0), S(   0,  16), S(   3, -10), S(  -6,   2), S(   2,  -3), S( -12,  -1),
++  S(  -6, -10), S(  -1,  -7), S(  -9,  -2), S(   3,  -5), S(  -6,  -6), S(  -1,  -5), S(   0,   0), S(   1,  13),
++  S(   1,   9), S(   1,   7), S(   0,   0), S(   1,  21), S(   1,   2), S(   0,   0), S(  -3,  -3), S(   1,  19),
++  S(   0,   0), S(   4,  11), S(  -3,  -8), S(   4,   1), S(   0,   0), S(   7,   9), S(   0,   0), S(   2,  19),
++  S(   0,   0), S(   2,   0), S(   7,  -3), S(   5,   6), S(   8,  -1), S(  -8,   0), S(   2,  -4), S(   0,   8),
++  S(   0,   0), S(   0,  -3), S(   0,   0), S(   1,  13), S(   1,   1), S(   2,   1), S(   0,   0), S(   1,  -1),
++  S(   0,  -7), S(   3,  11), S(   0,   0), S(   2,   1), S(   0,   0), S(  -2,  10), S(   3,  -1), S(   1,   4),
++  S(  -2, -13), S(  -3,   5), S(   0, -13), S(   3,   8), S(  -1,  -7), S(  -2,   2), S(   2, -11), S(   3,   7),
++  S(   6,  15), S(   4,   4), S(   0,   0), S(   2,  -1), S(   6,   6), S(   6,  18), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   2,  15), S(  -3,   9), S(   7,   1), S(   0,   0), S(  11,  -2), S(   1,   9), S(   1,  -5),
++  S(   4,  18), S(   2,   7), S(   7,   8), S(   4,   0), S(   0,  -6), S(   5,  13), S(  -2,  11), S(   5,   8),
++  S(   5,  -4), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   2,  -5), S(  -2, -12), S(  11, -14), S(  12,  10), S(   8,   2), S(   4,  -8),
++  S( -11,  -9), S(   0,   0), S(  22,   3), S(  -3,  -5), S(   4,  -5), S(   0, -25), S(  18, -26), S(   2,  -4),
++  S(  -5,   1), S(  10,   2), S(   9,  -8), S(  12, -12), S(  -6,  -3), S(   0,  -9), S(   8,   1), S(   2,  -2),
++  S(   5, -12), S(  -5, -11), S(   2,  -1), S(   3,   1), S(   5,   4), S(  11,  11), S(   4,   1), S(   4,   6),
++  S(  -5,  -2), S(  -7,   8), S(   0,   0), S(   3,  10), S(   4, -12), S(   5,   1), S(  -3,   3), S(   4,  22),
++  S(  -7,  -2), S(   4,   4), S(   0,   2), S(   8,   3), S(   3,   4), S(   3,   2), S(  -3,   0), S(  -2,   0),
++  S(   2,   7), S(  -2,  -2), S(  -2,   5), S(  -5,  -3), S(   0,  -1), S(  -8,  -1), S(   5,   4), S(  -7,   1),
++  S(   9,   5), S(  -8,  -1), S( -12,  -8), S(   0,   0), S(   7,  10), S(  -2, -11), S(  11,  -5), S(  -5,  -8),
++  S(  10,   5), S(  -3,   5), S(   3,   4), S(   7,   2), S(   2,  -2), S(   7,  11), S(   2,   3), S(   0,   0),
++  S(  -1,   0), S(   5,   2), S(  11,   0), S(   7,  -6), S(   2,   0), S(   6,  -1), S(   4,  -5), S(  -6,   4),
++  S(  -6,   0), S(  -3,  -1), S( -14,  -8), S( -31, -11), S(   0,   0), S(  -1,   4), S(   5, -11), S(  -9,  -1),
++  S(  -8, -10), S(  -2, -13), S(   7,  14), S(  -2,   9), S(  -3,  -2), S(   0,  -4), S(   1,  -8), S(   8,   8),
++  S(   1,   8), S(  -5,  -1), S(  -2,   0), S(   5,   2), S(   1,   2), S(   0,   8), S(   0,   2), S(  -1,  -3),
++  S( -10,   2), S(  -9,  -1), S( -12,  -2), S(  -7,  -3), S( -10,  -4), S(   0,   0), S(   4,  -7), S(   4, -10),
++  S(  -6,  -5), S(  -5,  -4), S(   1,  -4), S(   6,   5), S(   2,  -1), S(   2,   2), S(  -4,  -8), S(   3,   2),
++  S(   3,   1), S(  -1,   1), S(   0,   0), S(   2,   4), S(   2,   3), S(   4,   2), S(  -2,   2), S(   0,   1),
++  S(   0,   0), S(   1,   2), S(   0,   1), S(   1,   7), S(   0,   0), S(  -1,   0), S(   0,   0), S(   8,  13),
++  S(   0,  -2), S(   3,  -1), S(   0,   0), S(   7,   4), S(   0,   0), S(   7,   4), S(  -4, -11), S(  -3, -16),
++  S( -10, -15), S(   2, -15), S( -12, -19), S(   4, -11), S( -10,  -4), S(   2,  -9), S(  -6,  -6), S(  -2,  -3),
++  S(   0,   0), S(   1,   1), S(   0,   0), S(   2,   2), S(   0,   0), S(   4,   1), S(   4,   2), S(   0,   0),
++  S(   0,   2), S(   5,   2), S(   0,   0), S(  11,   7), S(  -3,  -3), S(   4,  -1), S(   0,   0), S(  -1,   1),
++  S(   0,   0), S(  26,   7), S(   0,   0), S( -13,  -8), S(  -5,   1), S(  11,   2), S(   0, -18), S(   5,   3),
++  S(  -6,  -7), S(   1,   2), S(   0,   0), S(   0,   0), S(   0,   0), S(   4,   2), S(   0,   1), S(   3,   2),
++  S(   0,   0), S(   4,   2), S(   2,   1), S(   8,   1), S(   0,   0), S(   6,   2), S(   0,   0), S(   1,  -2),
++  S(   0,  -2), S(  -1,   1), S(  12,   4), S(  -7,  -1), S(   1,  -1), S(   4,   3), S(   9,   8), S(  -1,   0),
++  S(  -1,  -3), S(   1,   0), S(   3,   4), S(   2,   1), S(   0,   0), S(   0,   0), S(   5,   3), S(   6,   3),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   2,  -1), S(   8,   1), S(   8,   3), S(   0,   0), S(   9,   4),
++  S(   6,   2), S(  -2,  -1), S(   4,   3), S(  -2,  -1), S(  -1,   2), S(  -5,  -9), S(  -1,   0), S(  11,   9),
++  S(   8,   6), S(   4,   4), S(  -1,  -6), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   6,   9),
++  S(   9,   3), S(   0,   0), S(   0,   0), S(   0,   0), S(  17,  19), S(  11,   6), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   2,  -1), S(   6,   3), S(  21,   7), S(  29,  11), S(   5,   0), S(  19,  18), S(  -1,  -3),
++  S(  15,   7), S(  -6,  -4), S(   8,   4), S(  -2,  -4)
++};
++extern Bitboard KBoxMask[COLOR_NB][SQUARE_NB];
++extern uint8_t  KBoxCell[COLOR_NB][SQUARE_NB][SQUARE_NB];
++extern Score    KboxQByPc[2][COLOR_NB][PIECE_NB][25];
++
++constexpr Score PawnPairsTable[390] = {
++  S(  -6, -18), S( -16, -28), S(  -6, -27), S( -15, -13), S(  -9, -11), S( -14, -22), S( -25, -20), S(  -9, -14),
++  S(  -4, -10), S( -10, -22), S(   7, -15), S(  -2,  -9), S(  -1,  -6), S(  -2,  -3), S(   1,  -1), S(  12,  17),
++  S(   4,   5), S(   1,   0), S(  -8,   0), S( -12, -19), S( -14, -16), S(   6,   6), S(  13,   9), S(  -1,  -8),
++  S(  -6,   2), S(  -7,  -2), S(  -2, -12), S(   5,  11), S(  -4,  -3), S(   6,   5), S( -12,  -8), S(   8,  29),
++  S(  -6,  -6), S(   7,  10), S(   5,  11), S( -17,  -7), S( -32,  -9), S( -12,  -4), S(   0,   5), S(  -2,  -2),
++  S(   6,  -1), S(   3,  22), S( -10,  -7), S(   1,  -3), S(  -1,  -8), S( -14, -13), S(   1,  -4), S(   4,  14),
++  S(   2,  18), S(   1,  -4), S(   0,   2), S(  -3,  -6), S(  -5,  -6), S(  -6,  -6), S(  -6,  -6), S( -12,  -9),
++  S(  -4, -10), S(  -6,  -3), S(  -7, -11), S(  -4, -11), S(  -6,  -5), S( -10,  -8), S(  -3,  -4), S(   6,  -4),
++  S(   1,  -5), S(  -1,  -9), S(  -2,  -7), S(   2,  -4), S(   0,  -6), S(  13,  -3), S(   2,  -1), S(   1,  -3),
++  S( -14,  -8), S(  -1,  -1), S(  -1,   6), S(   3,  -1), S( -12,   4), S(   2,   5), S(   8,   8), S(  -5,   4),
++  S(   0,   1), S(   3,  -1), S(  -6,   0), S(  -2,  -1), S(   5,   4), S(   1,   7), S(   1,   3), S(  -4, -11),
++  S(  -2, -23), S(  -7, -13), S( -19,  -9), S(  -6,  -7), S(  -8, -11), S(  -5,  -9), S( -12,  -6), S(  -6,  -7),
++  S(  -5,  -1), S(  -2,  -2), S(  -1,  -6), S(   4,  10), S(   1,   5), S(   1,   4), S(  13,  14), S(  13,  11),
++  S(   9,   4), S(  -2,   2), S(  -4, -14), S(  -3,  -7), S(  12,   4), S(  29,  20), S(   8,   1), S(  -7,   9),
++  S( -11,  -8), S(   0,   1), S(   9,   0), S(   1,   9), S(  13,  16), S( -16,  -1), S(   3,   8), S(   1,  -3),
++  S(  -3,  -1), S(  -4,   4), S( -17,   8), S(   5,   4), S(   4,   9), S(   4,  10), S(  -4,   0), S( -15, -23),
++  S(   1,   9), S(  10,  15), S(  -2,   2), S(   2,  -2), S(  -1,  -1), S(  -3,  -8), S(  -2,   1), S(   2,  12),
++  S(   1,   1), S(   0,   0), S(  -9,  -6), S( -10,  -4), S(  -1,  -1), S(   5,  -3), S(  -8,  -7), S(   1,  -8),
++  S( -15,  -2), S( -12,  -9), S(   1,  -2), S(  14,   0), S(   1,  -3), S(   0,   5), S(  -4,   3), S(   4,  -4),
++  S(   0, -11), S(  11,   6), S(   6,   1), S(   1,  -2), S( -13,   2), S(   1,   2), S(   8,   1), S(   1,  -9),
++  S(   2,   6), S(   2,   2), S(   1,   1), S(  -6, -12), S(  -2,   4), S(   4,  14), S(   2,   1), S(   0,   1),
++  S(   0,   0), S(  -4,  -2), S(   0,   2), S(  -2,  -4), S(   1,   3), S(   0,   1), S(   0,   0), S(  -4,   1),
++  S(   6,   7), S(   7,   8), S(   4,   2), S(   0,   0), S(   2,   3), S(   0,   0), S(  -3,   5), S(   4,   8),
++  S(   0,   0), S(  -4,  -2), S(   2,   1), S(   2,   2), S(   0,   0), S(   0,   0), S(  -4,  -8), S(  -7,  -8),
++  S(  -1,  -1), S(   0,  -6), S(   0,   0), S(   0,   0), S(   3,  -5), S(  -6,  -7), S(  -1,  -1), S(   0,   0),
++  S(   0,   6), S(  -2,  -2), S(   0,   0), S(   4,  -1), S(   0,   0), S(   1,   1), S(   1,   1), S(  -2,  -1),
++  S(  -2,  -3), S(   0,   0), S(  27,  20), S(  -7,  -4), S(  -5,   1), S(   0,   2), S(  -1,   0), S(   0,   0),
++  S(  -1,  -1), S(   8,   0), S(  -6,  -6), S(   1,   3), S(   0,   0), S(   1,   0), S(  -4,  -6), S(   2,   2),
++  S(   2,  -1), S(   0,   0), S(  -1,  -3), S(   0,  -2), S(   0,  -5), S(   4,   1), S(   0,   0), S(  -2,   1),
++  S(   6,   6), S(   5,  -1), S(   2,  -8), S(   0,   0), S(  -4,  -1), S(  -2,  -2), S(  -8,   0), S(   7,   4),
++  S(   0,   0), S(  -2,   8), S(   0,   5), S(   4,   6), S(   1,   1), S( -27, -20), S(  -2,  -5), S(   1,   1),
++  S(  -1,   1), S(   3,   0), S(   1,  -1), S(   0,   0), S(   5,  -7), S(   5,   1), S(  -1,   1), S(   1,   1),
++  S(   0,   0), S(  -1,   1), S(  -5,  -3), S(   1,  -5), S(  -1,   1), S(   0,   0), S(  -1,  -1), S(  -3,   0),
++  S(  -4,   2), S(   2,  -2), S(   0,   0), S(   1,  -1), S(   1,  -1), S(   1,  -1), S(   1,  -1), S(   0,   0),
++  S(  -2,   2), S(  -1,   5), S(  -5,  -1), S(  -1,  -1), S(   0,   0), S(  -1,   1), S(   4,  -2), S(   5,   3),
++  S(  -5,   7), S(   2,   5), S(   0,   0), S( -16,   2), S(   1,   0), S(   8,   1), S(   3,   1), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(  -2,   4), S(   5,   1), S(   0,   0), S(  -3,  -1), S(   1,   2), S(   9,  -1),
++  S(   0,   0), S(   0,   0), S(  -5,  -1), S(  -8,  -1), S(   1,  -4), S(   4,   2), S(   0,   0), S(   0,   0),
++  S(   2,  -4), S(  -1,   0), S(   0,  -1), S(   0,   0), S(  -4,  -2), S(  -9,   1), S(   0,   0), S(  16,  -2),
++  S(   0,   0), S(   0,   1), S(  -1,   4), S(  -1,  -2), S(   0,   0), S(   0,   0), S(   4,   4), S(   3,   0),
++  S(  -4,   2), S(  -3,   2), S(   2,   0), S(   0,   0), S(   2,  -2), S(  -2,  -1), S(  -3,   1), S(  -2,   2),
++  S(   0,   0), S(  -2,   0), S(   1,   0), S(  -4,   0), S(  -6,  -1), S(   0,   0), S(   2,  -2), S(   3,  -2),
++  S(  -4,   5), S(  -4,  -1), S(   0,   0), S(   6,   1), S(   3,  -1), S(   4,  -2), S(   0,  -1), S(   0,   0),
++  S(   4,   1), S(   4,   0), S(   2,   1), S(  -3,   0), S(   0,   0), S(   0,   1), S(   4,  -5), S(  -1,   0),
++  S(  -2,   2), S(  -4,  -4), S(  -2,  -3), S(   2,   3), S(  -1,  -1), S(  -1,   0), S(  -1,   1), S(   0,   0),
++  S(   1,   0), S(  -3,   3), S(  -7,  -1), S(  -2,   1), S(   0,   0), S(   1,  -1), S(  -2,  -7), S(   5,  -6),
++  S(   0,  -1), S(   0,   0), S(   2,  -1), S(   1,   0), S(  -2,  -3), S(   0,  -5), S(   0,   0), S(   0,   1),
++  S(   7,   1), S(   1,   1), S(   2,  -3), S(   0,   0), S(   0,   5), S(  -5,   6), S(   3,  -3), S(  -2,  -3),
++  S(   0,   0), S(  -2,   3), S(   2,   3), S(   2,   7), S(  -1,   0), S(   2,   3)
++};
++extern int16_t OwnPairSlot[64][64];
++extern int16_t OppPairSlot[64][64];
++
++constexpr Score Shelter2DTable[147] = {
++  S(   4,   6), S( -10,  15), S( -31,  -6), S(  18,   9), S(  -1,   8), S(  13,  -1), S(   3,   0), S(   3,   7),
++  S(   0,   0), S(  12,   3), S(  -1,  -4), S(  -4,  -4), S(  -3,  -9), S(   2,  -3), S(   1,   3), S(   0,   0),
++  S(   0,   0), S(   3, -14), S(  -2,  -9), S(  -5,  -8), S(   1,  -3), S(  15,   5), S(   0,   0), S(  -1,  -1),
++  S(   0,   0), S( -13,  -8), S(  -4,  -7), S(   9,  -3), S(   5,   9), S(   0,   0), S(   0,  -1), S(  -1,  -1),
++  S(   0,   0), S( -11, -12), S(  -5,  -4), S(  16,  20), S(   0,   0), S(   0,   0), S(   0,   2), S(   0,   1),
++  S(   0,   0), S( -15,  -3), S(   3,  17), S(   0,   0), S(   0,   0), S(   0,   0), S(   1,   1), S(   0,   0),
++  S(   0,   0), S( -28,   2), S(  15,  16), S(  10,  21), S(   6,   7), S(  -6,   2), S(  -4,  -5), S(  -6,  -2),
++  S(   6,   7), S(   0,   0), S(  -4, -22), S( -11, -11), S(  -7,   2), S(  -4,   0), S(   5,   9), S(   2,   3),
++  S(   1,   2), S(   0,   0), S(   5, -21), S(  -4,  -9), S(  -7,  -5), S(   0,   0), S(   7,   8), S(   0,  -1),
++  S(   2,   0), S(   0,   0), S(  15,  -6), S(   3,  -8), S(   3,   0), S(  -8,   6), S(   0,   1), S(   0,  -1),
++  S(   6,   0), S(   0,   0), S(   9, -12), S( -12,  -6), S(   5,  12), S(  -1,   0), S(   0,   1), S(  -1,  -2),
++  S(   1,   1), S(   0,   0), S(  -4,   2), S(   5,  13), S(   0,   0), S(   0,  -1), S(   0,   0), S(  -1,  -1),
++  S(  -1,  -1), S(   0,   0), S(  -5,  -5), S(   1,  10), S(  16,   8), S(   8,   4), S(  -2,   6), S(   2,  -3),
++  S(   3,  -3), S(   5,  -1), S(   0,   0), S(   2,  15), S(  -4,  -5), S(  -6,  -1), S(  -7,  -2), S(  -8,   2),
++  S(  -9,   3), S(   0,  -1), S(   0,   0), S(  -1,  -8), S( -10,  -4), S(  -9,  -6), S( -17,  -3), S(  16,   1),
++  S(   0,   2), S(   5,   2), S(   0,   0), S(  11,  -1), S(   6,  -8), S(   1,  -8), S(  -4,   2), S(   0,   0),
++  S(   4,   0), S(   3,   1), S(   0,   0), S(   4,  -5), S(  -6, -14), S(   4,   8), S(   0,   0), S(   0,   1),
++  S(   1,   0), S(  -4,   0), S(   0,   0), S(   8,  -2), S(   7,  22), S(   0,   0), S(   0,  -1), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0)
++};
++constexpr Score QlessPsqtTable[208] = {
++  S( -19,  -1), S(  -7,  -6), S(  -9,  -3), S(   8,  -1), S(   2,  -5), S(  -1, -15), S( -23, -11), S(  -8,   4),
++  S( -20,  -3), S( -10,   2), S(  13,   0), S(   4,  -1), S(  10,   2), S(  11,   0), S( -17,  -5), S( -14,  -7),
++  S( -11,   1), S(   8,   1), S(   6,   5), S(  18,  15), S(  11,  21), S(   6,   9), S( -16,   9), S(  -6,   0),
++  S(  -1,   6), S(   4,   8), S(   5,   7), S(  30,  14), S(  18,  16), S(   4,  11), S(   3,   9), S(   1,  15),
++  S(  -2,   6), S(   1,   5), S(   2,  -5), S(  -2,  -6), S(   1,  -9), S(   4,   1), S(   0,   2), S(   1,   3),
++  S(  -1, -17), S(  -2, -17), S(  -2, -15), S(   1,  -7), S(  -2,  -9), S(  -3, -14), S(   0,  -4), S(   1,  -8),
++  S(  -6,  -4), S(  -2,   0), S(   2,  -1), S(   4,  -1), S(  -2,  -8), S(   0,  -2), S(  -5,  -8), S( -11,  -6),
++  S(  -4,  -9), S(  -8,  -1), S(   1,  -7), S(  -8,  -5), S(   8,   5), S(  -4,  -3), S(   6,  -1), S(  -1,   2),
++  S(  10,   5), S(  13,  -1), S(   3,   2), S(   5,   0), S(   0,  -1), S(   2,  10), S(  -1,   8), S(   0,   3),
++  S(   2,   6), S(   5,   7), S(   2,   7), S(   3,   2), S(  -8, -13), S(  -1,   6), S(  -1,   7), S(  -3,   0),
++  S(  -1,  -5), S(  -3,  -6), S(   8,   7), S(   6,   7), S(  -4,   0), S(  10,  -7), S(  -1,  -4), S(  -4,   3),
++  S(   2,  -1), S(   3,  -1), S(   2,  -8), S( -10,   0), S(   1,  -5), S(   5,   1), S(  -2,   2), S(  -1,   1),
++  S(   5,  -3), S(  -1,   4), S(   4,   4), S(  -2,   1), S(  -1,   0), S(  -3,  -1), S(  -1,  -5), S(   3,   3),
++  S(  -2,  -5), S(  -2,  -1), S(  -2,   5), S(   0,   6), S(  -3,  -8), S(  -3,   0), S(  -3,   8), S(  -2,   8),
++  S(   0,   3), S(   3,  -1), S(  -3,  -2), S(  -3,  -7), S(   4,  -2), S(  -2,  -2), S(   1,  -8), S(  -1,  -3),
++  S(  -2,  -4), S(   6,   1), S(  -2,  -9), S( -10, -11), S(  -1,   0), S(  -4,   3), S(  -5,  -3), S( -12, -12),
++  S(   2,   7), S(  -2,   1), S(  -1,   0), S( -17, -10), S(  10,   2), S(   7,   8), S(  -3,   0), S(  -7, -11),
++  S(  14,  11), S(   9,  10), S(   0,   3), S(   3,   3), S(   4,  12), S(   6,  13), S(   3,   4), S(   4,   7),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(  -5,  -2), S( -12,  -4), S( -10,  -5), S(  -7,  -1), S( -12,  -3), S(  -7,  -7), S(   3,  -5), S(   9,  -6),
++  S(   1, -10), S(  -4, -10), S(   5, -10), S(   5, -13), S(   2,  -5), S(   3,  -4), S(   9,  -6), S(   6,  -2),
++  S(   1,  -3), S(   3,   0), S(   2,   1), S(   1,   0), S(   1,   2), S(   2,   4), S(   1,  11), S(   1,   8),
++  S(   1,   6), S(   1,  17), S(   1,  19), S(   0,  11), S(   0,  -9), S(   0,   8), S(   0,  10), S(   0,   8)
++};
++constexpr Score OpenPsqtTable[208] = {
++  S(  -2,   2), S(  -2,   2), S( -10,   1), S(  -4,  -1), S(  -7,   1), S(   4,  -6), S( -10,   0), S(  -2,   3),
++  S(  -3,   7), S(  -3,   6), S(   4,   2), S(  -2,   2), S(  -2,   3), S( -12,   2), S(   0,  -3), S(   2,   4),
++  S(   2,   0), S(  11,  -6), S(   9,   1), S(  10,  -7), S(  -5,  -3), S(   4,  -1), S(   0,   1), S(  -7,  -5),
++  S(   4,  -2), S(   7,   0), S(   0,   0), S(   1,  -3), S(   0,  -5), S(  -1,   4), S(   2,   0), S(  -3,   0),
++  S(   2,   0), S(  -1,   0), S(   1,   1), S(   0,   0), S(  -2,   1), S(  -2,   0), S(   0,  -1), S(   0,   1),
++  S(   2,   0), S(   0,   0), S(  -2,   0), S(   4,   0), S(   3,   0), S(   2,   0), S(   1,   0), S(   5,   1),
++  S(   4,   1), S(  -7,   1), S(   4,  -1), S(  11,   0), S(   4,   0), S(   0,  -1), S(   4,   0), S(  -6,   3),
++  S(   5,   1), S(  -1,   0), S(   8, -13), S(   4,   1), S(   4,   0), S(   6,   0), S(  -1,  -1), S(  -3,  -1),
++  S(   0,   1), S(   3,  -1), S(  -9,   2), S( -12,   0), S(  -3,   0), S(  -3,   1), S(  -7,   1), S(   0,   0),
++  S(  -1,   0), S(   1,   1), S(   1,   1), S(  -1,   0), S(  -4,   0), S(   1,   1), S(  -4,   0), S(   1,   1),
++  S(   9,  -1), S(   2,   0), S(  -5,  -1), S(   5,   0), S(  13,  -1), S(   6,   0), S(  10,  -4), S(   0,   7),
++  S(  -4,  -1), S(   1,   1), S(  -9,   1), S(  -2,   1), S(  -2,   0), S(  -3,  -1), S(  -9,   0), S(  -5,   3),
++  S(  -1,  -1), S(  -6,   3), S(   1,   0), S(  -7,   2), S(  -1,   0), S(   5,  -1), S(  -2,   0), S(  -1,  -1),
++  S(  -1,  -1), S(  -4,  -1), S(   2,   0), S(   0,  -1), S(   2,   0), S(   1,  -1), S(   1,  -1), S(   2,   0),
++  S(  -4,   0), S(   6,  -2), S(   3,   0), S(  15,  -2), S(  -2,  -3), S(   3,   0), S(  -5,   2), S(   1,  -1),
++  S(   6,  -1), S(   6,  -2), S(  -2,   0), S(  -3,   1), S(  -7,   1), S(   4,   0), S(  -1,   0), S(  -7,   1),
++  S(   5,   0), S(   2,   1), S(   1,   1), S(  -8,   2), S(  -5,   0), S(   3,   1), S(  -1,   0), S(   0,   1),
++  S(  -8,  -1), S(  -7,  -1), S(  -1,   0), S(   0,   0), S(   4,   0), S(   2,   0), S(   0,   0), S(   0,   0),
++  S(   4,   0), S(   7,  -1), S(   4,   0), S(   5,   0), S(   3,  -1), S(   8,  -2), S(  20,  -2), S(   7,   1),
++  S(   6,   1), S(   3,   1), S(   2,   0), S(  -7,   4), S(   6,  -1), S(   0,  -1), S( -14,   4), S( -12,   1),
++  S(   2,   0), S(  -8,  -1), S(   2,   0), S(  -7,   0), S(   2,  -1), S(   1,   1), S(  -5,  -1), S(  -4,  -1),
++  S( -10,   0), S( -11,   1), S(   3,   0), S(  -1,   0), S(  -5,  -1), S(  -2,   0), S(   0,   0), S(   1,   0),
++  S(  19,   4), S(   6,  -1), S(   0,  -1), S(  -3,  -1), S(   1,  -2), S( -16,   1), S(  -4,   0), S(  -7,   0),
++  S(  -1,   0), S(  -6,   0), S(   2,   0), S(   2,   0), S(   0,   0), S(   1,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0)
++};
++constexpr Score Free2PsqtTable[416] = {
++  S(  -3,  10), S(   4,   8), S(   0,   4), S(   0,   2), S(   1,   1), S(  -6,   4), S( -10,   3), S(   2,   3),
++  S(  -1,   5), S(  -5,   8), S(   3,  -2), S(   0,   0), S(   1,   3), S(  -1,   2), S(   0,   3), S(  -7,   3),
++  S(   0,   4), S(   0,   7), S(  -1,   4), S(   1,   6), S(  -1,  -8), S(   1,   3), S(  -1,  -1), S(   3,   0),
++  S(   1,  -4), S(   2,   2), S(  -1,   0), S(   2,  -5), S(   3,  -7), S(   6,  -6), S(  -1,  -3), S(  -5,  -6),
++  S(  -2,  -7), S(  -1,  -2), S(   3,  -2), S(   0,  -4), S(  -2,  -7), S(   1,  -9), S(   3,  -6), S(  -1, -12),
++  S(   2,  -6), S(   2,  14), S(   2,  -1), S(   1,  -1), S(   2,   1), S(   2,  -2), S(   1,   7), S(   1,  -5),
++  S(   0,   3), S(   1,   4), S(  -1,  -2), S(   0,   0), S(   1,   4), S(   1,   4), S(   5,   5), S(   1,   7),
++  S(   0,   1), S(  -2,   4), S(   3,   6), S(   1,   6), S(   0,   4), S(   0,   2), S(   0,  -2), S(   1,   1),
++  S(   0,  -3), S(   1,  -5), S(  -1,  -5), S(  -3,   2), S(   0,  -3), S(  -1,  -4), S(   1,  -1), S(  -1,  -3),
++  S(  -1,  -5), S(  -1,  -7), S(   0,   1), S(  -1,  -7), S(   0,   0), S(   0,  -1), S(  -1,  -7), S(   0,  -1),
++  S(   1,   6), S(   1,   5), S(   0,   4), S(   0,   1), S(   0,  -1), S(   4,   7), S(   0,   8), S(   0,   2),
++  S(   0,  -1), S(  -1,   4), S(   0,   2), S(   0,  -2), S(   0,  -1), S(   0,  -4), S(  -2, -10), S(  -4,  -1),
++  S(  -1,  -3), S(   0,   5), S(   0,  -2), S(  -2,  -7), S(   0,  -4), S(  -1,   0), S(   2,  -1), S(   0,  -6),
++  S(   1,   7), S(  -1,   1), S(   1,  -2), S(   0,  -1), S(   0,   2), S(   0,  -1), S(   0,  -1), S(   0,  -4),
++  S(   1,   6), S(   1,   7), S(   2,   1), S(  -2,  -2), S(   1,   8), S(   2,  -1), S(   1,   4), S(   1,   7),
++  S(   1,   8), S(   2,   3), S(   1,   3), S(   1,   4), S(  -2,   9), S(  -1,   3), S(   0,   5), S(   0,   8),
++  S(  -1,   3), S(   0,   2), S(  -3,   7), S(   0,   1), S(  -1,  -6), S(  -2,  -5), S(   1,  -8), S(   0,  -7),
++  S(   2,  -4), S(  -1,  -1), S(   2,  -5), S(   3,  -8), S(  -4, -10), S(  -2, -13), S(  -1,  -8), S(  -1,  -9),
++  S(  -1,  -6), S(   1,  -1), S(   0,  -3), S(   1,  -2), S(   0,   0), S(   1,   2), S(   1,   3), S(   1,   4),
++  S(   2,   3), S(   1,   2), S(  -1,   1), S(   5,   6), S(   1,   0), S(  -1,  -4), S(   1,  -2), S(   0,  -2),
++  S(   1,   5), S(   1,  -1), S(  -1,  -4), S(  -2,  -3), S(   1,   2), S(  -2,  -2), S(  -1,  -5), S(  -1,  -4),
++  S(   1,   4), S(  -1,  -2), S(  -1,   3), S(  -1,   0), S(  -2,  -3), S(  -2,   1), S(   1,   5), S(  -2,   3),
++  S(  -4,  12), S(  -6,   0), S(  -1,   1), S(   0,   6), S(  -6,  -4), S(  -2,  -1), S(   2,  -1), S(   3,   2),
++  S(   2,  13), S(   1,   3), S(   0,   2), S(   5,   8), S(   1,  -9), S(   3,  -7), S(   1,   3), S(   0,   1),
++  S(   1,   1), S(  -1, -13), S(  -1, -13), S(  -1, -12), S(   0,  -1), S(   1,  -8), S(  -2, -12), S(   0,  -8),
++  S(   0,   2), S(   0,   5), S(   1,   7), S(   0,   2), S(   0, -11), S(   1,  13), S(   0,  10), S(   0,   9),
++  S(  -7,   5), S(  -6,   2), S(  -5,  -8), S( -14,  -4), S(  -1,  -6), S( -10,   4), S( -13,   5), S(   7,  13),
++  S(  -5,   0), S(   4,   1), S(   4,   2), S(   2,   5), S(  -3,   7), S(   5,   4), S(  -1,   4), S(  -9,   3),
++  S(  -8,   0), S(  13,   6), S(   7,  13), S(  12,  15), S(  13,  14), S(  20,  15), S(  16,  13), S(  -2,   2),
++  S(  -3,  -9), S(   4,   0), S(  -4,   3), S(   2,   7), S(  15,   6), S(  20,   1), S(  12,  -5), S(   3,  -2),
++  S( -11, -16), S(  -3,  -9), S(  -6,  -8), S(  -5,  -9), S(  -6, -10), S(  -6,  -7), S(  -1,  -7), S( -12, -13),
++  S(  -2,  -4), S(  -6,  -8), S(  -5,  -7), S(  -1,  -6), S(  -1,  -3), S(  -1,  -3), S(  -4,  -7), S(   1,  -1),
++  S(   6,  -1), S(  27,   7), S(   7,   7), S(  17,   3), S(   6,   0), S(   7,   7), S(  -1,  -6), S(  -6,  -6),
++  S(   8,   2), S(  -7,  -3), S( -20, -10), S(  -6, -13), S(  17,  12), S(   3,  -2), S(  -3,   2), S( -12,  -4),
++  S(  12,   7), S( -16,  -6), S( -10,   4), S( -24,  -5), S(  -1,  -1), S(   3,   6), S(  -8,  -1), S(  -6,  -1),
++  S(   2,   2), S(   7,   8), S(   1,   0), S(   0,   1), S(  -8,  -8), S(   3,   1), S(  -2,   1), S(   2,   0),
++  S(   5,  -5), S(   8,   1), S(  28,  15), S(   8,   9), S(   7,  -2), S(  -2,   0), S(   7,   1), S(  -2,   2),
++  S(  -1,   3), S( -11, -12), S(   1, -10), S(   5, -11), S(   0,   2), S(  -4,   2), S(  -7,  -3), S(  -4,  -2),
++  S(   6,   3), S(  -7,   5), S(   1,   6), S(  -9,  -3), S(   0,   2), S(  -5,  -6), S(   0,   3), S(  -2,   0),
++  S(  -3,   0), S(  -8,  -1), S(  -2,   2), S(  -1,   2), S(  -1,  -3), S(  -2,  -1), S(  -2,   1), S(  -2,   1),
++  S(   9, -14), S(  -8, -11), S(  -7, -18), S( -14, -22), S(  -6,  -6), S(   2, -11), S(   3,  -7), S(  -5,  -7),
++  S(  -5,  -5), S(   0,  -2), S(  -7,   1), S(  -2,  -7), S(  -5,   0), S(   4,  -2), S(  -2,  -3), S(  -5,  -5),
++  S(   7,   4), S(   7,  11), S(   4,   6), S(   3,   9), S(   0,   9), S(   9,  14), S(   7,  16), S(   6,  10),
++  S(  -6,   2), S(  -7,  -1), S(   3,   6), S(  -4,  -3), S(   9,   8), S(   6,  12), S(   2,   8), S(   1,   7),
++  S(  -5,  -4), S(   2,  -1), S(   2,  -1), S(  11,  -3), S(   0,  -2), S(   7,  -4), S(   2,  -3), S(   8,  -9),
++  S(   8,   1), S(  -8,   1), S(  -7,  -3), S( -11,  -6), S(   2,  -1), S(   0,  -2), S(  -8,   2), S(   1,  -1),
++  S(  13,   2), S(  -6,   4), S(   2,   3), S(  -3,  -1), S(   7,   5), S(   1,   2), S(  -5,   2), S(   1,   4),
++  S(  -4,   5), S(  -9,   4), S(   3,   3), S(  -1,  -1), S(  -4,   1), S(  -1,   2), S(   1,   1), S(   1,   0),
++  S(   1,  -4), S(  -9,  10), S(  12,  20), S(  13,  23), S(  -8,  -5), S( -10,   3), S(  -1,   2), S(   4,   6),
++  S(  -1,  -7), S( -13, -18), S(  -2, -27), S(  -1, -17), S(   1,   1), S(   2,  -1), S(   1, -14), S(   1,  -7),
++  S(   1,   3), S(   1,   4), S(   0,  -1), S(   1,   1), S(   1,   0), S(   1,   3), S(   1,   4), S(   1,   5),
++  S(   1,   3), S(   1,   2), S(   1,   3), S(   0,   3), S(   0,   0), S(   0,   1), S(   0,   1), S(   0,   1)
++};
++constexpr Score KKCastleTable[152] = {
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   3,   4), S(   3,   5), S(   5,   4), S(   4,   6), S( -14,  -1), S(  -8,   6),
++  S(  -3,  -4), S(  -3,  -5), S(   0,   0), S(   0,   0), S(   1,   1), S(  -3,   0), S(  -3,  -5), S(  -7,   1),
++  S(  -5,  -4), S(  -4,  -6), S(  -1,  -1), S(   3,   0), S(   0,   0), S(   0,   0), S(   0,  -3), S( -12,  -1),
++  S(  14,   1), S(   8,  -6), S(   3,   5), S(   7,  -1), S(   0,   3), S(  12,   1), S(   0,   0), S(   0,   0)
++};
++constexpr Score KingSqQTable[128] = {
++  S(   3,  -4), S(   1,   4), S(  -8,   3), S(  -7,   0), S(  10,  -4), S(  14,   1), S(   5,   5), S(  -1,   3),
++  S(  -2, -11), S(  -1,  -3), S(   5,  -2), S(   0,  -6), S(  -2,  -5), S(   3,  -1), S(   2,   2), S(  -2,  -6),
++  S(   2,   5), S(   0,   1), S(  -1,  -6), S(  -1,   0), S(   1,   4), S(   1,   2), S(  -1,  -3), S(  -1,  -2),
++  S(   0,   1), S(   1,   4), S(   2,   6), S(   0,   2), S(   0,  -2), S(   1,   4), S(   1,   4), S(   1,   5),
++  S(   0,   6), S(   5,  20), S(  -6,  -4), S(  -8,  -7), S(   6,  16), S(   5,  11), S(   0,  -4), S(   2,  -4),
++  S(   1,  -1), S(  -1,  -4), S(  -1, -11), S(   0,  -9), S(   0,   2), S(  -1,  -9), S(   0,  -4), S(   0,  -5),
++  S(   0,   2), S(   0,   2), S(   0,  -4), S(   0,  -6), S(   0,   1), S(   0,   3), S(   0,   3), S(   0,  -2),
++  S(   0,   3), S(   0,   1), S(   0,   1), S(   0,   2), S(   0,   1), S(   0,   1), S(   0,   0), S(   0,   1),
++  S(  -5, -12), S( -12,  -5), S( -10,  -4), S(  -7,  -1), S( -12,  -7), S(  -7,  -1), S(   3,  -2), S(   9,   1),
++  S(   1,  -8), S(  -4,  -3), S(   5,   0), S(   5,  -1), S(   2,  -1), S(   3,   1), S(   9,   2), S(   6,   4),
++  S(   1,   1), S(   3,   0), S(   2,   6), S(   1,   5), S(   1,  -1), S(   2,   0), S(   1,   5), S(   1,   7),
++  S(   1,   6), S(   1,   4), S(   1,   5), S(   0,   1), S(   0,   0), S(   0,  -1), S(   0,  -1), S(   0,   1),
++  S(   0,  10), S(   0,   0), S(   0,  -2), S(   0,   0), S(   0,   4), S(   0,  -8), S(   0,  -4), S(   0,  -7),
++  S(   0,  -1), S(   0,  -8), S(   0, -10), S(   0, -12), S(   0,  -4), S(   0,  -4), S(   0,  -8), S(   0,  -6),
++  S(   0,  -3), S(   0,   0), S(   0,  -5), S(   0,  -5), S(   0,   3), S(   0,   4), S(   0,   6), S(   0,   1),
++  S(   0,   0), S(   0,  13), S(   0,  15), S(   0,  11), S(   0,  -9), S(   0,  10), S(   0,  12), S(   0,   7)
++};
++constexpr Score ExistDelta[206] = {
++  S(  25,  30), S(  -3,  -2), S( -11,  -2), S(  -5,   7), S(  -2,  -3), S(   0,  -2), S(   1,  -5), S(   1, -11),
++  S(  -5, -13), S(  23,  32), S(   9,  -5), S(   7, -10), S(   2,  -5), S(   3,  -1), S(  -5,   4), S(  -3,  -4),
++  S(  -5,   0), S(  -6,  -4), S(  -6,  -6), S( -12,  -2), S(  -8,  -6), S(   0,   5), S(  -1,   2), S(  23,  42),
++  S(  -4,   1), S(  -3,   9), S(   3,   7), S(   7,   8), S(   4,   1), S(   5,   3), S(   2,  -5), S(  -2,  -9),
++  S(  -2,  -4), S(  -2, -10), S(  -2, -12), S( -12, -10), S(  -6, -11), S( -10, -10), S(   6,   3), S(  16,  14),
++  S(  15,   7), S(  19,   0), S(   6,  -2), S(   8,  -1), S(  13,   5), S(   6,   6), S(   6,  18), S(  -2,   6),
++  S(  -7,  13), S(  -7,  13), S(  -6,   6), S(  -6,   5), S(  -6,   5), S(  -6,   6), S(  -1,   6), S(  -4,   6),
++  S(  -7,   1), S(  -1,  -7), S(  -7,  -8), S( -14, -15), S(  -7, -22), S(  -5, -18), S(  -4, -18), S(  -3, -14),
++  S(   1,  -5), S(  -1,  -9), S(   0,  24), S(  -6, -15), S(  -6,   1), S(  -6,   8), S(   0,  -1), S(   2,   1),
++  S(   5,  -2), S(   7,  -3), S(   3, -12), S(   2,  24), S(   8,  -2), S(   4,   3), S(   1,   6), S(  -1,  11),
++  S(  -4,   5), S(  -2,   1), S(  -1,   2), S(   1,   1), S(   2,  -3), S(   1,  -7), S(  -1, -12), S(  -5,  -8),
++  S(  -5, -22), S(   2, -53), S(  17,   1), S(  13,  17), S(  11,  20), S(   4,  18), S(   0,   7), S(  -2,  15),
++  S( -10,   4), S( -13,   3), S(  -7,   2), S(  -8,  -1), S(  -2,  -5), S(  -8, -10), S(   2,  -8), S(   0,  -9),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(  -8,   1), S(  -3,  -4), S(  -4,   5), S(   0,  -4),
++  S(  -5,  10), S(   0,  -5), S(   0,  -4), S(  -1,  -1), S(   0,  -2), S(   0,  -1), S(   0,  -1), S(   3,  -2),
++  S( -11,  20), S(   5,   2), S(  -2,  -4), S(   2,  -3), S( -27,  -8), S( -10,   0), S(  17,   2), S(   5,  15),
++  S(  -2, -10), S(  -6,  -7), S(  -7,  -9), S( -11,   3), S(   3,  23), S(  20,  51), S(  -2,  -2), S(   1,   1),
++  S(   2,   3), S( -13,  -9), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0), S(   0,   0),
++  S(   0,   0), S(   0,   0), S(  -4,  -5), S(  -3,  -4), S(  -6,   4), S(  -1, -12), S(   1,  -3), S(  -2,   5),
++  S(   3,  -6), S(  18,  -2), S(  -2,  -2), S(  -2,  -1), S(   1,   2), S(   9,   8), S(   2,   2), S(   4,  -9),
++  S(   2,  10), S(   5,  -4), S(  10,   2), S(   0,  -5), S( -20,   8), S(   0,   0)
++};
++
++#undef S
++} // namespace Stockfish::SF19Tables
++
++#endif // SF19_TABLES_H_INCLUDED
