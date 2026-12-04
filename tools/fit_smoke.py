@@ -1,41 +1,37 @@
 #!/usr/bin/env python3
-"""Exercise the real fitting programs on a fixed 1,024-row subset."""
+"""Exercise the original mechanistic fitter on 1,024 fixed corpus rows."""
 from __future__ import annotations
-
 import argparse
 import json
-import os
+import math
 import subprocess
 from pathlib import Path
-
 from build import ROOT, limits
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build-dir", type=Path, default=ROOT / "build")
-    parser.add_argument("--output", type=Path, default=ROOT / "build-fit-smoke")
+    parser.add_argument('--build-dir', type=Path, default=ROOT / 'build')
+    parser.add_argument('--output', type=Path, default=ROOT / 'build-fit-smoke')
     args = parser.parse_args()
     limits()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    binaries = args.build_dir.resolve() / "bin"
-    prefix = ROOT / "data/smoke/corpus"
-    runs = [
-        ("w10", [str(binaries / "train_tables_r4"), "0x139545d01beb", "pquiet", "0.50", "2", str(output / "weights.bin"), "0", "2", str(prefix)], ROOT),
-        ("pairs", [str(binaries / "fit_pairs"), "2", "0", "1e-10", "2", str(output / "pairs"), str(prefix), "champ"], ROOT / "fitting/pairs"),
-    ]
-    for name, command, cwd in runs:
-        with (output / (name + ".log")).open("w") as stream:
-            subprocess.run(command, cwd=cwd, env={**os.environ, "FIT_THREADS": "4"}, stdout=stream, stderr=subprocess.STDOUT, check=True)
-    if (output / "weights.bin").stat().st_size != 277784:
-        raise ValueError("Unexpected w10 fit dimension")
-    if not (output / "pairs.h").exists() or not (output / "pairs.w").exists():
-        raise ValueError("Pair fitter produced no output")
-    result = {"rows": 1024, "iterations": 2, "w10_fit_dimensions": 34721, "w10_output_bytes": 277784, "pair_scheme": 2, "pass": True, "scope": "fitting pipeline smoke only; not the final trained coefficients"}
-    (output / "RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
+    fit = output / 'fit.txt'
+    command = [str(args.build_dir.resolve() / 'bin/fitkz'), str(ROOT / 'data/smoke/corpus'),
+               str(ROOT / 'fitting/mechanistic/fits/zmap_k16.txt'), str(fit), '0.1', '2', '7', '1024']
+    with (output / 'fit.log').open('w') as stream:
+        subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+    lines = fit.read_text().splitlines()
+    if not lines[0].startswith('D 22724 NZ 16 groups 7 ') or len(lines) != 22725:
+        raise ValueError('Unexpected fit dimensions')
+    if any(not math.isfinite(float(v)) for line in lines[1:] for v in line.split()[1:]):
+        raise ValueError('Non-finite fit output')
+    result = {'pass': True, 'input_rows': 1024, 'epochs': 2, 'dimensions_per_phase': 22724,
+              'scope': 'original fitting pipeline smoke; not final coefficients or a strength claim'}
+    (output / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

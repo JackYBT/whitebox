@@ -1,0 +1,19 @@
+K  explained  zones (king squares mirrored to e..h; a..d files share the mirrored zone)
+ 1  0.000  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3,e4,f4,g4,h4,e5,f5,g5,h5,e6,f6,g6,h6,e7,f7,g7,h7,e8,f8,g8,h8
+ 2  0.309  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4,e5,f5,g5,h5,e6,f6,g6,h6,e7,f7,g7,h7,e8,f8,g8,h8
+ 3  0.483  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4,e5,f5,g5,h5,e6 | f6,g6,h6,e7,f7,g7,h7,e8,f8,g8,h8
+ 4  0.557  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4,e5,f5,g5,h5,e6 | f6,g6,h6,f7,g7,h7 | e7,e8,f8,g8,h8
+ 5  0.608  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4 | e5,f5,g5,h5,e6 | f6,g6,h6,f7,g7,h7 | e7,e8,f8,g8,h8
+ 6  0.644  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4 | e5,f5,g5,h5 | e6 | f6,g6,h6,f7,g7,h7 | e7,e8,f8,g8,h8
+ 7  0.672  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4 | e5,f5,g5,h5 | e6 | f6,g6,h6,f7,g7,h7 | e7,e8 | f8,g8,h8
+ 8  0.700  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4 | e5,f5,g5,h5 | e6 | f6,g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+ 9  0.726  e1,f1,g1,h1,e2,f2,g2,h2,e3,f3,g3,h3 | e4,f4,g4,h4 | e5 | f5,g5,h5 | e6 | f6,g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+10  0.752  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4,g4,h4 | e5 | f5,g5,h5 | e6 | f6,g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+11  0.776  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5,g5,h5 | e6 | f6,g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+12  0.795  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5,g5,h5 | e6 | f6 | g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+13  0.812  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5 | g5,h5 | e6 | f6 | g6,h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+14  0.829  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5 | g5,h5 | e6 | f6 | g6 | h6 | e7,e8 | f7,g7,h7 | f8,g8,h8
+15  0.843  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5 | g5,h5 | e6 | f6 | g6 | h6 | e7,e8 | f7 | g7,h7 | f8,g8,h8
+16  0.857  e1,f1,g1,h1,e2,f2,g2,h2 | e3,f3,g3,h3 | e4,f4 | g4,h4 | e5 | f5 | g5 | h5 | e6 | f6 | g6 | h6 | e7,e8 | f7 | g7,h7 | f8,g8,h8
+per-bucket distance from mean: e5:126.9 f5:121.5 e6:120.1 g5:110.4 h8:103.8 e4:100.6 e7:98.0 g8:97.9 e8:97.8 f6:96.7 h5:94.7 g6:94.4 h1:92.1 h2:91.8 g1:90.3 f8:88.9 g2:88.5 g7:87.9 h6:86.9 f7:84.5 f1:83.0 e1:82.5 f4:79.8 f2:77.6 h7:76.4 h3:74.5 h4:74.0 g4:72.1 g3:71.3 e2:71.1 f3:66.7 e3:63.3
+variance share by plane: OwnP:0.142 OppP:0.261 OwnN:0.033 OppN:0.053 OwnB:0.029 OppB:0.075 OwnR:0.074 OppR:0.149 OwnQ:0.070 OppQ:0.114

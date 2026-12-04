@@ -28,11 +28,6 @@ def unpack(output: Path) -> None:
         if digest.hexdigest() != row["raw_sha256"]:
             raise ValueError("Raw input checksum failed: " + rel)
         print("Verified", str(target.relative_to(output)), flush=True)
-    # Both pair fits use the identical v7 FENs, metadata and official SF19 labels.
-    for suffix in (".fens", "_meta.tsv", "_sf19.bin"):
-        source = output / "gemini" / ("corpus_v7" + suffix)
-        target = output / "pairs" / ("v7" + suffix)
-        target.write_bytes(source.read_bytes())
 
 
 if __name__ == "__main__":

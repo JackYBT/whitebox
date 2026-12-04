@@ -1,36 +1,35 @@
-# ENGINE_NAME
+# WhiteBox
 
-Readable chess evaluation tables fitted to Stockfish 19, running in Stockfish 16's classical evaluator and search. AI agents—Claude Code, Codex, Gemini and Grok—were given one goal: extract useful chess knowledge and test whether it improves classical chess play.
+WhiteBox is a classical chess engine based on Stockfish 16, released under GPLv3. AI agents (Claude Code, Codex, Gemini and Grok) were given one goal: extract useful knowledge from a stronger neural chess engine and test whether explicit classical evaluation terms improve play.
 
-The strongest confirmed build, **F**, combines **w10**, a piece-pair table, and the **AClean** parameter retune. This is a Stockfish derivative, not an official Stockfish release. `ENGINE_NAME` is the placeholder product name.
+The headline build uses king-conditioned piece-square tables, a queen-presence split, and pawn-pair terms. Stockfish 19's internal responses informed the feature structure; its position evaluations supplied the training targets. Every playing value was fitted to those targets. No neural network runs inside WhiteBox.
 
-| Historical confirmation | Games | F Elo gain, 95% interval |
+| Historical comparison | Games | Elo gain, 95% interval |
 |---|---:|---:|
-| F vs T3254, 10 seconds + 0.1 second/move | 8,000 | +68.58 [63.93, 73.26] |
-| F vs T3254, 60 seconds + 0.6 second/move | 1,000 | +67.91 [56.59, 79.37] |
-| F vs w10, 10 seconds + 0.1 second/move | 8,000 | +17.73 [13.85, 21.62] |
-| F vs w10, 60 seconds + 0.6 second/move | 1,000 | +11.47 [2.50, 20.45] |
+| WhiteBox vs Stockfish 16 classical, 10+0.1 | 4,000 | +54.38 [48.44, 60.35] |
+| WhiteBox vs Stockfish 16 classical, 60+0.6 | 592 | +33.56 [21.28, 45.91] |
+| WhiteBox vs T3254, 10+0.1 | 8,000 | +40.04 [35.83, 44.27] |
+| WhiteBox vs T3254, 60+0.6 | 1,000 | +29.60 [19.43, 39.83] |
 
-T3254 means Stockfish 16 classical plus the disclosed material-dependent tempo rule. These are direct comparisons against the named opponents, not absolute ratings or direct gains against unmodified Stockfish 16. F's measured speed was about 0.82× T3254; the clock results include that cost.
+Clocks are seconds plus seconds per move. All comparisons disable NNUE, use one thread and 16 MiB hash, and pair each opening with reversed colours. T3254 adds the disclosed material-dependent tempo rule to Stockfish 16 classical. The 592-game run stopped at its compute budget; it was planned for 1,000 games. These are opponent-specific results, not absolute ratings. WhiteBox stores 29,801 nonzero fitted integers; measured speed was 0.944 times T3254.
 
-## Reproduce
+## Build and replay
 
-Install Python 3.9+, a C++17 compiler, and `make`. No Python package installation, network download, neural net or API credential is needed for the build and match.
+Requirements: Python 3.9+, a C++17 compiler, `make`, and `patch`. The player, match runner, stored-table reconstruction and short replay need no network, Python package installation or credential.
 
 ```sh
 python3 tools/reproduce.py
 ```
 
-This builds Stockfish 16 classical, T3254, w10, F, Fastchess and the two fitters, then plays eight games at 10+0.1 on four colour-paired openings from the historical F confirmation book. Output: `replay/RESULT.json` and `replay/games.pgn`. This small replay checks the experiment pipeline; it cannot confirm an Elo gain, and its score is expected to vary.
+This builds WhiteBox, its T3254 opponent and the bundled match runner, then plays eight games at 10+0.1 from the historical confirmation book. Results and legally replayed PGNs are written to `replay/`. The sample checks the pipeline; eight games cannot establish the reported Elo gain.
 
-See [build instructions](docs/BUILD.md), [method and limits](docs/METHOD.md), [fitting reproduction](docs/FITTING.md), [all confirmed claims](docs/CLAIMS.md), [machine-readable results](evidence/CLAIMS.json), and [licensing notices](NOTICE.md).
+```sh
+python3 tools/build.py --all
+python3 tools/check_mechanistic.py
+python3 tools/fit_smoke.py
+python3 tools/cleanroom.py ../whitebox-cleanroom
+```
 
-## Included
+The clean-room command copies the release without Git history or compiled outputs, rebuilds every included engine and fitter, reconstructs the deployed tables, and replays a short match. If the optional `later/` directory is present, its complete table-based F/w10 release is built and checked too. That separate directory preserves the earlier, stronger fitted-table experiments and their evidence; they are not the mechanistic headline build.
 
-- Complete Stockfish 16 source and the exact patch chains for F, w10 and earlier confirmed components.
-- Readable middlegame/endgame tables, original fitting/generation programs, fitted coefficients and AClean tuning histories.
-- The full 1.4-million-position corpus with Stockfish 19 labels, classical features, held-out split metadata and pair-table refit inputs, compressed losslessly.
-- Opening books, compressed PGNs and result JSONL files for confirmations, screens, rejected combinations and measured negatives from the four component studies.
-- Bundled Fastchess source and pure-Python chess code; independent reconstruction, checksum and game-audit tools.
-
-Engine and release code are GPL-3.0-or-later; see [LICENSE](LICENSE). Retain all third-party notices. Stockfish 19's CC0 neural network is an optional black-box labeller only; no neural-network weights are included or needed to play.
+See [Linux and macOS builds](docs/BUILD.md), [method and limits](docs/METHOD.md), [fitting](docs/FITTING.md), [discovery](docs/DISCOVERY.md), [historical results](docs/CLAIMS.md), and [licensing](NOTICE.md). All claimed games, openings and result JSONs are included. `CHECKSUMS.sha256` records the release files. WhiteBox is a modified Stockfish derivative and is not endorsed by the Stockfish project.

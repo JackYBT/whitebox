@@ -14,13 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHAINS = {
     "sf16": [], "t3254": ["T3254"],
-    "w5": ["w5-on-sf16"], "w8": ["w8-on-sf16"], "w9": ["w9-on-sf16"],
-    "w10": ["w10-on-sf16"], "F": ["T3254", "F-on-T3254"],
-    "aclean": ["T3254", "AClean-on-T3254"],
-    "pairs-t3254": ["T3254", "pairs-on-T3254"],
-    "pairs-w8": ["w8-on-sf16", "pairs-on-w8"],
-    "minimalist": ["T3254", "minimalist-on-T3254"],
-    "tune": ["T3254"],
+    "WhiteBox": ["T3254", "WhiteBox-on-T3254"],
 }
 
 
@@ -39,17 +33,15 @@ def materialize(name: str, target: Path, brand: bool = True) -> None:
     shutil.copytree(ROOT / "engine/stockfish16", target)
     for pat in CHAINS[name]:
         subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", str(ROOT / "patches" / (pat + ".diff"))], cwd=target, check=True, stdout=subprocess.DEVNULL)
-    if name == "tune":
-        import sys
-        tools = ROOT / "fitting/aclean/tools"
-        subprocess.run([sys.executable, str(tools / "apply_tp.py"), str(target / "src")], check=True, stdout=subprocess.DEVNULL)
-        subprocess.run([sys.executable, str(tools / "gen_tp.py"), str(ROOT / "fitting/aclean/params.json"), str(target / "src"), "tunable"], check=True, stdout=subprocess.DEVNULL)
     if brand:
         p = target / "src/misc.cpp"
-        old = 'ss << "Stockfish " << version'
         text = p.read_text()
-        assert text.count(old) == 1
-        p.write_text(text.replace(old, 'ss << "ENGINE_NAME ' + name + ' (Stockfish) " << version'))
+        start = text.index("string engine_info(bool to_uci) {")
+        end = text.index("\n}\n", start) + 3
+        replacement = ('string engine_info(bool to_uci) {\n'
+                       '  return string("WhiteBox") + (to_uci ? "\\nid author " : " by ")\n'
+                       '      + "the Stockfish developers and WhiteBox contributors (see AUTHORS and NOTICE)";\n}\n')
+        p.write_text(text[:start] + replacement + text[end:])
         p = target / "src/ucioption.cpp"
         text = p.read_text()
         old = 'o["Use NNUE"]              << Option(true, on_use_NNUE);'
@@ -99,9 +91,9 @@ def build(names: list[str], out: Path, jobs: int = 4, arch: str | None = None, e
         shutil.copytree(ROOT / "vendor/fastchess", fc)
         run_logged(["make", "-j" + str(jobs), "CXX=" + cxx, "NATIVE=", "EXE=fastchess"], fc, out / "logs/fastchess.log")
         shutil.copy2(fc / "fastchess", out / "bin/fastchess")
-        for name, src in (("train_tables_r4", "fitting/gemini/analysis/train_tables_r4.cpp"), ("fit_pairs", "fitting/pairs/tools/fit_pairs.cpp")):
+        for name, src in (("fitkz", "fitting/mechanistic/tools/fitkz.cpp"),):
             run_logged([cxx, "-O3", "-std=c++17", "-pthread", str(ROOT / src), "-o", str(out / "bin" / name)], ROOT, out / "logs" / (name + ".log"))
-        for name in ("fastchess", "train_tables_r4", "fit_pairs"):
+        for name in ("fastchess", "fitkz"):
             manifest["binaries"][name] = hashlib.sha256((out / "bin" / name).read_bytes()).hexdigest()
     (out / "BUILD.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
@@ -118,7 +110,7 @@ def main() -> None:
     args = parser.parse_args()
     if any(name not in CHAINS for name in args.variants):
         parser.error("unknown engine variant")
-    names = list(CHAINS) if args.all else (args.variants or ["sf16", "t3254", "w10", "F"])
+    names = list(CHAINS) if args.all else (args.variants or ["sf16", "t3254", "WhiteBox"])
     build(names, args.out, args.jobs, args.arch, not args.engines_only)
 
 

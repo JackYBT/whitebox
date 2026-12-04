@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "frequency_weighted_labels_match": true,
+  "canonical_deployed_grouping_match": true,
+  "groups": 16,
+  "input": "stored effective responses; exact original response formula also re-evaluated",
+  "full_inspector_rerun": false
+}

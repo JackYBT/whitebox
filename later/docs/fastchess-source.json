@@ -1,0 +1,800 @@
+{
+  "source": "Fastchess source snapshot used in the archived matches",
+  "files": [
+    {
+      "file": "LICENSE",
+      "input_sha256": "5860e7607afbf4c7e91bad5549b71d16fc4eceb90f0c671cd77a343ae7461a2a",
+      "release_sha256": "5860e7607afbf4c7e91bad5549b71d16fc4eceb90f0c671cd77a343ae7461a2a"
+    },
+    {
+      "file": "Makefile",
+      "input_sha256": "4e67001958438b1030370367416a193c9fb07a32e0b6d55aba180cdcfe89a206",
+      "release_sha256": "4e67001958438b1030370367416a193c9fb07a32e0b6d55aba180cdcfe89a206"
+    },
+    {
+      "file": "app/Makefile",
+      "input_sha256": "bd2c0a18ca245b1cf732d076dcbe8ec98908acabf4c30457d6c8a9ebbbf84337",
+      "release_sha256": "bd2c0a18ca245b1cf732d076dcbe8ec98908acabf4c30457d6c8a9ebbbf84337"
+    },
+    {
+      "file": "app/configuration/spawn.cpp",
+      "input_sha256": "3c99ec3355bf50fd3bd853a5f539777273bea947858d026543f310cd81883c32",
+      "release_sha256": "3c99ec3355bf50fd3bd853a5f539777273bea947858d026543f310cd81883c32"
+    },
+    {
+      "file": "app/configuration/spawn_np.cpp",
+      "input_sha256": "5ce00dce8225c3a36ec7dd03dac2725436700b3a56cf38afc100e753672a4c30",
+      "release_sha256": "5ce00dce8225c3a36ec7dd03dac2725436700b3a56cf38afc100e753672a4c30"
+    },
+    {
+      "file": "app/configuration/spawn-check.mk",
+      "input_sha256": "68ab876805d8804ed6bb2fd3dd225c49c0f3f0b8ee8abc8c1da9999b800d00e5",
+      "release_sha256": "68ab876805d8804ed6bb2fd3dd225c49c0f3f0b8ee8abc8c1da9999b800d00e5"
+    },
+    {
+      "file": "app/third_party/json.hpp",
+      "input_sha256": "c71f3b4082317089334cb7edd2f9d7dfefbb51b72a944b971a20ff5f15c02ee4",
+      "release_sha256": "bb4bc6e4868371dee0a629c5c27d20d259626a6d37367d29a213430589ea3a45"
+    },
+    {
+      "file": "app/third_party/expected.hpp",
+      "input_sha256": "747d4a7b9f2865ba698f4830c671d17403f50989a123e32bd5de43212b85336f",
+      "release_sha256": "1093fe25fb623c554866a09afb2f545f6a3ba83bd11c95976b4692a0d9c3c7ce"
+    },
+    {
+      "file": "app/third_party/chess.hpp",
+      "input_sha256": "de387ae9e154a46d05416fbb147a05028ac33473d35514dca38a121e25bec6aa",
+      "release_sha256": "de387ae9e154a46d05416fbb147a05028ac33473d35514dca38a121e25bec6aa"
+    },
+    {
+      "file": "app/third_party/argv_split.hpp",
+      "input_sha256": "d3f43ad6e22aa0cf252367f799b851a91a2daefab9c299f2e37f15c4565d01dc",
+      "release_sha256": "d3f43ad6e22aa0cf252367f799b851a91a2daefab9c299f2e37f15c4565d01dc"
+    },
+    {
+      "file": "app/third_party/fmt/LICENSE",
+      "input_sha256": "a65fcc5a1095fc33cc37e4fff69366e49d7e92f613558a2b95ed1b70e33758b4",
+      "release_sha256": "a65fcc5a1095fc33cc37e4fff69366e49d7e92f613558a2b95ed1b70e33758b4"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/ostream.h",
+      "input_sha256": "f3d624f543e74a837910a635b8f7b1e04dc8fbaee3ef34b86d3e8ec077827385",
+      "release_sha256": "f3d624f543e74a837910a635b8f7b1e04dc8fbaee3ef34b86d3e8ec077827385"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/format-inl.h",
+      "input_sha256": "d888aa021ee32fb04d843c17e5a6653c85b1b242246adb242ec20dce9204b461",
+      "release_sha256": "d888aa021ee32fb04d843c17e5a6653c85b1b242246adb242ec20dce9204b461"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/ranges.h",
+      "input_sha256": "e81bb7b20aa884db81143fea8eac41e4da82f9c4f54694ce6a89905de9383928",
+      "release_sha256": "e81bb7b20aa884db81143fea8eac41e4da82f9c4f54694ce6a89905de9383928"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/xchar.h",
+      "input_sha256": "84d263074870c4fe3cb663df2102dddf12a34e8e2032c46757f3274502daacd9",
+      "release_sha256": "84d263074870c4fe3cb663df2102dddf12a34e8e2032c46757f3274502daacd9"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/core.h",
+      "input_sha256": "f31b773958c81aec1006519c879458d3158f74d8a82e64f0b8c8372082220779",
+      "release_sha256": "f31b773958c81aec1006519c879458d3158f74d8a82e64f0b8c8372082220779"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/enum.h",
+      "input_sha256": "56cc7e8b2bcc6b6d83b1001248e2c1fb1fc52caa3047d0aed798b4b65804445e",
+      "release_sha256": "56cc7e8b2bcc6b6d83b1001248e2c1fb1fc52caa3047d0aed798b4b65804445e"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/chrono.h",
+      "input_sha256": "092c61932f3a53f771e9d4c65f625a72767b3adf3b669bda2c32f0b49298abcd",
+      "release_sha256": "092c61932f3a53f771e9d4c65f625a72767b3adf3b669bda2c32f0b49298abcd"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/os.h",
+      "input_sha256": "812c0d7e95991caef7e6ef1bd4e8508dc930f615600e78e1121b3eb5dbc8bf20",
+      "release_sha256": "812c0d7e95991caef7e6ef1bd4e8508dc930f615600e78e1121b3eb5dbc8bf20"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/color.h",
+      "input_sha256": "80db3364b9f5b8247f4012d05d1353be1d0aed7c1b5bd65bdcd2817d50b64e7c",
+      "release_sha256": "80db3364b9f5b8247f4012d05d1353be1d0aed7c1b5bd65bdcd2817d50b64e7c"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/args.h",
+      "input_sha256": "b105f72e62d7eb403c12c4c0ba22a94d42344b20206664814bf9568c6785fc83",
+      "release_sha256": "b105f72e62d7eb403c12c4c0ba22a94d42344b20206664814bf9568c6785fc83"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/printf.h",
+      "input_sha256": "380cbb6439d294988da719795ca4e8fe57a5f6a1c9fa9badf5e708fb649dd74e",
+      "release_sha256": "380cbb6439d294988da719795ca4e8fe57a5f6a1c9fa9badf5e708fb649dd74e"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/compile.h",
+      "input_sha256": "c8d933b1cdf923d2d39295a402c17488dd1afc96456185465e15155ef4255dfd",
+      "release_sha256": "c8d933b1cdf923d2d39295a402c17488dd1afc96456185465e15155ef4255dfd"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/format.h",
+      "input_sha256": "04811fd5b46c82b574ead469612e5ad7b5a46a34230b743b6f1a053f2265b3e1",
+      "release_sha256": "04811fd5b46c82b574ead469612e5ad7b5a46a34230b743b6f1a053f2265b3e1"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/fmt-c.h",
+      "input_sha256": "3f2acf7887a3d68e261e3a2ece6777213016348b80520864176f2553e9cf60a2",
+      "release_sha256": "3f2acf7887a3d68e261e3a2ece6777213016348b80520864176f2553e9cf60a2"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/std.h",
+      "input_sha256": "2c439a27e697511c82b15b4dba452196d77b2a0f74e595041089068d0dbc6ba4",
+      "release_sha256": "2c439a27e697511c82b15b4dba452196d77b2a0f74e595041089068d0dbc6ba4"
+    },
+    {
+      "file": "app/third_party/fmt/include/fmt/base.h",
+      "input_sha256": "2f5945de9d42002ded554467ae6411927b25dae678f8588113e820cb4370004a",
+      "release_sha256": "2f5945de9d42002ded554467ae6411927b25dae678f8588113e820cb4370004a"
+    },
+    {
+      "file": "app/third_party/fmt/support/Android.mk",
+      "input_sha256": "3bed3cd78eda81bab8836b2ba69da50e88a1781760fb4219a35236bb34b58e6f",
+      "release_sha256": "3bed3cd78eda81bab8836b2ba69da50e88a1781760fb4219a35236bb34b58e6f"
+    },
+    {
+      "file": "app/third_party/fmt/src/fmt-c.cc",
+      "input_sha256": "379195df3c22ebfa74e663c01e23e3564fa5cff062d54cd837414468a24057aa",
+      "release_sha256": "379195df3c22ebfa74e663c01e23e3564fa5cff062d54cd837414468a24057aa"
+    },
+    {
+      "file": "app/third_party/fmt/src/os.cc",
+      "input_sha256": "16906d8fa90bc17952a091d4d696232a431c79f3be8b707b1972e997853fae5b",
+      "release_sha256": "16906d8fa90bc17952a091d4d696232a431c79f3be8b707b1972e997853fae5b"
+    },
+    {
+      "file": "app/third_party/fmt/src/format.cc",
+      "input_sha256": "5ccc4d8a363bd5c570782bc3dd92020664b1aa89de2d48b3b87d040c8c7bcc02",
+      "release_sha256": "5ccc4d8a363bd5c570782bc3dd92020664b1aa89de2d48b3b87d040c8c7bcc02"
+    },
+    {
+      "file": "app/third_party/fmt/src/fmt.cc",
+      "input_sha256": "cfd30492a209b0d068a4f73f45e907e15421392ffdd2a4863bd75097007fd822",
+      "release_sha256": "cfd30492a209b0d068a4f73f45e907e15421392ffdd2a4863bd75097007fd822"
+    },
+    {
+      "file": "app/third_party/doctest/doctest.hpp",
+      "input_sha256": "6dc7f1030379c0ed9235a3a0a464d10b2515343a57a808b8af5dda430593c5fe",
+      "release_sha256": "6dc7f1030379c0ed9235a3a0a464d10b2515343a57a808b8af5dda430593c5fe"
+    },
+    {
+      "file": "app/third_party/gzip/gzstream.cpp",
+      "input_sha256": "648be229a32bde007023ebec7285f690e57fadf9627455c2448e8d079effb584",
+      "release_sha256": "648be229a32bde007023ebec7285f690e57fadf9627455c2448e8d079effb584"
+    },
+    {
+      "file": "app/third_party/gzip/gzstream.h",
+      "input_sha256": "7c600d376d0fb0570b0e9eae06dbecd25e436a7431ee1a181fb428ac5c2c9053",
+      "release_sha256": "7c600d376d0fb0570b0e9eae06dbecd25e436a7431ee1a181fb428ac5c2c9053"
+    },
+    {
+      "file": "app/third_party/pyrrhic/tbchess.c",
+      "input_sha256": "a71e518099b10a24ba16586e79048b11c26ecf141ad0b7d8d43fcbb9ecc0e17d",
+      "release_sha256": "a71e518099b10a24ba16586e79048b11c26ecf141ad0b7d8d43fcbb9ecc0e17d"
+    },
+    {
+      "file": "app/third_party/pyrrhic/tbconfig.h",
+      "input_sha256": "63cd1647b273c6fc06cc002bbdc77d81af397003e21fbc9ddd86d7bb4f5de126",
+      "release_sha256": "63cd1647b273c6fc06cc002bbdc77d81af397003e21fbc9ddd86d7bb4f5de126"
+    },
+    {
+      "file": "app/third_party/pyrrhic/LICENSE",
+      "input_sha256": "f82c38bf86482e75743c1d8e8ad02c82f95c6ccc1ba8744051f8a6a9c6ff85a1",
+      "release_sha256": "f82c38bf86482e75743c1d8e8ad02c82f95c6ccc1ba8744051f8a6a9c6ff85a1"
+    },
+    {
+      "file": "app/third_party/pyrrhic/stdendian.h",
+      "input_sha256": "f51598cf66cafa889560623d742eba88bcb460fd1c81e603f80712111a7821eb",
+      "release_sha256": "f51598cf66cafa889560623d742eba88bcb460fd1c81e603f80712111a7821eb"
+    },
+    {
+      "file": "app/third_party/pyrrhic/api.h",
+      "input_sha256": "3f4e7765419fd5f4ea6d415e3ca6d1107ce67e2ac58c64babf923719ec89c012",
+      "release_sha256": "3f4e7765419fd5f4ea6d415e3ca6d1107ce67e2ac58c64babf923719ec89c012"
+    },
+    {
+      "file": "app/third_party/pyrrhic/tbprobe.cpp",
+      "input_sha256": "909b505093b6e2414908697ebc1acd2d64962468a8c06ce4e6a3d463f6dfcdf8",
+      "release_sha256": "909b505093b6e2414908697ebc1acd2d64962468a8c06ce4e6a3d463f6dfcdf8"
+    },
+    {
+      "file": "app/third_party/pyrrhic/tbprobe.h",
+      "input_sha256": "daf40197413dfa7ff00560f30cc70e8489a528be6861c5954117b43dec88c9db",
+      "release_sha256": "daf40197413dfa7ff00560f30cc70e8489a528be6861c5954117b43dec88c9db"
+    },
+    {
+      "file": "app/src/main.cpp",
+      "input_sha256": "68e4a6995082d983c25a67324a479f8dc63f8cbdead53f81144fe8098fdf3069",
+      "release_sha256": "68e4a6995082d983c25a67324a479f8dc63f8cbdead53f81144fe8098fdf3069"
+    },
+    {
+      "file": "app/src/types/epd.hpp",
+      "input_sha256": "89d1e0598050fe3eed44aeab20c9769b8014c9312ae15f813308b68fbe3602e3",
+      "release_sha256": "89d1e0598050fe3eed44aeab20c9769b8014c9312ae15f813308b68fbe3602e3"
+    },
+    {
+      "file": "app/src/types/enums.hpp",
+      "input_sha256": "211f99836ef180cebc6f04e55c999938f5e3086981c276f813273df5b19e6877",
+      "release_sha256": "211f99836ef180cebc6f04e55c999938f5e3086981c276f813273df5b19e6877"
+    },
+    {
+      "file": "app/src/types/events.hpp",
+      "input_sha256": "019dff14d75b5d9bec585951a2a53598a435145191cc9d8e018346e6bed4269c",
+      "release_sha256": "019dff14d75b5d9bec585951a2a53598a435145191cc9d8e018346e6bed4269c"
+    },
+    {
+      "file": "app/src/types/draw_adjudication.hpp",
+      "input_sha256": "4291f17e44501746c5eab8c48791a6b015c77f674cb1ba5c51a8dfdb9d2822cd",
+      "release_sha256": "4291f17e44501746c5eab8c48791a6b015c77f674cb1ba5c51a8dfdb9d2822cd"
+    },
+    {
+      "file": "app/src/types/score.hpp",
+      "input_sha256": "27efa75447debc9fc40c1f1e41adb62993de53094760997bcf1c18fcb8f29801",
+      "release_sha256": "27efa75447debc9fc40c1f1e41adb62993de53094760997bcf1c18fcb8f29801"
+    },
+    {
+      "file": "app/src/types/sprt.hpp",
+      "input_sha256": "caaa5913d6432fb88c7cee1ceff6cceb931e2a6782c9c7aac7c84a12e301af6f",
+      "release_sha256": "caaa5913d6432fb88c7cee1ceff6cceb931e2a6782c9c7aac7c84a12e301af6f"
+    },
+    {
+      "file": "app/src/types/tb_adjudication.hpp",
+      "input_sha256": "d7414e96fc6f1cd7fda0e82125a7de90d6acdd6e69f5c98b0783143faa1f9ab2",
+      "release_sha256": "d7414e96fc6f1cd7fda0e82125a7de90d6acdd6e69f5c98b0783143faa1f9ab2"
+    },
+    {
+      "file": "app/src/types/opening.hpp",
+      "input_sha256": "0e2f1f7f957b8b2e63ff70bb99540e8416c37b6aba6d579f54cb6d0d844b92c8",
+      "release_sha256": "0e2f1f7f957b8b2e63ff70bb99540e8416c37b6aba6d579f54cb6d0d844b92c8"
+    },
+    {
+      "file": "app/src/types/engine_config.hpp",
+      "input_sha256": "3c2a9aa3d3a3b5e15ef99d484cdc79a365188f8ba7a69fdadf6651c5436be16b",
+      "release_sha256": "3c2a9aa3d3a3b5e15ef99d484cdc79a365188f8ba7a69fdadf6651c5436be16b"
+    },
+    {
+      "file": "app/src/types/tournament.hpp",
+      "input_sha256": "0045ea1fd80833537ae90117f9158d8bf195dd057fe9f705f4bfc789693f3900",
+      "release_sha256": "0045ea1fd80833537ae90117f9158d8bf195dd057fe9f705f4bfc789693f3900"
+    },
+    {
+      "file": "app/src/types/match_data.hpp",
+      "input_sha256": "e4dbeb65ef21b57941835d708fc48f777611303ec71e5b6210c60b57239933d9",
+      "release_sha256": "e4dbeb65ef21b57941835d708fc48f777611303ec71e5b6210c60b57239933d9"
+    },
+    {
+      "file": "app/src/types/log.hpp",
+      "input_sha256": "4ca174fadf5e8bef052c1aa92eb7c42cd4b7b81b345e0c0650cf03e4f0e6c3f5",
+      "release_sha256": "4ca174fadf5e8bef052c1aa92eb7c42cd4b7b81b345e0c0650cf03e4f0e6c3f5"
+    },
+    {
+      "file": "app/src/types/resign_adjudication.hpp",
+      "input_sha256": "fef987622300a29c80a98a60e0cfeea3fefda962e18c3e2dd38e4cbd0a02bf39",
+      "release_sha256": "fef987622300a29c80a98a60e0cfeea3fefda962e18c3e2dd38e4cbd0a02bf39"
+    },
+    {
+      "file": "app/src/types/pgn.hpp",
+      "input_sha256": "c469e115e380ec83c9a7f01df874788da834ccfe09c9036c0f10f139d4ca118f",
+      "release_sha256": "c469e115e380ec83c9a7f01df874788da834ccfe09c9036c0f10f139d4ca118f"
+    },
+    {
+      "file": "app/src/types/max_moves_adjudication.hpp",
+      "input_sha256": "cbe2ef75109854cff8ba1b17e6c9ebff5357bc7282fa4a6efdc70756193a35f1",
+      "release_sha256": "cbe2ef75109854cff8ba1b17e6c9ebff5357bc7282fa4a6efdc70756193a35f1"
+    },
+    {
+      "file": "app/src/types/exception.hpp",
+      "input_sha256": "35c5879e15425aa787db1a19380c7ccd356ab478c88e67162397f08655e30d08",
+      "release_sha256": "35c5879e15425aa787db1a19380c7ccd356ab478c88e67162397f08655e30d08"
+    },
+    {
+      "file": "app/src/core/rand.hpp",
+      "input_sha256": "896ba9fd23e77663d09fe11d70a485adfcf7f565be9ab5ab4dec5a0e7b79602c",
+      "release_sha256": "896ba9fd23e77663d09fe11d70a485adfcf7f565be9ab5ab4dec5a0e7b79602c"
+    },
+    {
+      "file": "app/src/core/crc32.hpp",
+      "input_sha256": "50c1a1c85fa926904c5160e8703c5d659b6dd0b0fb9699fc91068f7336f66742",
+      "release_sha256": "50c1a1c85fa926904c5160e8703c5d659b6dd0b0fb9699fc91068f7336f66742"
+    },
+    {
+      "file": "app/src/core/helper.hpp",
+      "input_sha256": "cfaee952bdcff4ef5b39537d075a03618835edfda77bc3cae422de94789638e6",
+      "release_sha256": "cfaee952bdcff4ef5b39537d075a03618835edfda77bc3cae422de94789638e6"
+    },
+    {
+      "file": "app/src/core/globals/globals.cpp",
+      "input_sha256": "8298adeb43847d1612e8bdef3485bd91ada41b4586e345385de1440197f164b1",
+      "release_sha256": "8298adeb43847d1612e8bdef3485bd91ada41b4586e345385de1440197f164b1"
+    },
+    {
+      "file": "app/src/core/globals/globals.hpp",
+      "input_sha256": "92dcd456300685bad5d7cf9436890581faa59e9a4363499b511f001b81834416",
+      "release_sha256": "92dcd456300685bad5d7cf9436890581faa59e9a4363499b511f001b81834416"
+    },
+    {
+      "file": "app/src/core/logger/logger.hpp",
+      "input_sha256": "186b7640a34f9121d40f0f95c8f23c0bfaf90930403294ad321c2a86a51e7f0c",
+      "release_sha256": "186b7640a34f9121d40f0f95c8f23c0bfaf90930403294ad321c2a86a51e7f0c"
+    },
+    {
+      "file": "app/src/core/logger/logger.cpp",
+      "input_sha256": "6ebab957d08889ea3d190b82cd00122ed269d0acff451b4374a4d7e8c0b189a7",
+      "release_sha256": "6ebab957d08889ea3d190b82cd00122ed269d0acff451b4374a4d7e8c0b189a7"
+    },
+    {
+      "file": "app/src/core/memory/scope_guard.hpp",
+      "input_sha256": "799658d74bd0b986231e5441c022156d6b6c7baa935624980a2d003990b50e00",
+      "release_sha256": "799658d74bd0b986231e5441c022156d6b6c7baa935624980a2d003990b50e00"
+    },
+    {
+      "file": "app/src/core/memory/cache.hpp",
+      "input_sha256": "3609314ca433cba0a6d4e9099273051f5e26750f23acefe5b9c920d9f6651643",
+      "release_sha256": "3609314ca433cba0a6d4e9099273051f5e26750f23acefe5b9c920d9f6651643"
+    },
+    {
+      "file": "app/src/core/memory/heap_str.hpp",
+      "input_sha256": "022ee4eae09997b6b50d10ba497f13814a6a53747606878b6d4f4b8bf684d11a",
+      "release_sha256": "022ee4eae09997b6b50d10ba497f13814a6a53747606878b6d4f4b8bf684d11a"
+    },
+    {
+      "file": "app/src/core/config/config.hpp",
+      "input_sha256": "bfab818b136e0e33d2748d4616461585b272f1f0d2a21f4c1c8be08eb9958596",
+      "release_sha256": "bfab818b136e0e33d2748d4616461585b272f1f0d2a21f4c1c8be08eb9958596"
+    },
+    {
+      "file": "app/src/core/printing/printing.cpp",
+      "input_sha256": "ab5baa1eaa3d84dc7e3ea9250b9277ecdfa26e554d7ee438ee04c3d7e3ad47e9",
+      "release_sha256": "ab5baa1eaa3d84dc7e3ea9250b9277ecdfa26e554d7ee438ee04c3d7e3ad47e9"
+    },
+    {
+      "file": "app/src/core/printing/printing.h",
+      "input_sha256": "c56bfd202ddb2b30a084a2f271e4dcc629802e7d6d4d8463935485d9d6cb6f0c",
+      "release_sha256": "c56bfd202ddb2b30a084a2f271e4dcc629802e7d6d4d8463935485d9d6cb6f0c"
+    },
+    {
+      "file": "app/src/core/filesystem/file_writer.hpp",
+      "input_sha256": "e71cda1c5898ec7894a297ecb174805a33956ef8578fa79c26647823ebdef667",
+      "release_sha256": "e71cda1c5898ec7894a297ecb174805a33956ef8578fa79c26647823ebdef667"
+    },
+    {
+      "file": "app/src/core/filesystem/fd_limit.hpp",
+      "input_sha256": "d14eaa86c4bd7461c6ac769631f45d5a8be9ee12f60b8dd06caaa4223405c6ff",
+      "release_sha256": "d14eaa86c4bd7461c6ac769631f45d5a8be9ee12f60b8dd06caaa4223405c6ff"
+    },
+    {
+      "file": "app/src/core/time/time.hpp",
+      "input_sha256": "0ac8c3244a030c5137e585472498fa0b8b1c21e26d30468078979c23fa1f6fba",
+      "release_sha256": "0ac8c3244a030c5137e585472498fa0b8b1c21e26d30468078979c23fa1f6fba"
+    },
+    {
+      "file": "app/src/core/time/time.cpp",
+      "input_sha256": "f66767035c5fcb57cfcbe6c7ce733b018fe2911d8ac977358b4e8c5253d6b99e",
+      "release_sha256": "f66767035c5fcb57cfcbe6c7ce733b018fe2911d8ac977358b4e8c5253d6b99e"
+    },
+    {
+      "file": "app/src/core/events/events.hpp",
+      "input_sha256": "9e8b5d2fd740c6f3aee898d2ffcc0d1f1c823907bb5c86322abe5eb2a992fb4c",
+      "release_sha256": "9e8b5d2fd740c6f3aee898d2ffcc0d1f1c823907bb5c86322abe5eb2a992fb4c"
+    },
+    {
+      "file": "app/src/core/events/events.cpp",
+      "input_sha256": "566396d501a17c78cb01bc21ed9e06db6924c893005670b39458124677683ce7",
+      "release_sha256": "566396d501a17c78cb01bc21ed9e06db6924c893005670b39458124677683ce7"
+    },
+    {
+      "file": "app/src/core/threading/threadpool.hpp",
+      "input_sha256": "2ad2aa1400b313121a716c10ac33810d06d011feb510f170fd93736cfe30d509",
+      "release_sha256": "2ad2aa1400b313121a716c10ac33810d06d011feb510f170fd93736cfe30d509"
+    },
+    {
+      "file": "app/src/core/threading/thread_vector.hpp",
+      "input_sha256": "a5d3366722fc0a9b18d87d91000cd64683d4ae94a71e2bb123d4695bd64b9e6b",
+      "release_sha256": "a5d3366722fc0a9b18d87d91000cd64683d4ae94a71e2bb123d4695bd64b9e6b"
+    },
+    {
+      "file": "app/src/affinity/affinity.hpp",
+      "input_sha256": "7b18aa603d3a595062bb6c9396a08dcf5418f9a3370348f022f001e922743b70",
+      "release_sha256": "7b18aa603d3a595062bb6c9396a08dcf5418f9a3370348f022f001e922743b70"
+    },
+    {
+      "file": "app/src/affinity/affinity_manager.hpp",
+      "input_sha256": "13a15a4921bf6368171377ef1624b52dbc3f82859055134549d2d1b778d0eb0c",
+      "release_sha256": "13a15a4921bf6368171377ef1624b52dbc3f82859055134549d2d1b778d0eb0c"
+    },
+    {
+      "file": "app/src/affinity/cpuinfo/cpuinfo_mac.hpp",
+      "input_sha256": "52a1f9a9d4ee719b4891da175dd2fd19cf5dea85d3079a30be80364aab5d8f3c",
+      "release_sha256": "52a1f9a9d4ee719b4891da175dd2fd19cf5dea85d3079a30be80364aab5d8f3c"
+    },
+    {
+      "file": "app/src/affinity/cpuinfo/cpuinfo_win.hpp",
+      "input_sha256": "4b01654392a55b509bbeb29c6aebd1e27730c91ee2e8d845878504e4e3137724",
+      "release_sha256": "4b01654392a55b509bbeb29c6aebd1e27730c91ee2e8d845878504e4e3137724"
+    },
+    {
+      "file": "app/src/affinity/cpuinfo/cpu_info.hpp",
+      "input_sha256": "10b2fb47b5db8d6ebbf27f71d27c0aa8883da338dbd02a44b2025661c94c6d7e",
+      "release_sha256": "10b2fb47b5db8d6ebbf27f71d27c0aa8883da338dbd02a44b2025661c94c6d7e"
+    },
+    {
+      "file": "app/src/affinity/cpuinfo/cpuinfo_posix.hpp",
+      "input_sha256": "9dfd90233851baf79d00d7d611a9e5f5b653291a83abafdbd01d2a57b2c44641",
+      "release_sha256": "9dfd90233851baf79d00d7d611a9e5f5b653291a83abafdbd01d2a57b2c44641"
+    },
+    {
+      "file": "app/src/game/epd/epd_builder.hpp",
+      "input_sha256": "53f0b4c75c29df5289005e7c8489954841fce17ec9908e46efa4217fc0b02ca1",
+      "release_sha256": "53f0b4c75c29df5289005e7c8489954841fce17ec9908e46efa4217fc0b02ca1"
+    },
+    {
+      "file": "app/src/game/pgn/pgn_builder.cpp",
+      "input_sha256": "106bd2a6cd547f8e3721cfd874673ac724f80b671cdd72039b46d508d7e1555a",
+      "release_sha256": "106bd2a6cd547f8e3721cfd874673ac724f80b671cdd72039b46d508d7e1555a"
+    },
+    {
+      "file": "app/src/game/pgn/openings_data.cpp",
+      "input_sha256": "0afb1ca5aebb36c59adde1bea65b3c35ea2cfd3957be11e05eed3481d5b8d708",
+      "release_sha256": "0afb1ca5aebb36c59adde1bea65b3c35ea2cfd3957be11e05eed3481d5b8d708"
+    },
+    {
+      "file": "app/src/game/pgn/openings_data.hpp",
+      "input_sha256": "c0406f075530169618d19bca11d5a42d1b5f368a92fc725bf3a830249ef92a5f",
+      "release_sha256": "c0406f075530169618d19bca11d5a42d1b5f368a92fc725bf3a830249ef92a5f"
+    },
+    {
+      "file": "app/src/game/pgn/pgn_builder.hpp",
+      "input_sha256": "b7af2404c61707c08c008fa8213b4ff9f9600cc2fd342e3555a4c0b3369ce539",
+      "release_sha256": "b7af2404c61707c08c008fa8213b4ff9f9600cc2fd342e3555a4c0b3369ce539"
+    },
+    {
+      "file": "app/src/game/pgn/pgn_gen.hpp",
+      "input_sha256": "264dec001c2198d972f36a3a45f92d96ef4cb767e70826b634996a7642f3dfef",
+      "release_sha256": "264dec001c2198d972f36a3a45f92d96ef4cb767e70826b634996a7642f3dfef"
+    },
+    {
+      "file": "app/src/game/timecontrol/timecontrol.cpp",
+      "input_sha256": "8505515169a09a37c1fa02c6e08c089af4c1fb31f95152a88d1b713c9c61364a",
+      "release_sha256": "8505515169a09a37c1fa02c6e08c089af4c1fb31f95152a88d1b713c9c61364a"
+    },
+    {
+      "file": "app/src/game/timecontrol/timecontrol.hpp",
+      "input_sha256": "c749d67f6b9d5023f26446d7c4e1fa73c4768ee9af86e27b5a654c25fbf96609",
+      "release_sha256": "c749d67f6b9d5023f26446d7c4e1fa73c4768ee9af86e27b5a654c25fbf96609"
+    },
+    {
+      "file": "app/src/game/book/pgn_reader.hpp",
+      "input_sha256": "02c310e545149ca7115784f7dd28eaee28e965b384c99f90a0bc6055c26bf5ae",
+      "release_sha256": "02c310e545149ca7115784f7dd28eaee28e965b384c99f90a0bc6055c26bf5ae"
+    },
+    {
+      "file": "app/src/game/book/opening_book.cpp",
+      "input_sha256": "369e2195c61d81d827930a7f33f040cbe2dac34cd9463690c251e81aaa78b637",
+      "release_sha256": "369e2195c61d81d827930a7f33f040cbe2dac34cd9463690c251e81aaa78b637"
+    },
+    {
+      "file": "app/src/game/book/epd_reader.cpp",
+      "input_sha256": "55e6cdee0c028f083f3976bb813b92c5afe986775641075309915dad399b4dec",
+      "release_sha256": "55e6cdee0c028f083f3976bb813b92c5afe986775641075309915dad399b4dec"
+    },
+    {
+      "file": "app/src/game/book/opening.hpp",
+      "input_sha256": "c8fd5d56d8dc7316bd8a5aadbef61ff636c91a90bd10a603a48960764f27e6d4",
+      "release_sha256": "c8fd5d56d8dc7316bd8a5aadbef61ff636c91a90bd10a603a48960764f27e6d4"
+    },
+    {
+      "file": "app/src/game/book/epd_reader.hpp",
+      "input_sha256": "c2228925d1e65ac967c4137c0bbd4983a7a514a56f6472219ec9898f023d6167",
+      "release_sha256": "c2228925d1e65ac967c4137c0bbd4983a7a514a56f6472219ec9898f023d6167"
+    },
+    {
+      "file": "app/src/game/book/opening_book.hpp",
+      "input_sha256": "1dc9e6bb43000e513f904c9727d386dcd07e611afdcc29523ec4ed238f6ac871",
+      "release_sha256": "1dc9e6bb43000e513f904c9727d386dcd07e611afdcc29523ec4ed238f6ac871"
+    },
+    {
+      "file": "app/src/game/book/pgn_reader.cpp",
+      "input_sha256": "f4e93ffbdcb27640525530ede7db40f84c2c982bf9658b779ac60e5d964627d4",
+      "release_sha256": "f4e93ffbdcb27640525530ede7db40f84c2c982bf9658b779ac60e5d964627d4"
+    },
+    {
+      "file": "app/src/cli/sanitize.hpp",
+      "input_sha256": "539570aae30c3e74f301e37a07d281b1cd64506d65d2ef420237cc894a1f5cd2",
+      "release_sha256": "539570aae30c3e74f301e37a07d281b1cd64506d65d2ef420237cc894a1f5cd2"
+    },
+    {
+      "file": "app/src/cli/cli_args.hpp",
+      "input_sha256": "9f878c34e08ef388393849b4fb547e6b51b4de4f9baff1d1c6c883111fd969fa",
+      "release_sha256": "9f878c34e08ef388393849b4fb547e6b51b4de4f9baff1d1c6c883111fd969fa"
+    },
+    {
+      "file": "app/src/cli/cli.hpp",
+      "input_sha256": "ace1d5a502101e10ef63ed14b06f6328af5a32c4117b428164cf19d048f83792",
+      "release_sha256": "ace1d5a502101e10ef63ed14b06f6328af5a32c4117b428164cf19d048f83792"
+    },
+    {
+      "file": "app/src/cli/man.hpp",
+      "input_sha256": "e5cf233c8605407803dd90f15c5b584ec1dc9c0c60ef7f54a5ebea8b7fbfbca6",
+      "release_sha256": "e5cf233c8605407803dd90f15c5b584ec1dc9c0c60ef7f54a5ebea8b7fbfbca6"
+    },
+    {
+      "file": "app/src/cli/sanitize.cpp",
+      "input_sha256": "4594f76086490aa30eff2b5f18e06a76ff5fb931bd0d8c6248356617755bcc5c",
+      "release_sha256": "4594f76086490aa30eff2b5f18e06a76ff5fb931bd0d8c6248356617755bcc5c"
+    },
+    {
+      "file": "app/src/cli/cli.cpp",
+      "input_sha256": "48c9fb6c57f7090697e6a30b109f0af135cff1237e5923387bf5fc392d79f887",
+      "release_sha256": "48c9fb6c57f7090697e6a30b109f0af135cff1237e5923387bf5fc392d79f887"
+    },
+    {
+      "file": "app/src/matchmaking/syzygy.cpp",
+      "input_sha256": "65ef92fca923663cc8bdab0f5af98ad66a4436ecac79bbd2ff19571c614e9786",
+      "release_sha256": "65ef92fca923663cc8bdab0f5af98ad66a4436ecac79bbd2ff19571c614e9786"
+    },
+    {
+      "file": "app/src/matchmaking/stats.hpp",
+      "input_sha256": "7a6b845637ef50e7a5e4bbf01ed13b81453e46f3b4035544d7796b4fbfc26289",
+      "release_sha256": "7a6b845637ef50e7a5e4bbf01ed13b81453e46f3b4035544d7796b4fbfc26289"
+    },
+    {
+      "file": "app/src/matchmaking/scoreboard.hpp",
+      "input_sha256": "b779ef6390151c57ee3f6e504589a84a0622f62e72295adecf48e96e1aeeb6a5",
+      "release_sha256": "b779ef6390151c57ee3f6e504589a84a0622f62e72295adecf48e96e1aeeb6a5"
+    },
+    {
+      "file": "app/src/matchmaking/game_events.hpp",
+      "input_sha256": "ce94caac9ea777d9979eb33d2d07d03990885b5e3bb3e9b4ea58fd4f4ec110b5",
+      "release_sha256": "ce94caac9ea777d9979eb33d2d07d03990885b5e3bb3e9b4ea58fd4f4ec110b5"
+    },
+    {
+      "file": "app/src/matchmaking/timeout_tracker.hpp",
+      "input_sha256": "e3c0603208e0c06765a269a27730d403a4925410a0837234c6aef2dc11c9ae70",
+      "release_sha256": "e3c0603208e0c06765a269a27730d403a4925410a0837234c6aef2dc11c9ae70"
+    },
+    {
+      "file": "app/src/matchmaking/syzygy.hpp",
+      "input_sha256": "e98446fef52adfc3272578b6fe383545acc1067ee46e0dac241c57e8b6f400c6",
+      "release_sha256": "e98446fef52adfc3272578b6fe383545acc1067ee46e0dac241c57e8b6f400c6"
+    },
+    {
+      "file": "app/src/matchmaking/player.hpp",
+      "input_sha256": "08025470a2c48094407b14185b451794f846a99e35e1198529ecea5877989190",
+      "release_sha256": "08025470a2c48094407b14185b451794f846a99e35e1198529ecea5877989190"
+    },
+    {
+      "file": "app/src/matchmaking/game_pair.hpp",
+      "input_sha256": "44d451ca263dcac618ac95f51a12ba5afa31f91cb012fe59001c5a1f6f7e7f8f",
+      "release_sha256": "44d451ca263dcac618ac95f51a12ba5afa31f91cb012fe59001c5a1f6f7e7f8f"
+    },
+    {
+      "file": "app/src/matchmaking/match/match.cpp",
+      "input_sha256": "eb0fc806bfa2744d8786b9ebc0ce5cd6b28273ffc3e9e3237047232d63ba36b5",
+      "release_sha256": "eb0fc806bfa2744d8786b9ebc0ce5cd6b28273ffc3e9e3237047232d63ba36b5"
+    },
+    {
+      "file": "app/src/matchmaking/match/match.hpp",
+      "input_sha256": "1c3f8248619a5600cbb986ce0ead02763f699e43f96e8b7749228117a6e9cc7c",
+      "release_sha256": "1c3f8248619a5600cbb986ce0ead02763f699e43f96e8b7749228117a6e9cc7c"
+    },
+    {
+      "file": "app/src/matchmaking/sprt/sprt.cpp",
+      "input_sha256": "255f59bcc2619cf497eaea2198d89eb8582bcf88e7c6706f98baa46690a62a9d",
+      "release_sha256": "255f59bcc2619cf497eaea2198d89eb8582bcf88e7c6706f98baa46690a62a9d"
+    },
+    {
+      "file": "app/src/matchmaking/sprt/sprt.hpp",
+      "input_sha256": "b24639f49b144628ce3bf3e21c7cb04c93626f41acff2beb514cf111e88544d8",
+      "release_sha256": "b24639f49b144628ce3bf3e21c7cb04c93626f41acff2beb514cf111e88544d8"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/tournament_manager.cpp",
+      "input_sha256": "faa641c0bcb4be5062d4dde4cca213bcf02e74d396e6f6d2bab7ec50fcbc98ee",
+      "release_sha256": "faa641c0bcb4be5062d4dde4cca213bcf02e74d396e6f6d2bab7ec50fcbc98ee"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/tournament_manager.hpp",
+      "input_sha256": "ac3c9cfd45fa2cc5f029400a42c9ff1de53c248683fdda8e04282045edf5b94f",
+      "release_sha256": "ac3c9cfd45fa2cc5f029400a42c9ff1de53c248683fdda8e04282045edf5b94f"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/schedule/base_scheduler.hpp",
+      "input_sha256": "b843ec9842aa90b61544e94f7af0d698255f9f376a06f0830c6fb5902231b263",
+      "release_sha256": "b843ec9842aa90b61544e94f7af0d698255f9f376a06f0830c6fb5902231b263"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/schedule/scheduler.hpp",
+      "input_sha256": "2f3fd58b28515fdf2a4b0ddfe245dfc99be585b0ffc044d1a76390286fece246",
+      "release_sha256": "2f3fd58b28515fdf2a4b0ddfe245dfc99be585b0ffc044d1a76390286fece246"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/gauntlet/gauntlet.hpp",
+      "input_sha256": "c4fc563bce7d57af65b94c206d602ee5beb43c4c789514af8a54ccc7b98e3921",
+      "release_sha256": "c4fc563bce7d57af65b94c206d602ee5beb43c4c789514af8a54ccc7b98e3921"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/gauntlet/scheduler.hpp",
+      "input_sha256": "01a04245c9aad83f4112be14d2f471c51a37a74aa4ebaf3b509d2d49e8667743",
+      "release_sha256": "01a04245c9aad83f4112be14d2f471c51a37a74aa4ebaf3b509d2d49e8667743"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/roundrobin/roundrobin.hpp",
+      "input_sha256": "23addae4d80fc10741e6f52c6af3503741726d1c9e2cae74bffec7f872f6c7e3",
+      "release_sha256": "23addae4d80fc10741e6f52c6af3503741726d1c9e2cae74bffec7f872f6c7e3"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/roundrobin/scheduler.hpp",
+      "input_sha256": "aec467b3f99b235c4883cf26c1bd94c69a6c810e7ed0fb50df893bfbae6679fe",
+      "release_sha256": "aec467b3f99b235c4883cf26c1bd94c69a6c810e7ed0fb50df893bfbae6679fe"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/roundrobin/roundrobin.cpp",
+      "input_sha256": "17a429c3a01640aa9ad274b492cbd897cf6c66ecab11b4b50238ca2d6debf528",
+      "release_sha256": "17a429c3a01640aa9ad274b492cbd897cf6c66ecab11b4b50238ca2d6debf528"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/base/tournament.cpp",
+      "input_sha256": "c47d8fb2d81347f2612d54b289ce501ed9c73285ff6e18f8d5a18ac7d9459fec",
+      "release_sha256": "c47d8fb2d81347f2612d54b289ce501ed9c73285ff6e18f8d5a18ac7d9459fec"
+    },
+    {
+      "file": "app/src/matchmaking/tournament/base/tournament.hpp",
+      "input_sha256": "2050af8ca07331f280dd68d0fe41afd8ae236caaa55d84bfd54c35afde7a9ed1",
+      "release_sha256": "2050af8ca07331f280dd68d0fe41afd8ae236caaa55d84bfd54c35afde7a9ed1"
+    },
+    {
+      "file": "app/src/matchmaking/output/output_fastchess.hpp",
+      "input_sha256": "6352301a6788f5d85c6e6d559a8ba8d7fd7350b1183c998a3b5baa161aa86137",
+      "release_sha256": "6352301a6788f5d85c6e6d559a8ba8d7fd7350b1183c998a3b5baa161aa86137"
+    },
+    {
+      "file": "app/src/matchmaking/output/output_cutechess.hpp",
+      "input_sha256": "24b580b3dbf503401d977df6dceafc2c31bd0adca307b1f4b62609f9d6b5f702",
+      "release_sha256": "24b580b3dbf503401d977df6dceafc2c31bd0adca307b1f4b62609f9d6b5f702"
+    },
+    {
+      "file": "app/src/matchmaking/output/output.hpp",
+      "input_sha256": "7a76f643e7299ec27af1af7554b0ae95ffc7e0663c9974e65960915b10285eda",
+      "release_sha256": "7a76f643e7299ec27af1af7554b0ae95ffc7e0663c9974e65960915b10285eda"
+    },
+    {
+      "file": "app/src/matchmaking/output/output_factory.hpp",
+      "input_sha256": "b71d52ea6f27448296999e49d842eb2d4b63f4a0e6c3fb8c2edc2421fd0b4ea4",
+      "release_sha256": "b71d52ea6f27448296999e49d842eb2d4b63f4a0e6c3fb8c2edc2421fd0b4ea4"
+    },
+    {
+      "file": "app/src/matchmaking/elo/elo_pentanomial.hpp",
+      "input_sha256": "346850af199889c36ded439a27d9fee2dd289328c62fa100db102eb5db274da8",
+      "release_sha256": "346850af199889c36ded439a27d9fee2dd289328c62fa100db102eb5db274da8"
+    },
+    {
+      "file": "app/src/matchmaking/elo/elo_wdl.hpp",
+      "input_sha256": "2bcd320d71a16372e1aba75ff298e48fa5a798391e3ba6f27917fc368930b644",
+      "release_sha256": "2bcd320d71a16372e1aba75ff298e48fa5a798391e3ba6f27917fc368930b644"
+    },
+    {
+      "file": "app/src/matchmaking/elo/elo.hpp",
+      "input_sha256": "e5b050e173cdaab26bc9a2f410edc9c0612adca02677fd805d9b5a0d31bedcd1",
+      "release_sha256": "e5b050e173cdaab26bc9a2f410edc9c0612adca02677fd805d9b5a0d31bedcd1"
+    },
+    {
+      "file": "app/src/matchmaking/elo/elo_pentanomial.cpp",
+      "input_sha256": "4398722703656fd46bd2855b629ff525c5bb0b4d9dc876043263eea74a25778c",
+      "release_sha256": "4398722703656fd46bd2855b629ff525c5bb0b4d9dc876043263eea74a25778c"
+    },
+    {
+      "file": "app/src/matchmaking/elo/elo_wdl.cpp",
+      "input_sha256": "55d7618bd67bea7f4574d28b4ee67ecefacd3911244210b1416382845b8205f6",
+      "release_sha256": "55d7618bd67bea7f4574d28b4ee67ecefacd3911244210b1416382845b8205f6"
+    },
+    {
+      "file": "app/src/engine/compliance.hpp",
+      "input_sha256": "cc09b634b5516a052e5c77e316dba580d16e13d27c4115cee6af8a8b3f589979",
+      "release_sha256": "cc09b634b5516a052e5c77e316dba580d16e13d27c4115cee6af8a8b3f589979"
+    },
+    {
+      "file": "app/src/engine/uci_engine.hpp",
+      "input_sha256": "47046269a7f03ac9f49f500ff4cb74473a5127f2a63621ff63d0128f04e8c640",
+      "release_sha256": "47046269a7f03ac9f49f500ff4cb74473a5127f2a63621ff63d0128f04e8c640"
+    },
+    {
+      "file": "app/src/engine/uci_engine.cpp",
+      "input_sha256": "8d4366ef96e33c5ef242180222547a5ae01fb9cfcc7238f77afb1cf52430ac89",
+      "release_sha256": "8d4366ef96e33c5ef242180222547a5ae01fb9cfcc7238f77afb1cf52430ac89"
+    },
+    {
+      "file": "app/src/engine/option/button_option.hpp",
+      "input_sha256": "7aff3f1b397efc2a1363ad5f56462aa9018dd269cd155825175328850336eb99",
+      "release_sha256": "7aff3f1b397efc2a1363ad5f56462aa9018dd269cd155825175328850336eb99"
+    },
+    {
+      "file": "app/src/engine/option/option_factory.hpp",
+      "input_sha256": "244e3365d9fe75a00d5dc7e3ffe98e72ad85ac60b907a4784143603014f63317",
+      "release_sha256": "244e3365d9fe75a00d5dc7e3ffe98e72ad85ac60b907a4784143603014f63317"
+    },
+    {
+      "file": "app/src/engine/option/combo_option.hpp",
+      "input_sha256": "44df98ce9b81bad3086108c196b19a4ea670f3d6841366498df05e80b05a52a4",
+      "release_sha256": "44df98ce9b81bad3086108c196b19a4ea670f3d6841366498df05e80b05a52a4"
+    },
+    {
+      "file": "app/src/engine/option/spin_option.hpp",
+      "input_sha256": "db43bd1e46b93a36384c0d9b87e5ca7f6c52cd8581aa6344bd07318adf63f373",
+      "release_sha256": "db43bd1e46b93a36384c0d9b87e5ca7f6c52cd8581aa6344bd07318adf63f373"
+    },
+    {
+      "file": "app/src/engine/option/string_option.hpp",
+      "input_sha256": "685047dbd8f2949943ff59a9450c49553f981c8675af51fe415105257399db16",
+      "release_sha256": "685047dbd8f2949943ff59a9450c49553f981c8675af51fe415105257399db16"
+    },
+    {
+      "file": "app/src/engine/option/options.hpp",
+      "input_sha256": "8ef7d85a512a005570911d631fbcb2dc9e0773c6f0a392e9cfb83cf9bdb9db8b",
+      "release_sha256": "8ef7d85a512a005570911d631fbcb2dc9e0773c6f0a392e9cfb83cf9bdb9db8b"
+    },
+    {
+      "file": "app/src/engine/option/check_option.hpp",
+      "input_sha256": "9f4cd6b6178ab8673f13233a68cdc099b3085339c718b76aab3674129a869069",
+      "release_sha256": "9f4cd6b6178ab8673f13233a68cdc099b3085339c718b76aab3674129a869069"
+    },
+    {
+      "file": "app/src/engine/option/ucioption.hpp",
+      "input_sha256": "ac24bad9ba28107921afdc3477aec01ac48e1b0d67e37723fabf8470e4e9519e",
+      "release_sha256": "ac24bad9ba28107921afdc3477aec01ac48e1b0d67e37723fabf8470e4e9519e"
+    },
+    {
+      "file": "app/src/engine/process/process_win.hpp",
+      "input_sha256": "fd9d625294f1fa46f48054b788055438c85a6c3edc95571ddc70e0cbaca33953",
+      "release_sha256": "fd9d625294f1fa46f48054b788055438c85a6c3edc95571ddc70e0cbaca33953"
+    },
+    {
+      "file": "app/src/engine/process/line_buffer.hpp",
+      "input_sha256": "4286a6a7a492bce6309ba68355dc1be86301d5a7b35c4adaa1ca962002a7bb3a",
+      "release_sha256": "4286a6a7a492bce6309ba68355dc1be86301d5a7b35c4adaa1ca962002a7bb3a"
+    },
+    {
+      "file": "app/src/engine/process/test.cpp",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "app/src/engine/process/signal.hpp",
+      "input_sha256": "084d5d96120e5f80d11cdcdad954a9725eae7f90eb951a78133338c3ff28431c",
+      "release_sha256": "084d5d96120e5f80d11cdcdad954a9725eae7f90eb951a78133338c3ff28431c"
+    },
+    {
+      "file": "app/src/engine/process/interrupt.hpp",
+      "input_sha256": "8c20940017044ea1138def456da236d1c8342292b2542844804de2810b309897",
+      "release_sha256": "8c20940017044ea1138def456da236d1c8342292b2542844804de2810b309897"
+    },
+    {
+      "file": "app/src/engine/process/anon_pipe.hpp",
+      "input_sha256": "0d1ec33ab7356bef4b6b587f0993eb07fef8b6142357a5119b5f2667c81b818e",
+      "release_sha256": "0d1ec33ab7356bef4b6b587f0993eb07fef8b6142357a5119b5f2667c81b818e"
+    },
+    {
+      "file": "app/src/engine/process/iprocess.hpp",
+      "input_sha256": "33682a545de8144bb255498e7397822167b708f0d4169ee32f99b6c7ad1da64b",
+      "release_sha256": "33682a545de8144bb255498e7397822167b708f0d4169ee32f99b6c7ad1da64b"
+    },
+    {
+      "file": "app/src/engine/process/process_posix.hpp",
+      "input_sha256": "37e62bb91f9c6558de16882756dd24532832113b2c4b7be16edb152e53f7f453",
+      "release_sha256": "37e62bb91f9c6558de16882756dd24532832113b2c4b7be16edb152e53f7f453"
+    },
+    {
+      "file": "app/src/engine/process/pipe.hpp",
+      "input_sha256": "55cb9758613e2d12aaf3e45866862f0d23d02a409b78fa7ee435b18af4f8c765",
+      "release_sha256": "55cb9758613e2d12aaf3e45866862f0d23d02a409b78fa7ee435b18af4f8c765"
+    }
+  ]
+}

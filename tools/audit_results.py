@@ -15,12 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor"))
 import chess.pgn
 
-CLAIMS = {
-    "F": ["C1", "C1L", "C2", "C2L"],
-    "pairs": ["C1_10", "C1_60", "C2_10", "C2_60"],
-    "gemini": ["CONF_MAIN_10", "CONF_MAIN_60", "CONF_MIN_10", "CONF_MIN_60", "CONF_R2_10", "CONF_R2_60", "CONF_R3_10", "CONF_R3_60", "CONF_R4_10", "CONF_R4_60"],
-    "aclean": ["CONF_STC", "CONF_LTC"],
-}
+CLAIMS = {"mechanistic": [
+    "CONF10_w5_dl01s80", "CONF60_w5_dl01s80",
+    "SF16_10_w5_dl01s80", "SF16_60_w5_dl01s80",
+    "ATTR_L1_geo16", "ATTR_L2_gem12", "ATTR_L3_net16", "ATTR_L4_net_vs_geo",
+]}
 
 
 def elo(score: float) -> float:

@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "variant": "WhiteBox",
+  "fitted_nonzero_values": 29801,
+  "source_files_equal": 58,
+  "scale": 0.8,
+  "minimum_cell_count": 30,
+  "header_sha256": "c736433417da853c5ccee77d118baefcd6d364c48e1ea5ef769718299561279d",
+  "fit_sha256": "39ae792ccd213c03aa3beb57c0535d3c53c15b65edcdef8d98ca849351cb5e91",
+  "zone_map_sha256": "ef46ca8bba52f199dca1164c154b080cb39673ff04f4e66322e4eda910c77597"
+}

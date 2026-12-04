@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    {
+      "file": "psqt_halfka.i32",
+      "bytes": 720896,
+      "sha256": "287751158ced25e62abf1690e857372e103f845fc931b7bbf8263bcaab52e399",
+      "role": "discovery only; no direct playing coefficients"
+    },
+    {
+      "file": "ft_weights.i16",
+      "bytes": 46137344,
+      "sha256": "3028db124779a6a3d6a670e6062ec6d663f135e12f10e6e8f4dffc3b29980cdd",
+      "role": "discovery only; no direct playing coefficients"
+    },
+    {
+      "file": "devfit_J_quiet.f64",
+      "bytes": 131072,
+      "sha256": "569878f6fbd8972ea4b562814b760e630052b0e0539b575d38ac3e9033eae9c2",
+      "role": "discovery only; no direct playing coefficients"
+    }
+  ],
+  "effective_sha256": "510ccf3f7b4f700466e07053dceb5dbcff4204987573f3393f095cd48718e121",
+  "network": "nn-1a298aa575a0.nnue",
+  "upstream_commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "formula": "PSQT/32 + float32(FT) @ float32((J_stm - J_nstm)/2).T",
+  "shape": [
+    32,
+    11,
+    64,
+    8
+  ],
+  "jacobian_positions": {
+    "rows": 40000,
+    "source_raw_sha256": "3d9a77191186ff93d6bd8131741bdc34618685276bd4fa648ff0a097a0495a1f",
+    "fens_sha256": "37748ed9c58925414a5fed01b6f89502ef53f545429c2d7f362aaa9a0ef156c5"
+  }
+}
