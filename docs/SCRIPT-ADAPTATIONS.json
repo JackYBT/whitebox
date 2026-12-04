@@ -1,0 +1,26 @@
+[
+  {
+    "path": "fitting/mechanistic/tools/mkengine.py",
+    "assembled_sha256": "0670870053bfa825cecf9b159d2836d587347df36b950bf40710630d80bfd497",
+    "release_sha256": "9da0a4c918da13adad4d47f75f56b8c66c0fb81be3d243e115925f8f734bbc44",
+    "reason": "portable paths, offline discovery inputs, safe fresh tree creation or environment-selected labeller; numerical engine generation unchanged"
+  },
+  {
+    "path": "fitting/mechanistic/tools/zones.py",
+    "assembled_sha256": "c42710f0af2e2a1967ea3a87a84bf697c4e7cba291421a7a6ebb2ef810c3cd43",
+    "release_sha256": "c8cadbd80409dcc7fe726d4589eeb56b08181618ffec5be46e672311f01ecf3e",
+    "reason": "portable paths, offline discovery inputs, safe fresh tree creation or environment-selected labeller; numerical engine generation unchanged"
+  },
+  {
+    "path": "fitting/mechanistic/tools/label_sf19.py",
+    "assembled_sha256": "da98f98f01466208578b8a68f905836e0958a5e1200c0f48e93ac492670f3c29",
+    "release_sha256": "be19181c35f4a1a8493c75bf075c3ef98f16c782c583d2a9270027a70bd1a63d",
+    "reason": "portable paths, offline discovery inputs, safe fresh tree creation or environment-selected labeller; numerical engine generation unchanged"
+  },
+  {
+    "path": "fitting/compact/tools/gen_mech_v4_patch.py",
+    "assembled_sha256": "6282e358617d7484a6a99deb410f2f1264ac09d69b6af9292defa67f1c4a463f",
+    "release_sha256": "df75c2f3529e1a0ecec6c159d6881459c23347799c57b08e607e790ade3dfc4b",
+    "reason": "portable fresh-output generator; numerical source generation unchanged"
+  }
+]

@@ -1,4 +1,6 @@
-# Reproduce fitting and deployed values
+The headline compact model has [separate fitting instructions](FITTING-COMPACT.md).
+
+# Reproduce the secondary net-zone model
 
 The exact source and table reconstruction needs no extra Python packages:
 
@@ -6,7 +8,7 @@ The exact source and table reconstruction needs no extra Python packages:
 python3 tools/check_mechanistic.py
 ```
 
-It runs the original header generator on `kz16_l0.1_g7_dag1.txt`, zone map `zmap_k16.txt`, scale 0.8 and minimum cell count 30. The generated header must match `tables/WhiteBox/mechkz.h` byte for byte. It then regenerates the full engine modifications from T3254 and compares every source file with the submitted patch chain.
+It runs the original header generator on `kz16_l0.1_g7_dag1.txt`, zone map `zmap_k16.txt`, scale 0.8 and minimum cell count 30. The generated header must match `tables/NetZones/mechkz.h` byte for byte. It then regenerates the secondary WhiteBox-NetZones engine modifications from T3254 and compares every source file with the submitted patch chain.
 
 Expand and verify the original fitting inputs:
 

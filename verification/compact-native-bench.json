@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "nodes_searched": 2098283,
+  "expected_nodes": 2098283,
+  "depth": 13,
+  "threads": 1,
+  "mode": "classical",
+  "binary_sha256": "e515f84fe8f50f86f270982e13408bc2eb9391c05144aacc5d0bfcfc42fb69ea"
+}

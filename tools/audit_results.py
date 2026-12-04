@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor"))
 import chess.pgn
 
-CLAIMS = {"mechanistic": [
+CLAIMS = {"compact": ["C1", "C2", "C3", "C4"], "mechanistic": [
     "CONF10_w5_dl01s80", "CONF60_w5_dl01s80",
     "SF16_10_w5_dl01s80", "SF16_60_w5_dl01s80",
     "ATTR_L1_geo16", "ATTR_L2_gem12", "ATTR_L3_net16", "ATTR_L4_net_vs_geo",
@@ -106,10 +106,13 @@ def summary(folder: Path, replay: bool = False) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--component", choices=sorted(CLAIMS))
     parser.add_argument("--output", type=Path, default=ROOT / "evidence/CLAIMS.json")
     args = parser.parse_args()
     results = []
     for component, tags in CLAIMS.items():
+        if args.component and component != args.component:
+            continue
         for tag in tags:
             folder = ROOT / "evidence" / component / "games" / tag
             if not folder.exists():

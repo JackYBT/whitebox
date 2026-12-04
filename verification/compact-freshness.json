@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "confirmation_openings": 7000,
+  "mutually_disjoint_by_board_placement": true,
+  "prior_book_files": 34,
+  "prior_game_metadata_files": 335,
+  "prior_game_records": 631948,
+  "training_inputs": 3,
+  "overlap_count": 0,
+  "overlaps": [],
+  "scope": "all earlier source books, game starting positions and training positions bundled in this release; original external scan is a separate study record"
+}

@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "input_rows": 1024,
+  "epochs": 2,
+  "dimensions_per_phase": 22724,
+  "scope": "original fitting pipeline smoke; not final coefficients or a strength claim"
+}

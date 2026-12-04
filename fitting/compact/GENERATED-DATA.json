@@ -1,0 +1,79 @@
+[
+  {
+    "file": "v7v2_base.f32",
+    "bytes": 33600000,
+    "sha256": "a9fe1a201208fa695f0f9c7483503c771aa90b89f61e554eb73a17e571ef1b95",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v2_idx.u16",
+    "bytes": 654351904,
+    "sha256": "5810a9036ec6e71984e7cf0607c7a8f8483f091e26e1950ffbc5b39d78f8ea9d",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v2_indptr.i64",
+    "bytes": 11200008,
+    "sha256": "8df0959ae1a2559748e12727fdc3f7d5550603f6299565b00b64f7933c5232f9",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v2_val.i8",
+    "bytes": 327175952,
+    "sha256": "8e0d61b71f4cc8ae27501292f637788b739c3e93de0640d70149b9d1e9c3c306",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v3_extra_idx.u16",
+    "bytes": 43922918,
+    "sha256": "6d5f27becdf0fdd68bb70df47b70f535a6f24f1b6975fb349ddd9ea1f609d2d1",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v3_extra_indptr.i64",
+    "bytes": 11200008,
+    "sha256": "99f316d0c27da36d79de783b426bc73d9ee4aab5cc5a134268405a6a9bacca85",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v3_extra_val.i8",
+    "bytes": 21961459,
+    "sha256": "db04e47ccdf168e72519515c87a6e6f40837a047ea8862546c1becb92cf6a1ee",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v3_extra_terms.f32",
+    "bytes": 89600000,
+    "sha256": "7df5a57f2c16cb13abc9137f3e5a183f1aa841ce0bce5649b20fe83690e2519a",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v4_extra_idx.u16",
+    "bytes": 43120396,
+    "sha256": "ac250238a73e61f122dd99c86acf13f5d6a061667c267a75e0486fee82c2639c",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v4_extra_indptr.i64",
+    "bytes": 11200008,
+    "sha256": "70eb4fdfd5c2515783ac7be74a02526e1e3bda8cc0788a9a46b42ecb9f0e97e0",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  },
+  {
+    "file": "v7v4_extra_val.i8",
+    "bytes": 21560198,
+    "sha256": "32feb86452d8e8ceb313b30464064e1cd7bbf1e23b0fd8d33b21296a3bfe606a",
+    "bundled": false,
+    "regenerate": "tools/prepare_compact_data.py; original corpus and labels bundled"
+  }
+]

@@ -1,0 +1,11 @@
+# name	blocks	l2_b	l2_k	l2_s	scale	out_json	desc
+W4_01_W209_S92	0,1,2,3,6,7,8,10,12	1e-10	1.5e-10	1.5e-10	0.92	data/fits_v4/W4_01_W209_S92.json	W2_09 (+66.8) strictly zero-mean at scale=0.92
+W4_02_W209_S100	0,1,2,3,6,7,8,10,12	1e-10	1.5e-10	1.5e-10	1.00	data/fits_v4/W4_02_W209_S100.json	W2_09 (+66.8) strictly zero-mean at full scale=1.00
+W4_03_PH6_S92	0,1,2,3,6,7,8,12,17	1e-10	1.5e-10	1.5e-10	0.92	data/fits_v4/W4_03_PH6_S92.json	W2_09 upgraded to 6-regime mutually-exclusive PhaseNL6 (scale=0.92)
+W4_04_PH6_OPPF_S92	0,1,2,3,6,7,8,12,17,18	1e-10	1.8e-10	1.5e-10	0.92	data/fits_v4/W4_04_PH6_OPPF_S92.json	PhaseNL6 + 4-State Opposite-Side Castling Attack Geometry K4Z_OPPFLK (scale=0.92)
+W4_05_PH6_OPPF_S100	0,1,2,3,6,7,8,12,17,18	1e-10	1.8e-10	1.5e-10	1.00	data/fits_v4/W4_05_PH6_OPPF_S100.json	PhaseNL6 + K4Z_OPPFLK at full scale=1.00
+W4_06_PH6_OPPF_ZMOB	0,1,2,3,6,7,8,12,15,17,18	1e-10	1.8e-10	1.5e-10	0.92	data/fits_v4/W4_06_PH6_OPPF_ZMOB.json	W4_04 + Empirically Zero-Mean Queen-Split MobilityQ (0.00% extra NPS!)
+W4_07_PH6_OPPF_RAYS	0,1,2,3,6,7,8,11,12,17,18	1e-10	1.8e-10	1.5e-10	0.92	data/fits_v4/W4_07_PH6_OPPF_RAYS.json	W4_04 + Fused Zero-Magic FAST_RAYS (strictly zero-mean, no E0/E2!)
+W4_08_PH6_ALL_ZMOB_RAYS	0,1,2,3,6,7,8,11,12,15,17,18	1e-10	1.8e-10	1.5e-10	0.92	data/fits_v4/W4_08_PH6_ALL_ZMOB_RAYS.json	Full Material-Neutral Mechanistic Super-Stack (K12Z+KREL+K6ZQ+K4OPF+PH6+ZMOB+FusedRAYS)
+W4_09_K16Z_PH6_OPPF	0,1,2,3,7,8,12,13,15,17,18	1e-10	2.2e-10	1.5e-10	0.92	data/fits_v4/W4_09_K16Z_PH6_OPPF.json	16-State MG+EG Ward K16Z + KREL + K6ZQ + K4OPF + PH6 + Zero-Mean MobilityQ
+W4_10_CW_PH6_ZMOB	0,1,2,3,4,7,15,17	1e-10	1.5e-10	1.5e-10	0.92	data/fits_v4/W4_10_CW_PH6_ZMOB.json	Ultra-Compact ZERO-KPSQ Mechanistic (Castled-Wing+PP+KingQ6+KPawn+PH6+ZMOB, ~0.97x NPS!)

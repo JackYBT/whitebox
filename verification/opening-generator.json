@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "seed": 7310000,
+  "positions": 2,
+  "source": "original balanced 16-ply, 4000-node multipv recipe; 40000-node final balance filter",
+  "sha256": "e05d8bac0162a7c1deca78bbef2e0228c39866e6f977e31ac7c6c37e7d82dc7d"
+}

@@ -2,7 +2,7 @@
 
 WhiteBox is based on Stockfish 16, descended from Glaurung 2.1, under the GNU General Public License version 3 or later. Original copyright ownership and license notices remain in the source. `LICENSE` contains GPLv3; `engine/stockfish16/AUTHORS` preserves upstream public contributor attribution. WhiteBox is a modified derivative and is not endorsed by the Stockfish project.
 
-Changes dated 2026-12-04: T3254 tempo calibration; mechanistically selected king-conditioned tables, king-relative mirroring, enemy-queen split and pawn-pair evaluation; incremental caches; build, fitting, match and verification tools. AI agents (Claude Code, Codex, Gemini and Grok) were given one shared goal. Release-specific code, fitted tables and experiment data are GPL-3.0-or-later except where third-party terms state otherwise. Binary distributors must provide complete corresponding source, patches, build scripts, license and notices. This release contains source and data, not historical experiment executables.
+Changes dated 2026-12-04: T3254 tempo calibration; compact castled-wing, six-phase, mobility, pawn and king-pawn terms; secondary king-conditioned tables, king-relative mirroring, enemy-queen split and pawn-pair evaluation; incremental caches; build, fitting, match and verification tools. AI agents (Claude Code, Codex, Gemini and Grok) were given one shared goal. Release-specific code, fitted tables and experiment data are GPL-3.0-or-later except where third-party terms state otherwise. Binary distributors must provide complete corresponding source, patches, build scripts, license and notices. This release contains source and data, not historical experiment executables.
 
 The release build's UCI engine name is exactly `WhiteBox`. It defaults NNUE off and compiles with NNUE embedding disabled. Original Stockfish source is preserved separately from applied patches and release branding.
 
@@ -11,7 +11,7 @@ The release build's UCI engine name is exactly `WhiteBox`. It defaults NNUE off 
 | Stockfish 16 | GPL-3.0-or-later; original source notices, `LICENSE`, `engine/stockfish16/AUTHORS` |
 | python-chess 1.11.2 | GPL-3.0-or-later; `vendor/CHESS-LICENSE.txt` and source attribution |
 | Fastchess and its bundled dependencies | MIT and included third-party notices; `vendor/fastchess/LICENSE`, `app/third_party/` |
-| Optional Stockfish 19 labeller / inspector | GPLv3 source; separate from the player |
+| Stockfish 19 analysis source / inspector | GPLv3; `analysis/stockfish19/LICENSE`, source notices and AUTHORS; separate from the player |
 | Optional network nn-1a298aa575a0.nnue | CC0-1.0; `docs/NETWORK-CC0.txt`; no network file bundled |
 | Stored first-order discovery responses | Derived analysis of the CC0 network; no direct neural coefficients used in play |
 

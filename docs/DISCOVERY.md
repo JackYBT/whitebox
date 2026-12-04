@@ -1,4 +1,4 @@
-# Reproduce the discovered king zones
+# Reproduce the secondary net-zone discovery
 
 The analysis reads internal neural quantities for discovery; the player uses explicit fitted tables. The stored `effective.f64` response tensor is a laboratory intermediate, not a neural network or a set of player coefficients. Its axes are 32 half-mirrored king buckets, 11 piece planes, 64 squares and 8 network material buckets.
 
@@ -19,11 +19,11 @@ python3 fitting/mechanistic/tools/zones.py --out build-zones
 
 This starts from the stored responses and reproduces the zone discovery without a network download. The 16-zone grouping is verified against both the original labels and the deployed canonical map. Zone IDs may be relabelled without changing the grouping. SciPy is optional for an earlier Ward-clustering diagnostic; it does not affect the selected frequency-weighted result.
 
-To recreate the response tensor from the original CC0 network, optionally fetch the pinned official labeller source and network, then build the original inspector:
+The pinned official SF19 source is bundled under `analysis/stockfish19/`, so the inspector itself builds offline with a C++20 compiler. To recreate the response tensor, optionally fetch the verified CC0 network and build the inspector:
 
 ```sh
 python3 tools/fetch_labeler.py
-python3 tools/build_inspector.py build-labeler/source/src
+python3 tools/build_inspector.py
 build-inspector/mech_inspector dump build-labeler/nn-1a298aa575a0.nnue build-weight-dump
 python3 tools/prepare_discovery.py build-weight-dump --output build-effective.f64
 ```

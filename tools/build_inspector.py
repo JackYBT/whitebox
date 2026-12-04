@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import hashlib
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,7 +19,7 @@ SOURCES = ['attacks.cpp', 'benchmark.cpp', 'bitboard.cpp', 'engine.cpp', 'evalua
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='the src directory of the pinned official SF19 checkout')
+    parser.add_argument('source', nargs='?', type=Path, default=ROOT / 'analysis/stockfish19/src', help='the src directory of the pinned official SF19 checkout')
     parser.add_argument('--out', type=Path, default=ROOT / 'build-inspector')
     args = parser.parse_args()
     limits()
@@ -37,8 +38,11 @@ def main() -> None:
         objects = list(pool.map(compile_one, SOURCES))
     subprocess.run([compiler, *flags, str(ROOT / 'fitting/mechanistic/tools/mech_inspector.cpp'),
                     *objects, '-pthread', '-o', str(output / 'mech_inspector')], check=True)
-    print(json.dumps({'pass': True, 'upstream_commit': 'edb0d9db6731067ec50ce619ff372b463bc4dd5d',
-                      'scope': 'optional analysis tool; not linked into WhiteBox'}))
+    result = {'pass': True, 'upstream_commit': 'edb0d9db6731067ec50ce619ff372b463bc4dd5d',
+              'binary_sha256': hashlib.sha256((output / 'mech_inspector').read_bytes()).hexdigest(),
+              'scope': 'optional analysis tool; not linked into WhiteBox'}
+    (output / 'BUILD.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,82 @@
+================================================================================================
+PART 1: SF19 HalfKAv2_hm 8-BUCKET PIECE VALUES (B0=3-4pcs .. B7=29-32pcs) vs LINEAR MG/EG
+================================================================================================
+  Piece   |    B0      B1      B2      B3      B4      B5      B6      B7   | linR2  | B7-B0
+  ----------------------------------------------------------------------------------------
+  Pawn    |   -29.4    32.2   109.1   149.2   160.1   154.8   152.3   142.1 |  65.8% | +171.5
+  Knight  |   734.8   344.1   513.5   611.2   672.6   702.5   727.2   753.5 |  30.8% |  +18.7
+  Bishop  |   731.4   352.3   547.0   654.3   717.2   754.3   790.5   814.7 |  43.2% |  +83.2
+  Rook    |   761.9   671.1   857.4  1018.4  1060.6  1083.6  1105.9  1117.6 |  82.9% | +355.7
+  Queen   |  3086.9  1306.7  1597.8  1924.7  2055.5  2155.9  2238.0  2441.2 |   1.1% | -645.7
+
+  Piece-to-Pawn Value Ratios across SF19's 8 Phase Buckets (B0=Late EG .. B7=Opening):
+  Ratio     |    B0      B1      B2      B3      B4      B5      B6      B7   | SF16 EG -> MG
+  Knight/P  |  -25.03   10.69    4.71    4.10    4.20    4.54    4.77    5.30 |  4.11 ->  6.20
+  Bishop/P  |  -24.92   10.95    5.02    4.38    4.48    4.87    5.19    5.73 |  4.40 ->  6.55
+  Rook/P    |  -25.95   20.85    7.86    6.82    6.62    7.00    7.26    7.86 |  6.63 -> 10.13
+  Queen/P   | -105.16   40.60   14.65   12.90   12.84   13.93   14.69   17.18 | 12.89 -> 20.14
+  B - N     |    -3.4    +8.2   +33.5   +43.1   +44.6   +51.7   +63.4   +61.2 | SF16: +61 EG -> +44 MG
+  Q - 2R    | +1563.1   -35.4  -117.0  -112.1   -65.7   -11.2   +26.3  +205.9 | SF16: -78 EG -> -14 MG
+  R - (B+N) |  -704.3   -25.4  -203.1  -247.1  -329.3  -373.2  -411.8  -450.6 | SF16: -389 EG -> -330 MG
+
+================================================================================================
+PART 2: EXACT L1 PAIRWISE BILINEAR HESSIAN ON GLOBAL PIECE-TYPE TOTALS (Own/Opp P,N,B,R,Q)
+================================================================================================
+
+  --- MIDDLEGAME (B4-7, 17-32 pcs) (n=11055, normalized max |H|=100) ---
+           OwnP   OppP   OwnN   OppN   OwnB   OppB   OwnR   OppR   OwnQ   OppQ
+  OwnP     -2.8   -0.3   -0.8   +1.9   -2.4   +2.9   -1.3   +3.4   +1.8   +6.5
+  OwnN     -0.8   -1.4  -10.3  +18.3  -16.1  +17.1   -9.1  +11.5  -11.5  +21.7
+  OwnB     -2.4   -1.7  -16.1  +14.1  -21.4  +14.8   -7.8  +12.0   -8.5  +23.5
+  OwnR     -1.3   -3.9   -9.1   +5.5   -7.8   +5.9  -22.7  +21.0  -11.5  +20.6
+  OwnQ     +1.8   -4.5  -11.5   +9.9   -8.5  +18.8  -11.5   +9.2  -54.8  +45.5
+  Named Plain-English Material/Synergy Contrasts (MIDDLEGAME (B4-7, 17-32 pcs)):
+    (OwnN - OwnB) x TotalPawns (OwnP+OppP):   +1.7
+    OwnB x OwnB (Bishop Pair)             :  -21.4
+    OwnN x OwnN (Knight Pair)             :  -10.3
+    OwnR x OwnR (Rook Pair)               :  -22.7
+    (OwnQ x OwnN) - (OwnQ x OwnB)         :   -3.1
+    (OwnR x OwnB) - (OwnR x OwnN)         :   +1.3
+    OwnQ x OppQ (Queens-On Tension)       :  +45.5
+    OwnB x OppB (Bishop vs Opp Bishop)    :  +14.8
+
+  --- ENDGAME    (B0-2,  1-12 pcs) (n=11607, normalized max |H|=100) ---
+           OwnP   OppP   OwnN   OppN   OwnB   OppB   OwnR   OppR   OwnQ   OppQ
+  OwnP     -1.9   +0.9   +2.4   -4.4   +0.2   -3.4   -0.4   -0.6   +1.8   -2.1
+  OwnN     +2.4   +0.6  -33.9  +19.5  -31.6  +22.1  -20.6  +11.4  -43.1  +35.6
+  OwnB     +0.2   +2.4  -31.6  +18.6  -35.6  +25.5  -25.1  +16.0  -43.2  +37.5
+  OwnR     -0.4   +1.1  -20.6   +9.3  -25.1  +10.6  -36.5  +26.0  -45.3  +31.9
+  OwnQ     +1.8   -0.7  -43.1  +19.3  -43.2  +32.9  -45.3  +26.9 -100.0  +74.5
+  Named Plain-English Material/Synergy Contrasts (ENDGAME    (B0-2,  1-12 pcs)):
+    (OwnN - OwnB) x TotalPawns (OwnP+OppP):   +0.4
+    OwnB x OwnB (Bishop Pair)             :  -35.6
+    OwnN x OwnN (Knight Pair)             :  -33.9
+    OwnR x OwnR (Rook Pair)               :  -36.5
+    (OwnQ x OwnN) - (OwnQ x OwnB)         :   +0.1
+    (OwnR x OwnB) - (OwnR x OwnN)         :   -4.5
+    OwnQ x OppQ (Queens-On Tension)       :  +74.5
+    OwnB x OppB (Bishop vs Opp Bishop)    :  +25.5
+
+================================================================================================
+PART 3: FullThreats PSQT REGIME SHIFT ACROSS B0..B7 (Queenless EG vs Queens-On MG)
+================================================================================================
+  Bucket |    B0      B1      B2      B3      B4      B5      B6      B7  
+  RMS/16 |   55.25   21.71   24.51   32.67   35.28   37.74   40.76   45.45
+  FullThreats cosine(MG B4-7, EG B0-2) = 0.2049 (strong regime shift between Queens-On and Queenless!)
+  FullThreats Bucket Cosine Similarity Matrix (B0..B7):
+        B0     B1     B2     B3     B4     B5     B6     B7  
+  B0:  1.000 -0.009 -0.091 -0.121 -0.127 -0.133 -0.116 -0.057
+  B1: -0.009  1.000  0.286  0.206  0.199  0.180  0.139  0.064
+  B2: -0.091  0.286  1.000  0.792  0.727  0.663  0.576  0.360
+  B3: -0.121  0.206  0.792  1.000  0.880  0.799  0.697  0.437
+  B4: -0.127  0.199  0.727  0.880  1.000  0.849  0.732  0.455
+  B5: -0.133  0.180  0.663  0.799  0.849  1.000  0.776  0.474
+  B6: -0.116  0.139  0.576  0.697  0.732  0.776  1.000  0.500
+  B7: -0.057  0.064  0.360  0.437  0.455  0.474  0.500  1.000
+
+  FullThreats Effective RMS by Attacker Piece Type (B0-2 Queenless/EG vs B4-7 Queens-On/MG):
+    Attacker W_P (n=  336): MG_RMS= 68.31, EG_RMS= 35.22, EG/MG=0.52x, cos(MG,EG)=0.583 | Own->Opp MG=88.75 vs Own->Own MG=38.15
+    Attacker W_N (n= 3024): MG_RMS= 41.51, EG_RMS= 30.31, EG/MG=0.73x, cos(MG,EG)=0.336 | Own->Opp MG=55.06 vs Own->Own MG=20.37
+    Attacker W_B (n= 3920): MG_RMS= 38.28, EG_RMS= 26.14, EG/MG=0.68x, cos(MG,EG)=0.257 | Own->Opp MG=49.00 vs Own->Own MG=23.04
+    Attacker W_R (n= 6272): MG_RMS= 24.24, EG_RMS= 11.98, EG/MG=0.49x, cos(MG,EG)=0.244 | Own->Opp MG=26.43 vs Own->Own MG=21.84
+    Attacker W_Q (n=13104): MG_RMS= 35.32, EG_RMS= 23.22, EG/MG=0.66x, cos(MG,EG)=0.064 | Own->Opp MG=44.27 vs Own->Own MG=23.12

@@ -1,0 +1,82 @@
+{
+  "pass": true,
+  "elapsed_seconds": 625.7938933372498,
+  "commands": [
+    [
+      "",
+      [
+        "tools/build.py",
+        "--all",
+        "--jobs",
+        "4"
+      ]
+    ],
+    [
+      "",
+      [
+        "tools/check_mechanistic.py"
+      ]
+    ],
+    [
+      "",
+      [
+        "tools/fit_smoke.py"
+      ]
+    ],
+    [
+      "",
+      [
+        "tools/reproduce.py",
+        "--skip-build",
+        "--pairs",
+        "2"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/build.py",
+        "--all",
+        "--jobs",
+        "4"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/refold.py"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/rebuild_aclean.py"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/check_components.py"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/fit_smoke.py"
+      ]
+    ],
+    [
+      "later",
+      [
+        "tools/reproduce.py",
+        "--skip-build",
+        "--pairs",
+        "2"
+      ]
+    ]
+  ],
+  "source_manifest_sha256": "aa35e5e52f0bc0d7b921c1b18154cb82e7640ab5afaf1b28ea52be6bfcf59876",
+  "source_files": 874,
+  "network_during_commands": false,
+  "uci_identities": "WhiteBox, all 15 variants checked"
+}

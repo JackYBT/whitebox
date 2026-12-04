@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "rows": 1024,
+  "smoke_refit": true,
+  "generated_sha256": {
+    "v7v2_base.f32": "43a199fb7a279e6fd6ce5811c0762e983770fc10e062cdf40e7420e5c9508e29",
+    "v7v2_idx.u16": "199f0ffb62adb527fe2b389fc282e88f0858787bc9cd4052a5ad1830c0855670",
+    "v7v2_indptr.i64": "d6237d2e879dbecea2e8197dd05166bcf33f2d9a2e0973141093f71b42aaa6fa",
+    "v7v2_val.i8": "7ca23f5ee6a6075802c9d5425146f71b37e21e2d79baad520cd1f1b9ae343fae",
+    "v7v3_extra_idx.u16": "a0702811f1cfaa2dd6ad490112061f17d567dac013bad08922c1d57fff643578",
+    "v7v3_extra_indptr.i64": "53515306443c9a0b2bddc0af82607600a0ffc379da1328ae3c322ddd8fd279c7",
+    "v7v3_extra_val.i8": "12315fc7467ede8faaf79489f91f40712b3e4b325919f243205b358accc77e07",
+    "v7v3_extra_terms.f32": "6808eda3666284a4a654a4ac7d64d739669944a5ba628cbb3449eb2ab32dcfc4",
+    "v7v4_extra_idx.u16": "586d93456c2fbe5c305d0ae5e1da9d6ae357ecbf072710c6299c390641a864e4",
+    "v7v4_extra_indptr.i64": "a4f98e0423fe4d69634f87a9e206e96d7ec83e96e3fee8ea75304da619008c24",
+    "v7v4_extra_val.i8": "24b4789689dfe734decd27f335c0c27bb28ee72c7cd4d9af95992422efbed4d6"
+  },
+  "archived_hashes_checked": false,
+  "scope": "fitting pipeline check; a new fit has no strength claim"
+}

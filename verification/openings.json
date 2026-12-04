@@ -1,0 +1,189 @@
+{
+  "pass": true,
+  "claims": [
+    {
+      "component": "compact",
+      "tag": "C1",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/compact/books/C1.txt",
+          "sha256": "97ad47c028579f61e02c10d107585c3e2927d56ced6ffed9a03cece5b153fd7c"
+        }
+      ]
+    },
+    {
+      "component": "compact",
+      "tag": "C2",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/compact/books/C2.txt",
+          "sha256": "4bebda0036f55bb049c9583a62483accbd7dab875a5fb8ae67f556df8e34fd6e"
+        }
+      ]
+    },
+    {
+      "component": "compact",
+      "tag": "C3",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/compact/books/C3.txt",
+          "sha256": "9590fc538f384895362611a9608b1a420e224ee77505067d63921bf889b557a4"
+        }
+      ]
+    },
+    {
+      "component": "compact",
+      "tag": "C4",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/compact/books/C4.txt",
+          "sha256": "080a39510f98859056537b323ba12447d0bc3c3d255c8a219d68cbf27803e7ea"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "CONF10_w5_dl01s80",
+      "pairs": 4000,
+      "distinct_positions": 4000,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        },
+        {
+          "book": "evidence/mechanistic/books/confirm.txt",
+          "sha256": "4d3a717e31fee7107b7806f3550f337c16e7e9446137da9bcdd2605c7fb05132"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "CONF60_w5_dl01s80",
+      "pairs": 500,
+      "distinct_positions": 500,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        },
+        {
+          "book": "evidence/mechanistic/books/confirm.txt",
+          "sha256": "4d3a717e31fee7107b7806f3550f337c16e7e9446137da9bcdd2605c7fb05132"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "SF16_10_w5_dl01s80",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        },
+        {
+          "book": "evidence/mechanistic/books/confirm.txt",
+          "sha256": "4d3a717e31fee7107b7806f3550f337c16e7e9446137da9bcdd2605c7fb05132"
+        },
+        {
+          "book": "evidence/mechanistic/books/sf16.txt",
+          "sha256": "c51d09fbc1fee875a96301495ed9e1053858fae38559b6297340ab393d0a91f6"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "SF16_60_w5_dl01s80",
+      "pairs": 296,
+      "distinct_positions": 296,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        },
+        {
+          "book": "evidence/mechanistic/books/confirm.txt",
+          "sha256": "4d3a717e31fee7107b7806f3550f337c16e7e9446137da9bcdd2605c7fb05132"
+        },
+        {
+          "book": "evidence/mechanistic/books/sf16.txt",
+          "sha256": "c51d09fbc1fee875a96301495ed9e1053858fae38559b6297340ab393d0a91f6"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "ATTR_L1_geo16",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/attr.txt",
+          "sha256": "1cb962683d25c0b0e35f8dcdeff4dcefa15eccedf11be0f61aec94042c2c3524"
+        },
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "ATTR_L2_gem12",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/attr.txt",
+          "sha256": "1cb962683d25c0b0e35f8dcdeff4dcefa15eccedf11be0f61aec94042c2c3524"
+        },
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "ATTR_L3_net16",
+      "pairs": 2000,
+      "distinct_positions": 2000,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/attr.txt",
+          "sha256": "1cb962683d25c0b0e35f8dcdeff4dcefa15eccedf11be0f61aec94042c2c3524"
+        },
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        }
+      ]
+    },
+    {
+      "component": "mechanistic",
+      "tag": "ATTR_L4_net_vs_geo",
+      "pairs": 1976,
+      "distinct_positions": 1976,
+      "covering_source_books": [
+        {
+          "book": "evidence/mechanistic/books/attr.txt",
+          "sha256": "1cb962683d25c0b0e35f8dcdeff4dcefa15eccedf11be0f61aec94042c2c3524"
+        },
+        {
+          "book": "evidence/mechanistic/books/book.txt",
+          "sha256": "261165c1b50f9c10cb0ef6a33b02c148262d983edde785884581ca5da9fabc4e"
+        }
+      ]
+    }
+  ]
+}

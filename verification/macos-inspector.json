@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "upstream_commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "upstream_source_files": 76,
+  "built_original_inspector": true,
+  "full_neural_analysis_rerun": false,
+  "binary_sha256": "d3fa419b8ac07e3b374eeaa6b2beaa764c7f71f5fc83e27f85c5ba0df6a20d7a"
+}

@@ -1,0 +1,50 @@
+{
+  "purpose": "small-scale reproduction of the WhiteBox clock experiment; not an Elo confirmation",
+  "a": "WhiteBox",
+  "b": "t3254",
+  "tc": "10+0.1",
+  "threads_per_engine": 1,
+  "hash_mib": 16,
+  "nnue": false,
+  "pairs": 2,
+  "games": 4,
+  "plies_validated": 777,
+  "illegal_moves": 0,
+  "W": 0,
+  "D": 4,
+  "L": 0,
+  "opening_offset": 0,
+  "sha_a": "b1f0d3952638cdd4f787ac076561c8c5caa4d433b2448bf07a1f5436fda9759f",
+  "sha_b": "ac453150f45118961c315fee86eeccdd17f18db7e8ff718af364346f8b96e3ab",
+  "pgn_sha256": "903e79c9d30edf133f764bece44beb492eae52c2768e565c35e450e91205406d",
+  "results": [
+    {
+      "fen": "r1bqk2r/1pp2ppp/3bpn2/pP1p4/7P/5NP1/1PPPPP2/R1BQKB1R w KQkq - 1 9",
+      "white": "A",
+      "result": "1/2-1/2",
+      "plies": 107,
+      "termination": "normal"
+    },
+    {
+      "fen": "r1bqk2r/1pp2ppp/3bpn2/pP1p4/7P/5NP1/1PPPPP2/R1BQKB1R w KQkq - 1 9",
+      "white": "B",
+      "result": "1/2-1/2",
+      "plies": 203,
+      "termination": "normal"
+    },
+    {
+      "fen": "r2qkb1r/1pp1npp1/p3pn2/3pNb1p/1P1P4/P1N1P3/2P2PPP/R1BQKB1R w KQkq - 0 9",
+      "white": "A",
+      "result": "1/2-1/2",
+      "plies": 249,
+      "termination": "normal"
+    },
+    {
+      "fen": "r2qkb1r/1pp1npp1/p3pn2/3pNb1p/1P1P4/P1N1P3/2P2PPP/R1BQKB1R w KQkq - 0 9",
+      "white": "B",
+      "result": "1/2-1/2",
+      "plies": 218,
+      "termination": "normal"
+    }
+  ]
+}

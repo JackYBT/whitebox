@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHAINS = {
     "sf16": [], "t3254": ["T3254"],
     "WhiteBox": ["T3254", "WhiteBox-on-T3254"],
+    "WhiteBox-NetZones": ["T3254", "NetZones-on-T3254"],
 }
 
 

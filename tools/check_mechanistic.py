@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconstruct WhiteBox's exact deployed header and complete source from the stored fit."""
+"""Reconstruct the secondary net-zone engine's exact deployed header and complete source from the stored fit."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -23,19 +23,19 @@ def main() -> None:
     zone = ROOT / 'fitting/mechanistic/fits/zmap_k16.txt'
     meta, mg, eg, count = generator.read_fit(fit)
     header, values = generator.header(meta, mg, eg, count, zone.read_text().split(), 0.8, 0.8)
-    expected = (ROOT / 'tables/WhiteBox/mechkz.h').read_bytes()
+    expected = (ROOT / 'tables/NetZones/mechkz.h').read_bytes()
     if header.encode() != expected or values != 29801:
         raise ValueError('Stored fit does not reconstruct the WhiteBox header')
     generator.HERE = output
     materialize('t3254', output / 'trees/base', brand=False)
     generated = generator.build_tree('generated', 'base', header, True, False)
-    materialize('WhiteBox', output / 'submitted', brand=False)
+    materialize('WhiteBox-NetZones', output / 'submitted', brand=False)
     source = output / 'submitted/src'
     files = [p for p in source.rglob('*') if p.is_file()]
     for p in files:
         if p.read_bytes() != (generated / 'src' / p.relative_to(source)).read_bytes():
             raise ValueError('Source reconstruction differs: ' + str(p.relative_to(source)))
-    result = {'pass': True, 'variant': 'WhiteBox', 'fitted_nonzero_values': values,
+    result = {'pass': True, 'variant': 'WhiteBox-NetZones', 'fitted_nonzero_values': values,
               'source_files_equal': len(files), 'scale': 0.8, 'minimum_cell_count': 30,
               'header_sha256': hashlib.sha256(expected).hexdigest(),
               'fit_sha256': hashlib.sha256(fit.read_bytes()).hexdigest(),

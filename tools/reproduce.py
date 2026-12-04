@@ -20,7 +20,8 @@ from build import build, limits
 def match(build_dir: Path, output: Path, pairs: int, tc: str, offset: int = 0, variant: str = "WhiteBox", opponent: str = "t3254") -> dict:
     limits()
     output.mkdir(parents=True, exist_ok=False)
-    fens = (ROOT / "evidence/mechanistic/books/confirm.txt").read_text().splitlines()[offset:offset + pairs]
+    book = ROOT / ("evidence/compact/books/C1.txt" if variant == "WhiteBox" else "evidence/mechanistic/books/confirm.txt")
+    fens = book.read_text().splitlines()[offset:offset + pairs]
     if len(fens) != pairs:
         raise ValueError("Book slice is too short")
     epd = output / "openings.epd"

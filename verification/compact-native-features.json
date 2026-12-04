@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "rows": 1024,
+  "integer_feature_streams_exact": 9,
+  "base_float_bytes_exact": true,
+  "compiler_and_link_flags_inherited": true
+}

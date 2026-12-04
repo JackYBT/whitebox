@@ -1,0 +1,18 @@
+{
+  "candidate": "W4_10_CW_PH6_ZMOB",
+  "confirmation_status": "complete; all returned PGNs independently replayed",
+  "planned_games": {
+    "C1": 8000,
+    "C2": 1000,
+    "C3": 4000,
+    "C4": 1000
+  },
+  "completed_games": {
+    "C1": 8000,
+    "C2": 1000,
+    "C3": 4000,
+    "C4": 1000
+  },
+  "games_audited": 14000,
+  "legal_plies_audited": 2069335
+}

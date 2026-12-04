@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "variant": "WhiteBox",
+  "historical_candidate": "W4_10_CW_PH6_ZMOB",
+  "stored_values": 6902,
+  "nonzero_values": 6269,
+  "source_files_equal": 58,
+  "header_sha256": "3a83bf6e54217e975d0ae7a3c888a85d6ec73386b67724db4d440cb992998cff",
+  "fit_sha256": "7f4ee18d9cfc993a0a418946c39e8b026a62e5bca8724cdf2aad92787b05027e",
+  "king_zone_fitted_blocks": false
+}

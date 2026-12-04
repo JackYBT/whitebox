@@ -1,0 +1,22 @@
+{
+  "arch": "apple-silicon",
+  "jobs": 3,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.0.123.102)",
+  "binaries": {
+    "sf16": "9f2d0a8ebec84e7a0429c390d51515ba67670ca8437e62e1a7ca6c0d99b86ec9",
+    "t3254": "ac453150f45118961c315fee86eeccdd17f18db7e8ff718af364346f8b96e3ab",
+    "w5": "89c2b24913af3ebeeaa4ca9da4971c7a884f87ad1d731ffc1ac0a59b029f7c77",
+    "w8": "4aa6c6143494af6afa975a50a742d4b3f3621b904c3f4e55659ba8950a34ddcf",
+    "w9": "beabc99ae6eab0aec628b5f718cd7f2ce6a1e1dfd278a7a098455220b2823f3e",
+    "w10": "a2e9e54951b412b7d5cfd56582fbade7883bb0f6e1bc78fbdce270645a9a6a5c",
+    "F": "e1e90c5d6fe96a093ea4157507fd93455aae337a4643d7b1c5dd02180bc3c92a",
+    "aclean": "150e02d77d31626621e12e1efcade30b988af67a894abcdde853eb2e993e583f",
+    "pairs-t3254": "1cf3cfc5a36bfb6961b30872b632db675856acf5d4d7c1791d68da8ca6afaab9",
+    "pairs-w8": "a1c01ba1ec5c6e83a117751cbeeed3e4a4fc622194b211b6610b0b6a23bc90d5",
+    "minimalist": "45b33e2ecbc0b859deb6ae31ba5358cafc08c418bd739d21f2867f071e2a5fdc",
+    "tune": "346308cbf0947dd5224770e729a68914340f2d683c03d2848c6097d8ec359a0d",
+    "fastchess": "a8bbda28193f6754c7dc3b7a2db4785fe160bc64a769f98e4b06aa3b8b0d8572",
+    "train_tables_r4": "cc12244cb6ada4c5fde3a71a3f59f80460a3bfb1970efb322e43b09209308361",
+    "fit_pairs": "225dfd25a353c70a6c3d5ebe25600844099c3221d6111a6d071a3e57217d2dce"
+  }
+}

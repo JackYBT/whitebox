@@ -1,0 +1,12 @@
+{
+  "arch": "x86-64-sse41-popcnt",
+  "jobs": 4,
+  "compiler": "Debian clang version 19.1.7 (3+b1)",
+  "binaries": {
+    "sf16": "8eb64b62b4236b59a1ceb76014818957c9145944536003397f9f260cebf3f58d",
+    "t3254": "e29faf1666f199a389fa90a9c506539aa1e91211a1614e4c1a17d751441bee16",
+    "WhiteBox": "94f8c444c78b3fc72ba5c0cec494dc7a06501cf84c6896389fb8d9308c049936",
+    "fastchess": "c4afc50cfedd079a7677acf1d27987dd2932cb9cfdd12d8f4a070f21b4949e58",
+    "fitkz": "a5b8e3553f4b22ddd7e66920e63cb2c5807f663b02054d81f39bfc3b2c53f2f7"
+  }
+}

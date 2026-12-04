@@ -1,0 +1,296 @@
+[
+  {
+    "tag": "ATTR_L1_geo16",
+    "shards": 200,
+    "games": 4000,
+    "failed_shards": 0,
+    "pgn_archives": 200
+  },
+  {
+    "tag": "ATTR_L2_gem12",
+    "shards": 200,
+    "games": 4000,
+    "failed_shards": 0,
+    "pgn_archives": 200
+  },
+  {
+    "tag": "ATTR_L3_net16",
+    "shards": 200,
+    "games": 4000,
+    "failed_shards": 0,
+    "pgn_archives": 200
+  },
+  {
+    "tag": "ATTR_L4_net_vs_geo",
+    "shards": 198,
+    "games": 3952,
+    "failed_shards": 0,
+    "pgn_archives": 198
+  },
+  {
+    "tag": "CONF10_w5_dl01s80",
+    "shards": 160,
+    "games": 8000,
+    "failed_shards": 0,
+    "pgn_archives": 160
+  },
+  {
+    "tag": "CONF60_w5_dl01s80",
+    "shards": 50,
+    "games": 1000,
+    "failed_shards": 0,
+    "pgn_archives": 50
+  },
+  {
+    "tag": "FADD2_fz_onw10",
+    "shards": 80,
+    "games": 4000,
+    "failed_shards": 0,
+    "pgn_archives": 80
+  },
+  {
+    "tag": "S1_w1_k1",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S1_w1_k16",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S1_w1_k16qp",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S1_w1_k8",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S1_w1_k8qp",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S1_w1_k8s7",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S2_w2_k16all",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S2_w2_k16allact",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S2_w2_k16qp03",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S2_w2_k8all",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S3_w2_k16qp03",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S3_w3_k12qp03",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S3_w3_k16qp01",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S3_w3_k16qp03act",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S3_w3_k16qp03s8",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S4_w4_dag80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S4_w4_k8s80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S4_w4_l01s80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S4_w4_s65",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S4_w4_s80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S5_w4_dag80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S5_w4_l01s80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S5_w5_dl01s70",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S5_w5_dl01s80",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "S5_w5_dl03s70",
+    "shards": 40,
+    "games": 2000,
+    "failed_shards": 0,
+    "pgn_archives": 40
+  },
+  {
+    "tag": "SF16_10_w5_dl01s80",
+    "shards": 80,
+    "games": 4000,
+    "failed_shards": 0,
+    "pgn_archives": 80
+  },
+  {
+    "tag": "SF16_60_w5_dl01s80",
+    "shards": 37,
+    "games": 592,
+    "failed_shards": 0,
+    "pgn_archives": 37
+  },
+  {
+    "tag": "nps-w1_k1-t_3254",
+    "shards": 4,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w1_k16qp-t_3254",
+    "shards": 4,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w1_k8-t_3254",
+    "shards": 4,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w2_k16qp03-t_3254",
+    "shards": 8,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w3_zero-t_3254",
+    "shards": 8,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w4_s80-t_3254",
+    "shards": 8,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-w5_dl01s80-t_3254",
+    "shards": 8,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  },
+  {
+    "tag": "nps-z_new-w3_zero",
+    "shards": 8,
+    "games": 0,
+    "failed_shards": 0,
+    "pgn_archives": 0
+  }
+]

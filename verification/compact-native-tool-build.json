@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "scope": "original compact fitter and CSR feature extractors",
+  "binaries": {
+    "extract_v2": "fe13e94ac847108f7b563d6b57da9136e014b347aa248d9bc9392658ee5e8383",
+    "extract_v3": "e7bd17c527327bdcd8b89993086b9506f72fcc1dcd4f3303dfb433208a6909ca",
+    "extract_v4": "adb16392bceec6fd044a572c06326ff18fa21aaebd3ed66eb9eb7ff258ee8968",
+    "fit_compact": "5449ae513cf2061f91ba24ef8fd20de88846a1514ba8dc956dbfd58a718e816f"
+  }
+}

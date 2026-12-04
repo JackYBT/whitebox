@@ -28,14 +28,14 @@
     "release_sha256": "68889e60af4dc2221f9964e37d83b7c002dc5367847755151accf2a923906ddf"
   },
   {
-    "path": "patches/WhiteBox-on-T3254.diff",
+    "path": "patches/NetZones-on-T3254.diff",
     "source": "WhiteBox w5_dl01s80",
     "input_sha256": "3189f1b8c4e86e2fce3162eef511cc68d50b3e6698631a4bdb0ee1015e9082ea",
     "release_sha256": "3f16193fdd05b1abcc133b6dd19753697a0939e70dfd96387c74d246d802b110",
     "text_adapted": true
   },
   {
-    "path": "tables/WhiteBox/mechkz.h",
+    "path": "tables/NetZones/mechkz.h",
     "source": "WhiteBox w5_dl01s80",
     "input_sha256": "c736433417da853c5ccee77d118baefcd6d364c48e1ea5ef769718299561279d",
     "release_sha256": "c736433417da853c5ccee77d118baefcd6d364c48e1ea5ef769718299561279d",
@@ -52,14 +52,14 @@
     "path": "fitting/mechanistic/tools/mkengine.py",
     "source": "Claude Code mechanistic fitting",
     "input_sha256": "0670870053bfa825cecf9b159d2836d587347df36b950bf40710630d80bfd497",
-    "release_sha256": "0670870053bfa825cecf9b159d2836d587347df36b950bf40710630d80bfd497",
-    "text_adapted": false
+    "release_sha256": "9da0a4c918da13adad4d47f75f56b8c66c0fb81be3d243e115925f8f734bbc44",
+    "text_adapted": true
   },
   {
     "path": "fitting/mechanistic/tools/zones.py",
     "source": "Claude Code mechanistic fitting",
     "input_sha256": "f8b6b5f0447ca71b3b65bb192c44c86693c4a4672d88a3336c3d512643fd1418",
-    "release_sha256": "c42710f0af2e2a1967ea3a87a84bf697c4e7cba291421a7a6ebb2ef810c3cd43",
+    "release_sha256": "c8cadbd80409dcc7fe726d4589eeb56b08181618ffec5be46e672311f01ecf3e",
     "text_adapted": true
   },
   {
@@ -73,7 +73,7 @@
     "path": "fitting/mechanistic/tools/label_sf19.py",
     "source": "Claude Code mechanistic fitting",
     "input_sha256": "61a4b80f35be25db29d99acceff76fcc734876ec91d9bbc9c321d2c664cefc51",
-    "release_sha256": "da98f98f01466208578b8a68f905836e0958a5e1200c0f48e93ac492670f3c29",
+    "release_sha256": "be19181c35f4a1a8493c75bf075c3ef98f16c782c583d2a9270027a70bd1a63d",
     "text_adapted": true
   },
   {
@@ -16006,6 +16006,650 @@
     "source": "SF19 quiet-position mean Jacobian",
     "input_sha256": "569878f6fbd8972ea4b562814b760e630052b0e0539b575d38ac3e9033eae9c2",
     "release_sha256": "569878f6fbd8972ea4b562814b760e630052b0e0539b575d38ac3e9033eae9c2",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/Makefile",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3dd5246221b5e98280ac035f5752b10008ae818d1ce21abcf219ca0bb8b81274",
+    "release_sha256": "3dd5246221b5e98280ac035f5752b10008ae818d1ce21abcf219ca0bb8b81274",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/attacks.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "260c2cceb38d7a87a69e4df0f84d84e6729b1a77bbc321a13fed8cff66b2c704",
+    "release_sha256": "260c2cceb38d7a87a69e4df0f84d84e6729b1a77bbc321a13fed8cff66b2c704",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/attacks.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "561d2eb1268ba66e7aa065387a033e686a49925d8e8c58a75826239a358cb1f5",
+    "release_sha256": "561d2eb1268ba66e7aa065387a033e686a49925d8e8c58a75826239a358cb1f5",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/benchmark.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5706d3a9f7990442d0adf6bc4d9b0f50fff92c7e96156f62f3d166ca146acf0c",
+    "release_sha256": "5706d3a9f7990442d0adf6bc4d9b0f50fff92c7e96156f62f3d166ca146acf0c",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/benchmark.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "af18da73fecd343a43971722550524f7a260ac83f9c76e2e32e5e28ddbf4c52e",
+    "release_sha256": "af18da73fecd343a43971722550524f7a260ac83f9c76e2e32e5e28ddbf4c52e",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/bitboard.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "b73064f2270344bce175865174666b92d1f3653c6ee4f98fd075f0fb1865b735",
+    "release_sha256": "b73064f2270344bce175865174666b92d1f3653c6ee4f98fd075f0fb1865b735",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/bitboard.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5d739e8b8300a04084c4dea41b9124f2a2d59dea365ad2996804f53c5340f5b7",
+    "release_sha256": "5d739e8b8300a04084c4dea41b9124f2a2d59dea365ad2996804f53c5340f5b7",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/engine.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "15c87f0b4ac5741d9b4f287cd7420a8599bda4193b2e0209fb0f7f9beb16960b",
+    "release_sha256": "15c87f0b4ac5741d9b4f287cd7420a8599bda4193b2e0209fb0f7f9beb16960b",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/engine.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "be37f8052c96707478840fd2e5512eae79d50f581f1a5a1b6471246defaffe86",
+    "release_sha256": "be37f8052c96707478840fd2e5512eae79d50f581f1a5a1b6471246defaffe86",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/evaluate.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "68a1675ef7ae943026ca0e54368b88ab90dd0082d22b5504f743afb2765dffb7",
+    "release_sha256": "68a1675ef7ae943026ca0e54368b88ab90dd0082d22b5504f743afb2765dffb7",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/evaluate.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "bab0750b2d80c72bb121bfe730a55ecba5fc221394d3d8a7ae2aa3ae04fe9998",
+    "release_sha256": "bab0750b2d80c72bb121bfe730a55ecba5fc221394d3d8a7ae2aa3ae04fe9998",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/history.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "f6e957d6e717348f58aa308f88aefddb5975e6a6c1d23e936ecf3548cbb48c39",
+    "release_sha256": "f6e957d6e717348f58aa308f88aefddb5975e6a6c1d23e936ecf3548cbb48c39",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/incbin/UNLICENCE",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "80f60d0578200231dac96e2a42bf508f22ce8540b96f96777b649498656842ff",
+    "release_sha256": "80f60d0578200231dac96e2a42bf508f22ce8540b96f96777b649498656842ff",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/incbin/incbin.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "70995329299ec55d414ad6df6929ddcfe0a43a40102cf6c05ff3c74ddd2765cb",
+    "release_sha256": "70995329299ec55d414ad6df6929ddcfe0a43a40102cf6c05ff3c74ddd2765cb",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/main.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "20ecc928260f46dfa3622ef0a4d810fe880322b1444659d155ce295be84b343a",
+    "release_sha256": "20ecc928260f46dfa3622ef0a4d810fe880322b1444659d155ce295be84b343a",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/memory.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "7181c3b2c98d4ac247e7d0282b1cf265c9f00768a0e01e5adf8854de6ac24537",
+    "release_sha256": "7181c3b2c98d4ac247e7d0282b1cf265c9f00768a0e01e5adf8854de6ac24537",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/memory.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "0c96b7742ed66a4ed1fe49c8f9e78b05833790155e3e33b4c64e81ddf71487ba",
+    "release_sha256": "0c96b7742ed66a4ed1fe49c8f9e78b05833790155e3e33b4c64e81ddf71487ba",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/misc.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "9a5a58e3404afc0a30de142b1b81049877b42cee308379654253c593b9e14513",
+    "release_sha256": "9a5a58e3404afc0a30de142b1b81049877b42cee308379654253c593b9e14513",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/misc.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "fa97bd3c16ab7ea48f1e1e392f7723843daaa6aa0056a43127facb158ccc10d4",
+    "release_sha256": "fa97bd3c16ab7ea48f1e1e392f7723843daaa6aa0056a43127facb158ccc10d4",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/movegen.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "a7f19e6167aae8b9f69da69cc656d346913aa37322ceecb8217597e1b91e71c2",
+    "release_sha256": "a7f19e6167aae8b9f69da69cc656d346913aa37322ceecb8217597e1b91e71c2",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/movegen.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "8180128aafed4aacdfc75999b17e7cb64da250b6c94b87e06a2e1bf65b3a6276",
+    "release_sha256": "8180128aafed4aacdfc75999b17e7cb64da250b6c94b87e06a2e1bf65b3a6276",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/movepick.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5ac6b57885a7e12428422438a28207f25a24182b008aca85a788e000a7a38217",
+    "release_sha256": "5ac6b57885a7e12428422438a28207f25a24182b008aca85a788e000a7a38217",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/movepick.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "6082a59beec9cd7badae9d2463df91d5067af490ae498a377eac9bc94ad1fe06",
+    "release_sha256": "6082a59beec9cd7badae9d2463df91d5067af490ae498a377eac9bc94ad1fe06",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/full_threats.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "4bd9602142ca97cb40ba3c02718236e0e15e41e29913d5917de599288dd23277",
+    "release_sha256": "4bd9602142ca97cb40ba3c02718236e0e15e41e29913d5917de599288dd23277",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/full_threats.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "dd1d9b1cd360b8c5e41b5e0e9836c335cc250ade8a30fc28357e482f0aeff874",
+    "release_sha256": "dd1d9b1cd360b8c5e41b5e0e9836c335cc250ade8a30fc28357e482f0aeff874",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/half_ka_v2_hm.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "c00c84b37f979f9ff62b7081d5147a58982805fa5b42b802b841701a04802679",
+    "release_sha256": "c00c84b37f979f9ff62b7081d5147a58982805fa5b42b802b841701a04802679",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/half_ka_v2_hm.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "c6c24b6246a10278e992e5494f38a02f96436764fe0fb0e11f21e96e6b3b45d5",
+    "release_sha256": "c6c24b6246a10278e992e5494f38a02f96436764fe0fb0e11f21e96e6b3b45d5",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/pp_3wide.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "55dad256e38a27149d48958747131afa6c87a41f6b4771e12c6113bc82b6614f",
+    "release_sha256": "55dad256e38a27149d48958747131afa6c87a41f6b4771e12c6113bc82b6614f",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/features/pp_3wide.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3889a046b7eb5c9147d0c89be69514200d414e276a68809b4f512c8fe139e635",
+    "release_sha256": "3889a046b7eb5c9147d0c89be69514200d414e276a68809b4f512c8fe139e635",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/layers/affine_transform.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "b0a30ba12d1f11e8fddab66d8592c42ac3ca56233d0117ccf3bb9a9c27fefda2",
+    "release_sha256": "b0a30ba12d1f11e8fddab66d8592c42ac3ca56233d0117ccf3bb9a9c27fefda2",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/layers/affine_transform_sparse_input.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5471180cbe69b91f7f39278bef5c79ce37f538307cb8f11d3f51fafe9a0eab14",
+    "release_sha256": "5471180cbe69b91f7f39278bef5c79ce37f538307cb8f11d3f51fafe9a0eab14",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/layers/clipped_relu.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "13d0f93da3b40df3a7c4b23fe34a4199e5f3cee03f529eac4f060299efa64e76",
+    "release_sha256": "13d0f93da3b40df3a7c4b23fe34a4199e5f3cee03f529eac4f060299efa64e76",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/layers/sqr_clipped_relu.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "d2b6fb4f7045d2851f7ca48c4daa9a6292655ba026dc7b94c34105706eb7504b",
+    "release_sha256": "d2b6fb4f7045d2851f7ca48c4daa9a6292655ba026dc7b94c34105706eb7504b",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/network.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "95cafe51c0d05842fdeffb8d2690549e9deee43edc0b56caf277f21fda63ec4b",
+    "release_sha256": "95cafe51c0d05842fdeffb8d2690549e9deee43edc0b56caf277f21fda63ec4b",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/network.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "9f5f0e8282ed8478a59005946618dfbfb4d8484a9d38923cfbe1a261436359c8",
+    "release_sha256": "9f5f0e8282ed8478a59005946618dfbfb4d8484a9d38923cfbe1a261436359c8",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_accumulator.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "4450e090389760851e7aebaf38bb9b1acf0bfca73130ded3e8677a22c7c0824c",
+    "release_sha256": "4450e090389760851e7aebaf38bb9b1acf0bfca73130ded3e8677a22c7c0824c",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_accumulator.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "50f65fa2bd5a5c31f1ac70e34b3f9213d7b3ef22c922b4cf955e283be9931b26",
+    "release_sha256": "50f65fa2bd5a5c31f1ac70e34b3f9213d7b3ef22c922b4cf955e283be9931b26",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_architecture.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "00870050cb0c7c8862b76ed0ee65da2fd0118343432bcebbdb896f885283bc8e",
+    "release_sha256": "00870050cb0c7c8862b76ed0ee65da2fd0118343432bcebbdb896f885283bc8e",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_common.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "89a9c40893ea8e341bb7874796fcec2e69aecf548e969b55fa33a59579b60eae",
+    "release_sha256": "89a9c40893ea8e341bb7874796fcec2e69aecf548e969b55fa33a59579b60eae",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_feature_transformer.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "9edc933b6bd53871ff8ba8cda35d35490a4eef34f0b72b6562da17b60fa888bc",
+    "release_sha256": "9edc933b6bd53871ff8ba8cda35d35490a4eef34f0b72b6562da17b60fa888bc",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_misc.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3008e556a3352b607b6940be7c215aba8e53b577bfc82a1d0d0b0d57cf1f8ac1",
+    "release_sha256": "3008e556a3352b607b6940be7c215aba8e53b577bfc82a1d0d0b0d57cf1f8ac1",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnue_misc.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "658f48eec561c9f040527ace4ef42c87e1943e2bd4f17a74fe90e69e142436a7",
+    "release_sha256": "658f48eec561c9f040527ace4ef42c87e1943e2bd4f17a74fe90e69e142436a7",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/nnz_helper.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5118876cd8008d84f397c07785be4f5ad2df9715e5d671b1537888f3d469fd0b",
+    "release_sha256": "5118876cd8008d84f397c07785be4f5ad2df9715e5d671b1537888f3d469fd0b",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/nnue/simd.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3581a018aa6bafa18e130b7ca4c65c27bd59abb987a580ae96c0815e31e2da14",
+    "release_sha256": "3581a018aa6bafa18e130b7ca4c65c27bd59abb987a580ae96c0815e31e2da14",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/numa.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "6d39ba07c1ae5f3f3f9c541a59913bd54d63a2c4955643c84767e5cbacd7c7ad",
+    "release_sha256": "6d39ba07c1ae5f3f3f9c541a59913bd54d63a2c4955643c84767e5cbacd7c7ad",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/perft.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3fd970d05be7e38299cdeeee8a9dc45b446a5527173245ff7d7296e0d439d356",
+    "release_sha256": "3fd970d05be7e38299cdeeee8a9dc45b446a5527173245ff7d7296e0d439d356",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/position.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "79bb06e1f73768e1a7e6ce39766fde94f481327168cf0aa2580f55a0865f8dec",
+    "release_sha256": "79bb06e1f73768e1a7e6ce39766fde94f481327168cf0aa2580f55a0865f8dec",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/position.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "2d67489c98c16b828fe80e5fdd000820613b79a0c5ff63161efd9ad6e9ee05b1",
+    "release_sha256": "2d67489c98c16b828fe80e5fdd000820613b79a0c5ff63161efd9ad6e9ee05b1",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/score.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "c5877628d70984fef345f2ace3f155ea883f316505485f2115701aac313dfb01",
+    "release_sha256": "c5877628d70984fef345f2ace3f155ea883f316505485f2115701aac313dfb01",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/score.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "b1355a14624fb743e7bde5b68030ae40650e3b34c36a4feac6d4b4704e56efd1",
+    "release_sha256": "b1355a14624fb743e7bde5b68030ae40650e3b34c36a4feac6d4b4704e56efd1",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/search.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "a934524dd2f386ec38cdf95b7b2e41cecdc85c9b17e12c0668621e6ae16be28a",
+    "release_sha256": "a934524dd2f386ec38cdf95b7b2e41cecdc85c9b17e12c0668621e6ae16be28a",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/search.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "06a9339666e75c43a92185c33a111307bca143cf57c85e64f368ca34a87c8071",
+    "release_sha256": "06a9339666e75c43a92185c33a111307bca143cf57c85e64f368ca34a87c8071",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/shm.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "f0c660b640602b35f9fb324fb799cc37448e03c30b678200ce88f565d23a10d5",
+    "release_sha256": "f0c660b640602b35f9fb324fb799cc37448e03c30b678200ce88f565d23a10d5",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/shm_unix.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "155defb7084b0f81bedb37dbb65c1f399929d7a06952ace2b6cec9d8c5467a70",
+    "release_sha256": "155defb7084b0f81bedb37dbb65c1f399929d7a06952ace2b6cec9d8c5467a70",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/syzygy/tbprobe.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "39d87629573a92ee75c30ea6d76bc53c8aaaa0ea16a706300a840de0a256bc32",
+    "release_sha256": "39d87629573a92ee75c30ea6d76bc53c8aaaa0ea16a706300a840de0a256bc32",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/syzygy/tbprobe.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5b86ca73b73cd9850f7cd89a766a7d8e861fbb2e0dfa8ae3ebf151801e1d3930",
+    "release_sha256": "5b86ca73b73cd9850f7cd89a766a7d8e861fbb2e0dfa8ae3ebf151801e1d3930",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/thread.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "26d04132676189a6b9ce59afb574c116a672ce8bb273f1b008af8522e7760006",
+    "release_sha256": "26d04132676189a6b9ce59afb574c116a672ce8bb273f1b008af8522e7760006",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/thread.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "d39544eea0dc30fa6edd541f5f87ed06af554ba0364161ab04a78b4b9757a897",
+    "release_sha256": "d39544eea0dc30fa6edd541f5f87ed06af554ba0364161ab04a78b4b9757a897",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/thread_native.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "e716bc066bac3feb1a80d65d03022a9a4a415fd961bf72a4922cbc85b55666d4",
+    "release_sha256": "e716bc066bac3feb1a80d65d03022a9a4a415fd961bf72a4922cbc85b55666d4",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/timeman.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "96d3c58a5f20afe65423affc28ef43665c3325a98adad60da00b55ee84bce4b7",
+    "release_sha256": "96d3c58a5f20afe65423affc28ef43665c3325a98adad60da00b55ee84bce4b7",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/timeman.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "8aed34863e004e978ab6c011d9ded7318c3e25da817d1760aa904b1249e88e85",
+    "release_sha256": "8aed34863e004e978ab6c011d9ded7318c3e25da817d1760aa904b1249e88e85",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/tt.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "56435808c1ed7557e69afb85fc0fa0116fcb574bfa528d53cc0f07d20a926702",
+    "release_sha256": "56435808c1ed7557e69afb85fc0fa0116fcb574bfa528d53cc0f07d20a926702",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/tt.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "0e8deb3207a9fc3adfe5f6df806bf7dd70cc818f89c3284484979aac20b15033",
+    "release_sha256": "0e8deb3207a9fc3adfe5f6df806bf7dd70cc818f89c3284484979aac20b15033",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/tune.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "3f0157baeaf981aa1e60aa178a33e9017f73efe82724d3694aa6088307fdaa36",
+    "release_sha256": "3f0157baeaf981aa1e60aa178a33e9017f73efe82724d3694aa6088307fdaa36",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/tune.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "9298669723766aea05f2d4317e5cd8119cdb6ad3f1d3e48f47ecc63c25bc3703",
+    "release_sha256": "9298669723766aea05f2d4317e5cd8119cdb6ad3f1d3e48f47ecc63c25bc3703",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/types.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "9a6bae5b151595eb80b56e90c4496fefa92e013f1772bcc7b3ce60c178bb95f6",
+    "release_sha256": "9a6bae5b151595eb80b56e90c4496fefa92e013f1772bcc7b3ce60c178bb95f6",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/uci.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "a31fa10719b1d9ecaa23f774f14a5a995be65eeb52722798c2f2bb4255991b21",
+    "release_sha256": "a31fa10719b1d9ecaa23f774f14a5a995be65eeb52722798c2f2bb4255991b21",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/uci.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "6ad20b4d5f02ad529ccc947d425f182ff68ad17dd8ab6f3984a652709f9307d0",
+    "release_sha256": "6ad20b4d5f02ad529ccc947d425f182ff68ad17dd8ab6f3984a652709f9307d0",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/ucioption.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "5d699e2fa1d57cfa5f3169412dc8fc5d26685563be38c221cdbfde7237305e8a",
+    "release_sha256": "5d699e2fa1d57cfa5f3169412dc8fc5d26685563be38c221cdbfde7237305e8a",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/ucioption.h",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "85468dec1694abd49af3997edac57eb48a897a844369f86ecfb75ea575d546cb",
+    "release_sha256": "85468dec1694abd49af3997edac57eb48a897a844369f86ecfb75ea575d546cb",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/entry_arm64.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "8d344fa02d4a6315c49bae32a5182578557c8543a8f146cf6690495f48691bdf",
+    "release_sha256": "8d344fa02d4a6315c49bae32a5182578557c8543a8f146cf6690495f48691bdf",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/entry_riscv64.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "85ef23b0eeb56620df3dfe149ed2f60b2b6fbee2f66944e22173ac3fd9f718dc",
+    "release_sha256": "85ef23b0eeb56620df3dfe149ed2f60b2b6fbee2f66944e22173ac3fd9f718dc",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/entry_x86.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "523fa2ebc9bcca8378ce5a8e46ec0fee21385cc50bfae4eadbcabda6ba3c7225",
+    "release_sha256": "523fa2ebc9bcca8378ce5a8e46ec0fee21385cc50bfae4eadbcabda6ba3c7225",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/nnue_embed.cpp",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "a1c8960bb0f57ca54d83ea99c0170b79061ebeb103bacc7866212e4aba78a3a2",
+    "release_sha256": "a1c8960bb0f57ca54d83ea99c0170b79061ebeb103bacc7866212e4aba78a3a2",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/patch_x86_slice.sh",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "f20555e2a4327077ba4d4f3a83292e4da54c7033516c523d2299219db2cd8bd8",
+    "release_sha256": "f20555e2a4327077ba4d4f3a83292e4da54c7033516c523d2299219db2cd8bd8",
+    "text_adapted": false
+  },
+  {
+    "path": "analysis/stockfish19/src/universal/rewrite_asm_sections.awk",
+    "source": "Stockfish sf_19 analysis source",
+    "input_sha256": "0811fae900d717365f261755e87c5d926506ee20de8f95dde3d7df873176dee3",
+    "release_sha256": "0811fae900d717365f261755e87c5d926506ee20de8f95dde3d7df873176dee3",
+    "text_adapted": false
+  },
+  {
+    "path": "patches/WhiteBox-on-T3254.diff",
+    "source": "WhiteBox compact W4_10_CW_PH6_ZMOB",
+    "input_sha256": "468448d5f9b4d0498d8a63164ce5930b2351159b177fd7d95e1855e65cbf28d0",
+    "release_sha256": "eb17e36f0cd136bdc7e51489396540ab87f54a8254ab6b0e7a1308c9ea87ce52",
+    "text_adapted": true
+  },
+  {
+    "path": "tables/WhiteBox/mech_v2.h",
+    "source": "WhiteBox compact W4_10_CW_PH6_ZMOB",
+    "input_sha256": "3a83bf6e54217e975d0ae7a3c888a85d6ec73386b67724db4d440cb992998cff",
+    "release_sha256": "3a83bf6e54217e975d0ae7a3c888a85d6ec73386b67724db4d440cb992998cff",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/gen_mech_v4_patch.py",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "6282e358617d7484a6a99deb410f2f1264ac09d69b6af9292defa67f1c4a463f",
+    "release_sha256": "df75c2f3529e1a0ecec6c159d6881459c23347799c57b08e607e790ade3dfc4b",
+    "text_adapted": true
+  },
+  {
+    "path": "fitting/compact/tools/fit_mech_v4.cpp",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "6f1df400aefc2c8cfa6739b8dd22b34406e4e1174ed485fe6e14f5fcecb188a4",
+    "release_sha256": "6f1df400aefc2c8cfa6739b8dd22b34406e4e1174ed485fe6e14f5fcecb188a4",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/extract_mech_v2.cpp",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "7733bccd1c813354b7def4d8bdff0e18ae027652ecdd362855d231acb097b0c7",
+    "release_sha256": "7733bccd1c813354b7def4d8bdff0e18ae027652ecdd362855d231acb097b0c7",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/extract_v3_zeronps.cpp",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "5428e55c53c59a23a7d62b3ce2f43151f3359b9672cced94201efd7f82e26804",
+    "release_sha256": "5428e55c53c59a23a7d62b3ce2f43151f3359b9672cced94201efd7f82e26804",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/extract_v4_extra.cpp",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "520866879521d936fc8c3a7ae762123b637aed3e4f2fe788e52c0eb7b5fbc7ff",
+    "release_sha256": "520866879521d936fc8c3a7ae762123b637aed3e4f2fe788e52c0eb7b5fbc7ff",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/mech_defs_v2.h",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "711b5a042ccd9d07a67fafc19ac1fce2b2397fcb8830928624524703d82b5597",
+    "release_sha256": "711b5a042ccd9d07a67fafc19ac1fce2b2397fcb8830928624524703d82b5597",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/tools/eval_terms_hook.cpp",
+    "source": "Gemini compact mechanistic fitting",
+    "input_sha256": "19862eac5cf71ec3d0a45698af02ebcf0922018bda90d4a464f29d4806cb3937",
+    "release_sha256": "19862eac5cf71ec3d0a45698af02ebcf0922018bda90d4a464f29d4806cb3937",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/fits/W4_10_CW_PH6_ZMOB.json",
+    "source": "Frozen compact fitted integers",
+    "input_sha256": "7f4ee18d9cfc993a0a418946c39e8b026a62e5bca8724cdf2aad92787b05027e",
+    "release_sha256": "7f4ee18d9cfc993a0a418946c39e8b026a62e5bca8724cdf2aad92787b05027e",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/analysis/wave4_specs.tsv",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "1b14a3e945bc9a788bad9c74e12b32853ac8a7d91109fb411aabbfe4a4c93a7b",
+    "release_sha256": "1b14a3e945bc9a788bad9c74e12b32853ac8a7d91109fb411aabbfe4a4c93a7b",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/analysis/wave4_offline_kl.txt",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "9d454e0f9f167e29d51b67ca9dfb4505c824028ec490a613f6fe807fc9518dc3",
+    "release_sha256": "9d454e0f9f167e29d51b67ca9dfb4505c824028ec490a613f6fe807fc9518dc3",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/analysis/05_sf19_internal_mechanisms.py",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "a8dbf3f37eea05ed4e858bf5384ab3b7c60d235584b6888da752d0a67c572266",
+    "release_sha256": "fdc6d4cfd2d8a64e53103625a980b54849cd804f221e47b6c9721a79f7dc5152",
+    "text_adapted": true
+  },
+  {
+    "path": "fitting/compact/analysis/05_sf19_internal_mechanisms.txt",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "658de2d065cee3f010f0b0d24825bd0b67ce83bc1563a3e2ebf689e328bfe6d3",
+    "release_sha256": "658de2d065cee3f010f0b0d24825bd0b67ce83bc1563a3e2ebf689e328bfe6d3",
+    "text_adapted": false
+  },
+  {
+    "path": "fitting/compact/analysis/06_oppflank_and_phase6.py",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "5c950b18e47b9cd6488f51ca648f62def731c3a8ce1be6c9814fc2b863c5d3a9",
+    "release_sha256": "b959303318e17fa06b69ffc09b83e5b1ba99445a1896cb6ddccb52f4c8ee7f4a",
+    "text_adapted": true
+  },
+  {
+    "path": "fitting/compact/analysis/06_oppflank_and_phase6.txt",
+    "source": "Gemini compact mechanistic discovery and fit record",
+    "input_sha256": "9646e6cf91241b7095e116531750f970575cb2436f1a537443443ea4b11d01a9",
+    "release_sha256": "9646e6cf91241b7095e116531750f970575cb2436f1a537443443ea4b11d01a9",
     "text_adapted": false
   }
 ]

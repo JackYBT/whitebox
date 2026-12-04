@@ -1,0 +1,298 @@
+# Founders of the Stockfish project and Fishtest infrastructure
+Tord Romstad
+Marco Costalba
+Joona Kiiski
+Gary Linscott
+
+# Authors and inventors of NNUE, training, and NNUE port
+Yu Nasu
+Motohiro Isozaki
+Hisayori Noda
+
+# All other authors of Stockfish code
+87flowers
+Adarsh Das
+Aditya
+Adrian Ladoni
+Adrian Petrescu
+Ahmed Kerimov
+Ajith Chandy Jose
+AK-Khan02
+Alain Savard
+Alayan Feh
+Alexander Kure
+Alexander Pagel
+Alfredo Menezes
+Ali AlZhrani
+AliceRoselia
+Andreas Jan van der Meulen
+Andreas Matthies
+Andrei Vetrov
+Andrew Grant
+Andrey Neporada
+Andy Duplain
+Antoine Champion
+Aram Tumanian
+Arjun Temurnikar
+Aron Petkovski
+Arseniy Surkov
+Artem Solopiy
+Auguste Pop
+Ayush
+Balazs Szilagyi
+Balint Pfliegel
+Baptiste Rech
+Bartosz Paprzycki
+Ben Chaney
+Ben Koshy
+Bill Henry
+Bojun Guo
+borg323
+Boštjan Mejak
+braich
+Brian Sheppard
+Bruno de Melo Costa
+Bruno Pellanda
+Bryan Cross
+candirufish
+Carlos Esparza Sánchez
+Chess13234
+Chris Bao
+Chris Cain
+Ciekce
+clefrks
+Clemens L.
+Cody Ho
+Con Kirby
+CSTENTOR
+Dale Weiler
+Dalton Hanaway
+Dan Schmidt
+Daniel Axtens
+Daniel Dugovic
+Daniel Monroe
+Daniel Samek
+Dariusz Orzechowski
+David
+David Zar
+Daylen Yang
+Deshawn Mohan-Smith
+Dieter Dobbelaere
+DiscanX
+Dominik Schlösser
+double-beep
+Douglas Matos Gomes
+Dubslow
+Eduardo Cáceres
+Eelco de Groot
+Ehsan Rashid
+Elvin Liu
+erbsenzaehler
+Ernesto Gatti
+evqsx
+Fabian Beuke
+Fabian Fichter
+Fanael Linithien
+fanon
+Fauzi Akram Dabat
+Felix Wittmann
+Gabriele Lombardo
+Gahtan Nahdi
+gamander
+Gary Heckman
+George Sobala
+gguliash
+Giacomo Lorenzetti
+Gian-Carlo Pascutto
+Goh CJ
+Gontran Lemaire
+Goodkov Vasiliy Aleksandrovich
+Gregor Cramer
+GuardianRM
+Günther Demetz
+Guy Vreuls
+Henri Wiechers
+Hiraoka Takuya
+homoSapiensSapiens
+Hongzhi Cheng
+IncognitoQuack
+Ivan Ivec
+Jacques B.
+Jake Senne
+Jakub Ciolek
+Jan Ondruš
+Jared Kish
+Jarrod Torriero
+Jasper Shovelton
+Jean Gauthier
+Jean-Francois Romang
+Jekaa
+Jerry Donald Watson
+jjoshua2
+Jonathan Buladas Dumale
+Jonathan Calovski
+Jonathan Hallström
+Jonathan McDermid
+Joost VandeVondele
+Jörg Oster
+Joseph Ellis
+Joseph R. Prostko
+Jost Triller
+Julian Willemer
+jundery
+Justin Blanchard
+Kazuki Yamashita
+Kelly Wilson
+Ken Takusagawa
+Kenneth Lee
+kevlu8
+Kian E
+Kieren Pearson
+kinderchocolate
+Kiran Panditrao
+Kirill Zaripov
+Kojirion
+Krisztián Peőcz
+Krystian Kuzniarek
+Leonardo Ljubičić
+Leonid Pechenik
+Li Ying
+Liam Keegan
+Liang Chenxuan
+Linmiao Xu
+Linus Arver
+loco-loco
+Lub van den Berg
+Luca Brivio
+Lucas Braesch
+Lyudmil Antonov
+Maciej Żenczykowski
+Malcolm Campbell
+Mark Marosi
+Mark Tenzer
+marotear
+Mathias Parnaudeau
+Matt Ginsberg
+Matthew Lai
+Matthew Sullivan
+Max A.
+Maxim Masiutin
+Maxim Molchanov
+Michael An
+Michael Byrne
+Michael Chaly
+Michael Stembera
+Michael Whiteley
+Michel Van den Bergh
+Miguel Lahoz
+Mikael Bäckman
+Mike Babigian
+Miloslav Macůrek
+Mira
+Miroslav Fontán
+Moez Jellouli
+Mohammed Li
+Mukhammedali Beriktassuly
+Muzhen J
+Mafanwei
+Nathan Rugg
+Nguyen Pham
+Nick Pelling
+Nicklas Persson
+Nicolas Duhamel
+Niklas Fiekas
+Nikolay Kostov
+Norman Schmidt
+notruck
+Nour Berakdar
+Ofek Shochat
+Olaf Bernstein
+Ömer Faruk Tutkun
+Ondřej Mišina
+Ondrej Mosnáček
+Onur Zungur
+Oskar Werkelin Ahlin
+Pablo Vazquez
+Panthee
+Pascal Romaret
+Pasquale Pigazzini
+Patrick Jansen
+Patrick Leonhardt
+Peter Schneider
+Peter Zsifkovits
+Pieter te Brake
+PikaCat
+Praveen Kumar Tummala
+Prokop Randáček
+Rahul Dsilva
+Ralph Stößer
+Raminder Singh
+renouve
+Reuven Peleg
+Richard Lloyd
+Robert Nürnberg
+Rodrigo Exterckötter Tjäder
+Rodrigo Roim
+Ron Britvich
+Ronald de Man
+rqs
+Rui Coelho
+rustam-cpp
+Ryan Hirsch
+Ryan Lefkowitz
+Ryan Schmitt
+Ryan Takker
+Sami Kiminki
+Sebastian Buchwald
+Sergei Antonov
+Sergei Ivanov
+Sergio Vieri
+sf-x
+Shahin M. Shahin
+Shane Booth
+Shawn Varghese
+Shawn Xu
+Siad Daboul
+Stefan Geschwentner
+Stefano Cardanobile
+Stefano Di Martino
+Steinar Gunderson
+Stéphane Nicolet
+Stephen Touset
+Stockfisher69
+Styx
+Syine Mineta
+Taras Vuk
+Thanar2
+thaspel
+theo77186
+TierynnB
+Timothy Herchen
+Ting-Hsuan Huang
+tobi437a
+Tobias Steinmann
+Tom Truscott
+Tom Vijlbrief
+Tomasz Sobczyk
+Tony Wang
+Torsten Franz
+Torsten Hellwig
+Tracey Emery
+tttak
+Unai Corzo
+Uri Blass
+Vince Negri
+Viren
+Wencey Wang
+Will Miles
+windfishballad
+xefoci7612
+Xiang Wang
+Yen-Chao Shen
+ZlomenyMesic
+zz4032
+
+# Additionally, we acknowledge the authors and maintainers of fishtest,
+# an amazing and essential framework for Stockfish development!
+#
+# https://github.com/official-stockfish/fishtest/blob/master/AUTHORS

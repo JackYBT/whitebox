@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "files": 9,
+  "raw_bytes": 608744749,
+  "inputs": [
+    {
+      "file": "data/gemini/corpus_v7.fens.gz",
+      "raw_bytes": 74486270,
+      "raw_sha256": "e93a7296c69a151c6afc2e72a158a96cb6a786c897bcb027c1b26ce3c9707b3b"
+    },
+    {
+      "file": "data/gemini/corpus_v7_meta.tsv.gz",
+      "raw_bytes": 47082637,
+      "raw_sha256": "807f3516d77475726640f961e986afa210bc184c674974067a296388eefc3ba5"
+    },
+    {
+      "file": "data/gemini/corpus_v7_sf19.bin.gz",
+      "raw_bytes": 89600000,
+      "raw_sha256": "ad52b4fd5a7e26ce7074a99db6c5791a5893c8da176712c6b76ee7cb5baaa347"
+    },
+    {
+      "file": "data/gemini/corpus_v7_sf16.bin.gz",
+      "raw_bytes": 313600000,
+      "raw_sha256": "98f0797b3c9a0d35de45ead3b445b7e52810ceebbaa177d2fa2929e86912dad4"
+    },
+    {
+      "file": "data/mechanistic/dag1.fens.gz",
+      "raw_bytes": 10986222,
+      "raw_sha256": "99a3dc224ddb0155e458a6848a349cb27a4fbc0ca9ff8290110126114489d4c6"
+    },
+    {
+      "file": "data/mechanistic/dag1_meta.tsv.gz",
+      "raw_bytes": 6999124,
+      "raw_sha256": "517c7acdd4112fda16e8fc615d4c695ae8116bb988bf52fed2f584fd43c42a02"
+    },
+    {
+      "file": "data/mechanistic/dag1_sf16.bin.gz",
+      "raw_bytes": 47377792,
+      "raw_sha256": "2fa1386e47f385995b02e4e952c62c3dbca13e375da2eebaed0283f925f6783a"
+    },
+    {
+      "file": "data/mechanistic/dag1_sf19.bin.gz",
+      "raw_bytes": 13536512,
+      "raw_sha256": "04fde395540d56910581e05173d839e4f913b5009d2ed74009500d2bff088d7b"
+    },
+    {
+      "file": "data/mechanistic/dag1_t3254_dump.bin.gz",
+      "raw_bytes": 5076192,
+      "raw_sha256": "8d2899f186c1b3d467fa9f04c7398df00e53144e0d3294a974aaddbef7d619f6"
+    }
+  ]
+}
