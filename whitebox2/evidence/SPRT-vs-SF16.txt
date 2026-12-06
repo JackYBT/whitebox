@@ -1,0 +1,32 @@
+# WhiteBox 2 = engine F in the original run logs. Verbatim result block.
+
+Engine F: classical evaluation changes and 26 retuned search/eval-scale numbers on Stockfish 16
+
+Independent fishtest-style run (no official test URL).
+
+Passed STC 10+0.1, Threads=1, Hash=16 MB:
+LLR: 2.96415 (-2.94444,2.94444) <0.00,2.00> normalized
+Effective overshoot-corrected bounds: (-2.944439,2.914681)
+Total: 1920 W: 760 L: 381 D: 779
+Ptnml(0-2): 21, 135, 334, 384, 86
+Elo: +69.49 +/- 10.42 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 3.909+0.039
+
+Passed LTC 60+0.6, Threads=1, Hash=64 MB:
+LLR: 2.94906 (-2.94444,2.94444) <0.50,2.50> normalized
+Effective overshoot-corrected bounds: (-2.939393,2.937185)
+Total: 1890 W: 702 L: 363 D: 825
+Ptnml(0-2): 10, 109, 399, 386, 41
+Elo: +63.00 +/- 8.95 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 24.562+0.246
+
+Fixed-game VLTC 180+1.8, Threads=1, Hash=64 MB:
+Total: 1000 W: 352 L: 147 D: 501
+Ptnml(0-2): 3, 52, 200, 227, 18
+Elo: +72.25 +/- 11.88 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 71.391+0.714
+
+Book: UHO_Lichess_4852_v1.epd
+Base: sf_16 68e1e9b3811e16cad014b590d7443b9063b3eb52, Use NNUE=false
+Both engines: same compiler (Debian clang version 19.1.7 (3+b1)) and flags, no NNUE
+Bench: 2214753 (bench 16 1 13 default depth classical)

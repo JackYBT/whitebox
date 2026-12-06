@@ -1,5 +1,52 @@
 # WhiteBox
 
+## WhiteBox 2
+
+**WhiteBox 2 is Stockfish 16 with its neural network switched off and its hand-written evaluation replaced by fitted tables distilled from Stockfish 19's NNUE. No neural network runs at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +69.5 ± 10.4 Elo (10+0.1) and +63.0 ± 8.9 Elo (60+0.6), and scored +72.3 ± 11.9 Elo over 1,000 games at 180+1.8. Against Stockfish 11, the last Stockfish before NNUE, it scored +107.5 [+93.4, +121.6] Elo at 10+0.1 and +103.7 [+77.3, +130.2] at 60+0.6.**
+
+The evaluation is about 27,400 readable middlegame/endgame table entries (54,774 numbers): w10 piece/pawn/king tables, a piece-pair table, plus 26 retuned Stockfish 16 search and evaluation-scale constants. Every table value was fitted to Stockfish 19's static evaluations of positions, treated as a black box; no network weights are copied and no Stockfish 17+ search code is used. AI agents (Claude Code, Codex, Gemini and Grok) did the extraction, fitting and testing.
+
+| WhiteBox 2 vs Stockfish 16 classical | Games | Elo, 95% interval | Result |
+|---|---:|---:|---|
+| STC 10+0.1, SPRT [0, 2] | 1,920 | +69.5 ± 10.4 | passed, LLR 2.96 |
+| LTC 60+0.6, SPRT [0.5, 2.5] | 1,890 | +63.0 ± 8.9 | passed, LLR 2.95 |
+| VLTC 180+1.8, fixed games | 1,000 | +72.3 ± 11.9 | W/D/L 352/501/147 |
+
+Head-to-head margins against a parent overstate general strength. Against a common field of six classical engines (Stockfish 11, Stockfish 12 NNUE off, Berserk 4.7 HCE, Ethereal 12.50, Xiphos 0.6, Weiss 2.0), WhiteBox 2's gain over Stockfish 16 classical is smaller: **+54.0 [+44.5, +62.9]** and +55.3 [+46.4, +64.4] Elo at 10+0.1 in two independent runs, and +22.8 [+5.4, +40.5] and +46.8 [+26.6, +65.2] at 60+0.6. WhiteBox 2 outscored every engine in that field at both clocks in both runs. Closed and neural engines were not tested.
+
+All engines: one thread, `Use NNUE=false`, no tablebases. Classical bench 2,214,753. WhiteBox 2 runs at about 0.82 times the speed (nodes per second) of T3254 (Stockfish 16 classical plus a small disclosed tempo calibration); all clock results include that cost. Details, methods and limits: [SPRT result block](whitebox2/evidence/SPRT-vs-SF16.txt), [six-engine field](whitebox2/evidence/FIELD.md), [evidence notes](whitebox2/evidence/README.md).
+
+### Build
+
+Requirements: a C++17 compiler, `make` and `patch`. No network access or neural-network file is needed.
+
+```sh
+whitebox2/build.sh            # optional argument: Stockfish ARCH, e.g. x86-64-avx2
+```
+
+This copies the bundled, unmodified Stockfish 16 source (`later/engine/stockfish16`, identical to tag `sf_16`, commit 68e1e9b3), applies [`whitebox2/WhiteBox2-on-sf16.diff`](whitebox2/WhiteBox2-on-sf16.diff), builds `whitebox2/build/whitebox2`, and checks that `bench 16 1 13 default depth classical` searches exactly 2,214,753 nodes. Equivalent by hand:
+
+```sh
+git clone --branch sf_16 --depth 1 https://github.com/official-stockfish/Stockfish.git
+cd Stockfish && patch -p1 < ../whitebox2/WhiteBox2-on-sf16.diff
+cd src && make -j4 all ARCH=x86-64-sse41-popcnt EXTRACXXFLAGS=-DNNUE_EMBEDDING_OFF
+./stockfish bench 16 1 13 default depth classical   # Nodes searched: 2214753
+```
+
+The binary still reports itself as Stockfish 16 and defaults `Use NNUE` to true. In a GUI or match runner, set `setoption name Use NNUE value false`.
+
+### The game
+
+[`whitebox2/games/queen-sacrifice.pgn`](whitebox2/games/queen-sacrifice.pgn): WhiteBox 2 (white) vs Stockfish 16 classical, from the STC SPRT (UHO book opening; machine-scaled STC clock of 3.9 s + 0.04 s per move). After 30...c4, WhiteBox 2 sacrifices its queen into a forced mate:
+
+**31. Qh7+!! Nxh7 32. Bxh7+ Kh8 33. hxg7+ Qxg7 34. Nf7+ Rxf7 35. Rd8+ Rf8 36. Rxf8# 1-0**
+
+One game is an illustration, not evidence; the strength claims rest on the matches above.
+
+## WhiteBox v1 (mechanistic-interpretability predecessor)
+
+WhiteBox v1 used Stockfish 19's internal structure to choose interpretable classical features. In the same fishtest-style harness it measured +42.9 ± 8.4 (STC), +28.8 ± 6.4 (LTC) and +30.0 ± 12.2 (VLTC) Elo over Stockfish 16 classical; in the six-engine field its gain was +19.0 [+9.7, +28.0] at 10+0.1 and +4.6 [-13.5, +22.9] at 60+0.6. Its original release notes follow.
+
 WhiteBox is a classical chess engine based on Stockfish 16, released under GPLv3. AI agents (Claude Code, Codex, Gemini and Grok) were given one goal: extract useful knowledge from a stronger neural chess engine and test whether explicit classical evaluation terms improve play.
 
 The headline compact model combines castled-wing piece placement, pawn relations and king-pawn geometry, six game phases, and queen-conditioned mobility. It stores **6,902 fitted entries, 6,269 nonzero**, with no king-zone-specific fitted piece-square tables. Stockfish 19's internal structure informed the features; its position evaluations supplied the fitting targets. No neural network runs inside WhiteBox.
@@ -15,7 +62,7 @@ The headline compact model combines castled-wing piece placement, pawn relations
 
 All 14,000 games were independently replayed from the included PGNs. No game was aborted or lost on time. Both engines use NNUE off, one thread and 16 MiB hash; clocks are seconds plus seconds per move. These are named-opponent results, not absolute ratings. Historical speed was 0.921 times T3254; the clock results include that cost.
 
-## Build and replay
+### Build and replay v1
 
 Requirements: Python 3.9+, a C++17 compiler, `make`, and `patch`. Builds, stored-table reconstruction and match replay need no network, Python package installation or credential.
 
@@ -34,7 +81,7 @@ python3 tools/cleanroom.py ../whitebox-cleanroom --pairs 1
 
 The clean-room command copies the release without history or compiled outputs, rebuilds every included engine and fitting tool, reconstructs the deployed tables, and replays short matches. The optional Stockfish 19 inspector requires a C++20 compiler; the player and fitting tools require C++17.
 
-## Secondary interpretability-guided result
+### Secondary interpretability-guided result
 
 `WhiteBox-NetZones` is the earlier 29,801-nonzero-value king-zone model. Its net-derived grouping contributed about +2 to +6 Elo over geometric grouping; most strength came from the king-conditioned model itself. Its completed historical confirmations are:
 
@@ -53,4 +100,4 @@ python3 tools/reproduce.py --variant WhiteBox-NetZones --output replay-netzones
 
 This is a small replay of a completed confirmation protocol, not a new Elo confirmation.
 
-The complete layout's self-contained `later/` directory preserves the stronger earlier F/w10 fitted-table experiments, their full data and evidence. The mechanistic-only layout omits it. [Build instructions](docs/BUILD.md), [method](docs/METHOD.md), [fitting](docs/FITTING.md), [discovery](docs/DISCOVERY.md), [claims](docs/CLAIMS.md), and [licensing](NOTICE.md) explain the distinctions. `CHECKSUMS.sha256` covers the release files. WhiteBox is a modified derivative and is not endorsed by the Stockfish project.
+The self-contained `later/` directory holds WhiteBox 2's components (w10 tables, piece-pair table, AClean retune), their fitting code, the full 1.4-million-position corpus and earlier confirmations against T3254. The mechanistic-only layout omits it. [Build instructions](docs/BUILD.md), [method](docs/METHOD.md), [fitting](docs/FITTING.md), [discovery](docs/DISCOVERY.md), [claims](docs/CLAIMS.md), and [licensing](NOTICE.md) explain the distinctions. `CHECKSUMS.sha256` covers the release files. WhiteBox is a modified derivative and is not endorsed by the Stockfish project.
