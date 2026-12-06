@@ -28,6 +28,18 @@ These are every win, not a selection. Every game, fastchess log, opening, comman
 
 Caveats: 10+0.1, one thread and 16 MiB hash per engine, on one cloud CPU type; the gap depends on clock and hardware. The 500 UHO openings are imbalanced by design, and each was played with both colours, which cancels that bias in the score. WhiteBox 2 won no opening pair: each of its 5 wins was paired with a loss from the same opening with colours reversed. Elo is logistic, with a pentanomial 95% interval over 500 pairs. In these games WhiteBox 2 ran the engine patch with `Use NNUE=false` set explicitly.
 
+**These games are not the CCRL setup.** Stockfish 19's familiar rating of about 3,600 comes from the [CCRL 40/15 list](https://computerchess.org.uk/ccrl/4040/), where the single-CPU Stockfish 19 64-bit entry is 3,628 (the 4-CPU entry is 3,649; list dated 2026-12-04). Both engines here played under identical conditions, and Stockfish 19 had its default net and no strength limit. At this fast clock and setup, though, neither engine plays at its CCRL-list level. The 3,628 figure describes Stockfish 19 under CCRL conditions, not in these games.
+
+| Conditions | CCRL 40/15 ([rules](https://computerchess.org.uk/ccrl/4040/about.html)) | These games |
+|---|---|---|
+| Clock | 40 moves in 15 minutes, "repeating", scaled to "an Intel i7-4770k" | 10 s + 0.1 s per move, wall clock |
+| Hardware | Reference-scaled (Stockfish 10 benchmark) | One cloud CPU type, four games per four-core container |
+| Threads | 1 CPU (single-CPU list) or 4 CPUs | 1 thread per engine |
+| Hash | "256 or 512 MB" (up to four times that for 4-CPU engines) | 16 MiB per engine |
+| Ponder | "OFF" | off |
+| Tablebases | 4-, 5- or 6-piece | none |
+| Openings | Book lines up to 12 moves per side | 500 UHO positions (imbalanced by design), each played with both colours |
+
 The evaluation is about 27,400 readable middlegame/endgame table entries (54,774 numbers): w10 piece/pawn/king tables, a piece-pair table, plus 26 retuned Stockfish 16 search and evaluation-scale constants. Every table value was fitted to Stockfish 19's static evaluations of positions, treated as a black box; no network weights are copied and no Stockfish 17+ search code is used. AI agents (Claude Code, Codex, Gemini and Grok) did the extraction, fitting and testing.
 
 | WhiteBox 2 vs Stockfish 16 classical | Games | Elo, 95% interval | Result |
