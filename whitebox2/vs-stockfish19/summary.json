@@ -1,0 +1,141 @@
+{
+ "games": 1000,
+ "F_wins": 5,
+ "draws": 275,
+ "F_losses": 720,
+ "pentanomial_LL_LD_DDWL_WD_WW": [
+  226,
+  263,
+  11,
+  0,
+  0
+ ],
+ "terminations": {
+  " | mate | 1-0": 391,
+  " | mate | 0-1": 334,
+  " | adjudicated/other | 1/2-1/2": 173,
+  " | stalemate/insufficient/repetition/50 | 1/2-1/2": 102
+ },
+ "wins": [
+  {
+   "opening_index": 96,
+   "F_colour": "white",
+   "fen": "rnbqk2r/pppppnbp/5pp1/8/2BPP3/2P3N1/PP3PPP/RNBQK2R b KQkq - 6 6"
+  },
+  {
+   "opening_index": 127,
+   "F_colour": "white",
+   "fen": "rnbqk1nr/ppp3pp/4pp2/3p4/2PP1P2/2P1P3/P5PP/R1BQKBNR b KQkq - 0 6"
+  },
+  {
+   "opening_index": 236,
+   "F_colour": "black",
+   "fen": "rnbqk2r/pp2nppp/2pb4/8/3PN1P1/8/PP3PBP/R1BQK1NR b KQkq - 0 8"
+  },
+  {
+   "opening_index": 376,
+   "F_colour": "white",
+   "fen": "r1bqk2r/ppp2ppp/2nppn2/8/3PP3/3B1N2/PPPN1PPP/R2Q1RK1 w kq - 0 8"
+  },
+  {
+   "opening_index": 458,
+   "F_colour": "white",
+   "fen": "r2qkbnr/ppp2p2/2np3p/4p1p1/4P3/1PN2N1P/1PPP1PP1/R1BQK2R w KQkq - 1 8"
+  }
+ ],
+ "fastchess_command_template": [
+  "fastchess",
+  "-testEnv",
+  "-recover",
+  "-repeat",
+  "-games",
+  "2",
+  "-rounds",
+  "4",
+  "-ratinginterval",
+  "0",
+  "-scoreinterval",
+  "0",
+  "-autosaveinterval",
+  "0",
+  "-report",
+  "penta=true",
+  "-pgnout",
+  "file=games.pgn",
+  "append=false",
+  "-srand",
+  "202612060000",
+  "-draw",
+  "movenumber=34",
+  "movecount=8",
+  "score=20",
+  "-variant",
+  "standard",
+  "-concurrency",
+  "4",
+  "-openings",
+  "file=STC-direct.epd",
+  "format=epd",
+  "order=sequential",
+  "plies=16",
+  "start=1",
+  "-engine",
+  "name=F",
+  "cmd=F",
+  "tc=10+0.1",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=16",
+  "option.Move Overhead=10",
+  "option.Ponder=false",
+  "option.Use NNUE=false",
+  "-engine",
+  "name=S19",
+  "cmd=S19",
+  "tc=10+0.1",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=16",
+  "option.Move Overhead=10",
+  "option.Ponder=false"
+ ],
+ "note_command": "one fastchess call per 4 opening pairs; start= varies 1,5,...,497; rounds=4 each",
+ "benches": {
+  "F": {
+   "cmd": [
+    "F",
+    "bench",
+    "16",
+    "1",
+    "13",
+    "default",
+    "depth",
+    "classical"
+   ],
+   "nodes": 2214753
+  },
+  "S19": {
+   "cmd": [
+    "S19",
+    "bench"
+   ],
+   "nodes": 2497913
+  }
+ },
+ "binary_sha256": {
+  "F": "1e28101476f9fa8790829b96a0281b8849256db3a15eacac28d2449710cee35e",
+  "S19": "cebcbff14366c4a74e11c65485c38b41109c27d869375b3568e4291cbd7ce599",
+  "fastchess": "c56681d42d763d742e4e4512ed5f41370322580c478d94030264b73ba568200c"
+ },
+ "input_sha256": {
+  "FINAL.diff": "d09e5ab5798a51c7681e96f539bff223b9bd004cbcd3397b030a1da172a4279c",
+  "STC-direct.epd": "132b2494b7ea5d5243eafda735e49b80b6e7c6a978a53769db5b74537a7283c9",
+  "clang-compat": "8d2736d2abb36db60a6872c84c1db459a9fa3bc564618605de60722f6eb2507c",
+  "fastchess.tar.gz": "4a90442db1bb055d873cf1860eb9cfc22c535e3623386cdfc9033674d030e6b4",
+  "nn-1a298aa575a0.nnue": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+  "sf19-source.tar.gz": "94e36cd0778b4ca0fc0f10aadb759d095abf0b3db222749e2650884629f38e8e",
+  "stock.tar.gz": "a1ffb173e703b2eae461ff56010667db7d9e8deeea77cb35d81fa9cd9dc64e55"
+ },
+ "uci_F": "Stockfish 16 by the Stockfish developers (see AUTHORS file)\nid name Stockfish 16\nid author the Stockfish developers (see AUTHORS file)\n\noption name Debug Log File type string default \noption name Threads type spin default 1 min 1 max 1024\noption name Hash type spin default 16 min 1 max 33554432\noption name Clear Hash type button\noption name Ponder type check default false\noption name MultiPV type spin default 1 min 1 max 500\noption name Skill Level type spin default 20 min 0 max 20\noption name Move Overhead type spin default 10 min 0 max 5000\noption name Slow Mover type spin default 100 min 10 max 1000\noption name nodestime type spin default 0 min 0 max 10000\noption name UCI_Chess960 type check default false\noption name UCI_AnalyseMode type check default false\noption name UCI_LimitStrength type check default false\noption name UCI_Elo type spin default 1320 min 1320 max 3190\noption name UCI_ShowWDL type check default false\noption name SyzygyPath type string default <empty>\noption name SyzygyProbeDepth type spin default 1 min 1 max 100\noption name Syzygy50MoveRule type check default true\noption name SyzygyProbeLimit type spin default 7 min 0 max 7\noption name Use NNUE type check default true\noption name EvalFile type string default nn-5af11540bbfe.nnue\nuciok\n",
+ "uci_S19": "Stockfish 19 by the Stockfish developers (see AUTHORS file)\nid name Stockfish 19\nid author the Stockfish developers (see AUTHORS file)\n\noption name Debug Log File type string default <empty>\noption name NumaPolicy type string default auto\noption name Threads type spin default 1 min 1 max 1024\noption name Hash type spin default 16 min 1 max 33554432\noption name Clear Hash type button\noption name Ponder type check default false\noption name MultiPV type spin default 1 min 1 max 256\noption name Skill Level type spin default 20 min 0 max 20\noption name Move Overhead type spin default 10 min 0 max 5000\noption name nodestime type spin default 0 min 0 max 10000\noption name UCI_Chess960 type check default false\noption name UCI_LimitStrength type check default false\noption name UCI_Elo type spin default 1320 min 1320 max 3190\noption name UCI_ShowWDL type check default false\noption name SyzygyPath type string default <empty>\noption name SyzygyProbeDepth type spin default 1 min 1 max 100\noption name Syzygy50MoveRule type check default true\noption name SyzygyProbeLimit type spin default 7 min 0 max 7\noption name EvalFile type string default nn-1a298aa575a0.nnue\nuciok\n"
+}

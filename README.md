@@ -4,6 +4,16 @@
 
 **WhiteBox 2 is Stockfish 16 with its neural network switched off and its hand-written evaluation replaced by fitted tables distilled from Stockfish 19's NNUE. No neural network runs at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +69.5 ± 10.4 Elo (10+0.1) and +63.0 ± 8.9 Elo (60+0.6), and scored +72.3 ± 11.9 Elo over 1,000 games at 180+1.8. Against Stockfish 11, the last Stockfish before NNUE, it scored +107.5 [+93.4, +121.6] Elo at 10+0.1 and +103.7 [+77.3, +130.2] at 60+0.6.**
 
+### Against full-strength Stockfish 19 (neural net on)
+
+WhiteBox 2 is far weaker than modern neural Stockfish. Against official Stockfish 19 (default net, no strength limit) over 1,000 games it scored **+5 =275 −720**, or **−311.8 Elo [−329.1, −295.6]**. It won 5 of 1,000 games, all by checkmate:
+
+[opening 96 (white)](whitebox2/vs-stockfish19/wins/opening096-F-white.pgn) · [opening 127 (white)](whitebox2/vs-stockfish19/wins/opening127-F-white.pgn) · [opening 236 (black)](whitebox2/vs-stockfish19/wins/opening236-F-black.pgn) · [opening 376 (white)](whitebox2/vs-stockfish19/wins/opening376-F-white.pgn) · [opening 458 (white)](whitebox2/vs-stockfish19/wins/opening458-F-white.pgn)
+
+These are every win, not a selection. Every game, fastchess log, opening, command and hash: [`whitebox2/vs-stockfish19/`](whitebox2/vs-stockfish19/).
+
+Caveats: 10+0.1, one thread and 16 MiB hash per engine, on one cloud CPU type; the gap depends on clock and hardware. The 500 UHO openings are imbalanced by design, and each was played with both colours, which cancels that bias in the score. WhiteBox 2 won no opening pair: each of its 5 wins was paired with a loss from the same opening with colours reversed. Elo is logistic, with a pentanomial 95% interval over 500 pairs. In these games WhiteBox 2 ran the engine patch with `Use NNUE=false` set explicitly.
+
 The evaluation is about 27,400 readable middlegame/endgame table entries (54,774 numbers): w10 piece/pawn/king tables, a piece-pair table, plus 26 retuned Stockfish 16 search and evaluation-scale constants. Every table value was fitted to Stockfish 19's static evaluations of positions, treated as a black box; no network weights are copied and no Stockfish 17+ search code is used. AI agents (Claude Code, Codex, Gemini and Grok) did the extraction, fitting and testing.
 
 | WhiteBox 2 vs Stockfish 16 classical | Games | Elo, 95% interval | Result |

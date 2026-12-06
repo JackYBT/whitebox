@@ -1,0 +1,26 @@
+Started game 1 of 8 (F vs S19)
+Started game 4 of 8 (S19 vs F)
+Started game 3 of 8 (F vs S19)
+Started game 2 of 8 (S19 vs F)
+Finished game 4 (S19 vs F): 1/2-1/2 {Draw by adjudication}
+Started game 5 of 8 (F vs S19)
+Finished game 1 (F vs S19): 1/2-1/2 {Draw by adjudication}
+Started game 6 of 8 (S19 vs F)
+Finished game 2 (S19 vs F): 1-0 {White mates}
+Started game 7 of 8 (F vs S19)
+Finished game 3 (F vs S19): 0-1 {Black mates}
+Started game 8 of 8 (S19 vs F)
+Finished game 5 (F vs S19): 0-1 {Black mates}
+Finished game 6 (S19 vs F): 1-0 {White mates}
+Finished game 8 (S19 vs F): 1-0 {White mates}
+Finished game 7 (F vs S19): 0-1 {Black mates}
+--------------------------------------------------
+Results of F vs S19 (10+0.1, 1t, 16MB, STC-direct.epd):
+Elo: -338.04 +/- 423.53, nElo: -737.02 +/- 240.76
+LOS: 0.00 %, DrawRatio: 0.00 %, PairsRatio: 0.00
+Games: 8, Wins: 0, Losses: 6, Draws: 2, Points: 1.0 (12.50 %)
+Ptnml(0-2): [2, 2, 0, 0, 0], WL/DD Ratio: -nan
+--------------------------------------------------
+Finished match
+Total Time: 00:01:05 (hours:minutes:seconds)
+
