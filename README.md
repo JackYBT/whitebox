@@ -24,16 +24,16 @@ Requirements: a C++17 compiler, `make` and `patch`. No network access or neural-
 whitebox2/build.sh            # optional argument: Stockfish ARCH, e.g. x86-64-avx2
 ```
 
-This copies the bundled, unmodified Stockfish 16 source (`later/engine/stockfish16`, identical to tag `sf_16`, commit 68e1e9b3), applies [`whitebox2/WhiteBox2-on-sf16.diff`](whitebox2/WhiteBox2-on-sf16.diff), builds `whitebox2/build/whitebox2`, and checks that `bench 16 1 13 default depth classical` searches exactly 2,214,753 nodes. Equivalent by hand:
+This copies the bundled, unmodified Stockfish 16 source (`later/engine/stockfish16`, identical to tag `sf_16`, commit 68e1e9b3), applies [`whitebox2/WhiteBox2-on-sf16.diff`](whitebox2/WhiteBox2-on-sf16.diff) (the engine) and [`whitebox2/WhiteBox2-defaults.diff`](whitebox2/WhiteBox2-defaults.diff) (UCI name `WhiteBox 2`, `Use NNUE` off by default; no evaluation or search change), builds `whitebox2/build/whitebox2`, and checks that `bench 16 1 13 default depth classical` searches exactly 2,214,753 nodes. Equivalent by hand:
 
 ```sh
 git clone --branch sf_16 --depth 1 https://github.com/official-stockfish/Stockfish.git
-cd Stockfish && patch -p1 < ../whitebox2/WhiteBox2-on-sf16.diff
+cd Stockfish && patch -p1 < ../whitebox2/WhiteBox2-on-sf16.diff && patch -p1 < ../whitebox2/WhiteBox2-defaults.diff
 cd src && make -j4 all ARCH=x86-64-sse41-popcnt EXTRACXXFLAGS=-DNNUE_EMBEDDING_OFF
 ./stockfish bench 16 1 13 default depth classical   # Nodes searched: 2214753
 ```
 
-The binary still reports itself as Stockfish 16 and defaults `Use NNUE` to true. In a GUI or match runner, set `setoption name Use NNUE value false`.
+The engine identifies as `id name WhiteBox 2` and runs the classical evaluation by default (`info string classical evaluation enabled`); no network file is built in, downloaded or needed. Use the `classical` argument for bench as shown: Stockfish's default bench alternates evaluation modes. The match results above were played with the engine patch and `Use NNUE=false` set explicitly; the defaults patch changes only the name and that default.
 
 ### The game
 
