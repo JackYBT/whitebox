@@ -6,7 +6,7 @@
 
 ### At CCRL-length games
 
-At CCRL-length games (40 moves/15 min, 1 thread, 256 MiB hash, balanced 8-move openings, colour-reversed), WhiteBox 2 scored **+37.5 Elo [+25.6, +49.4]** over Stockfish 16 classical in 400 games (**56 / 331 / 13**). It lost no opening pair: it won 50 and drew 150. [All games, logs and settings](whitebox2/vs-stockfish16-ccrl-length/).
+At CCRL-length games (40 moves/15 min, 1 thread, 256 MiB hash, balanced 8-move openings, colour-reversed), WhiteBox 2 scored **+37.5 Elo [+25.6, +49.4]** over Stockfish 16 classical in 400 games (**56 / 331 / 13**). By opening pair it won 50, tied 143 and lost 7. [All games, logs and settings](whitebox2/vs-stockfish16-ccrl-length/).
 
 Notes: the draw rate is 83%, so the margin is smaller than at 10+0.1. The openings (200 balanced positions from 8moves_v3, each played with both colours) differ from the UHO openings of the 10+0.1 runs, so this run does not separate a clock effect from an opening effect. The clock is wall time on cloud CPUs, not scaled to CCRL's reference CPU. There were no tablebases. Both engines ran with `Use NNUE=false`.
 
