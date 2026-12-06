@@ -1,0 +1,50 @@
+Started game 2 of 20 (sf15 vs F)
+Started game 4 of 20 (sf15 vs F)
+Started game 1 of 20 (F vs sf15)
+Started game 3 of 20 (F vs sf15)
+Finished game 2 (sf15 vs F): 1-0 {White mates}
+Started game 5 of 20 (F vs sf15)
+Finished game 1 (F vs sf15): 1-0 {White mates}
+Started game 6 of 20 (sf15 vs F)
+Finished game 3 (F vs sf15): 1/2-1/2 {Draw by adjudication}
+Started game 7 of 20 (F vs sf15)
+Finished game 4 (sf15 vs F): 1-0 {White mates}
+Started game 8 of 20 (sf15 vs F)
+Finished game 6 (sf15 vs F): 0-1 {Black mates}
+Started game 9 of 20 (F vs sf15)
+Finished game 5 (F vs sf15): 1/2-1/2 {Draw by insufficient mating material}
+Started game 10 of 20 (sf15 vs F)
+Finished game 8 (sf15 vs F): 0-1 {Black mates}
+Started game 11 of 20 (F vs sf15)
+Finished game 7 (F vs sf15): 1/2-1/2 {Draw by adjudication}
+Started game 12 of 20 (sf15 vs F)
+Finished game 9 (F vs sf15): 1-0 {White mates}
+Started game 13 of 20 (F vs sf15)
+Finished game 10 (sf15 vs F): 0-1 {Black mates}
+Started game 14 of 20 (sf15 vs F)
+Finished game 11 (F vs sf15): 1-0 {White mates}
+Started game 15 of 20 (F vs sf15)
+Finished game 12 (sf15 vs F): 1-0 {White mates}
+Started game 16 of 20 (sf15 vs F)
+Finished game 13 (F vs sf15): 1-0 {White mates}
+Started game 17 of 20 (F vs sf15)
+Finished game 15 (F vs sf15): 1-0 {White mates}
+Started game 18 of 20 (sf15 vs F)
+Finished game 14 (sf15 vs F): 0-1 {Black mates}
+Started game 19 of 20 (F vs sf15)
+Finished game 16 (sf15 vs F): 1/2-1/2 {Draw by adjudication}
+Started game 20 of 20 (sf15 vs F)
+Finished game 20 (sf15 vs F): 1/2-1/2 {Draw by 3-fold repetition}
+Finished game 19 (F vs sf15): 1/2-1/2 {Draw by adjudication}
+Finished game 18 (sf15 vs F): 1/2-1/2 {Draw by insufficient mating material}
+Finished game 17 (F vs sf15): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of F vs sf15 (10+0.1, 1t, 16MB, STC-field.epd):
+Elo: 107.54 +/- 113.36, nElo: 160.83 +/- 152.27
+LOS: 98.08 %, DrawRatio: 40.00 %, PairsRatio: 5.00
+Games: 20, Wins: 9, Losses: 3, Draws: 8, Points: 13.0 (65.00 %)
+Ptnml(0-2): [0, 1, 4, 3, 2], WL/DD Ratio: 1.00
+--------------------------------------------------
+Finished match
+Total Time: 00:02:53 (hours:minutes:seconds)
+

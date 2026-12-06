@@ -1,0 +1,50 @@
+Started game 1 of 20 (F vs sf11)
+Started game 2 of 20 (sf11 vs F)
+Started game 3 of 20 (F vs sf11)
+Started game 4 of 20 (sf11 vs F)
+Finished game 3 (F vs sf11): 1-0 {White mates}
+Started game 5 of 20 (F vs sf11)
+Finished game 4 (sf11 vs F): 1-0 {White mates}
+Started game 6 of 20 (sf11 vs F)
+Finished game 1 (F vs sf11): 1/2-1/2 {Draw by adjudication}
+Started game 7 of 20 (F vs sf11)
+Finished game 2 (sf11 vs F): 0-1 {Black mates}
+Started game 8 of 20 (sf11 vs F)
+Finished game 5 (F vs sf11): 1-0 {White mates}
+Started game 9 of 20 (F vs sf11)
+Finished game 8 (sf11 vs F): 1/2-1/2 {Draw by adjudication}
+Started game 10 of 20 (sf11 vs F)
+Finished game 7 (F vs sf11): 0-1 {Black mates}
+Started game 11 of 20 (F vs sf11)
+Finished game 6 (sf11 vs F): 1/2-1/2 {Draw by adjudication}
+Started game 12 of 20 (sf11 vs F)
+Finished game 10 (sf11 vs F): 1-0 {White mates}
+Started game 13 of 20 (F vs sf11)
+Finished game 11 (F vs sf11): 1/2-1/2 {Draw by adjudication}
+Started game 14 of 20 (sf11 vs F)
+Finished game 9 (F vs sf11): 1/2-1/2 {Draw by fifty moves rule}
+Started game 15 of 20 (F vs sf11)
+Finished game 12 (sf11 vs F): 0-1 {Black mates}
+Started game 16 of 20 (sf11 vs F)
+Finished game 13 (F vs sf11): 1-0 {White mates}
+Started game 17 of 20 (F vs sf11)
+Finished game 16 (sf11 vs F): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 18 of 20 (sf11 vs F)
+Finished game 14 (sf11 vs F): 1/2-1/2 {Draw by adjudication}
+Started game 19 of 20 (F vs sf11)
+Finished game 15 (F vs sf11): 1-0 {White mates}
+Started game 20 of 20 (sf11 vs F)
+Finished game 20 (sf11 vs F): 1/2-1/2 {Draw by adjudication}
+Finished game 18 (sf11 vs F): 0-1 {Black mates}
+Finished game 19 (F vs sf11): 1-0 {White mates}
+Finished game 17 (F vs sf11): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of F vs sf11 (10+0.1, 1t, 16MB, STC-field.epd):
+Elo: 88.74 +/- 95.36, nElo: 152.36 +/- 152.27
+LOS: 97.51 %, DrawRatio: 10.00 %, PairsRatio: 3.50
+Games: 20, Wins: 8, Losses: 3, Draws: 9, Points: 12.5 (62.50 %)
+Ptnml(0-2): [0, 2, 1, 7, 0], WL/DD Ratio: inf
+--------------------------------------------------
+Finished match
+Total Time: 00:02:41 (hours:minutes:seconds)
+

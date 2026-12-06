@@ -1,0 +1,344 @@
+{
+ "engines": {},
+ "pairings": {
+  "sf11": {
+   "games": 1000,
+   "F_wins": 427,
+   "draws": 420,
+   "F_losses": 153,
+   "unfinished": 0,
+   "pentanomial": [
+    3,
+    51,
+    164,
+    233,
+    49
+   ],
+   "score": 0.637,
+   "elo": 97.69312291969514,
+   "elo_ci95": [
+    84.21836254716243,
+    111.46063900054952
+   ],
+   "batches": 50,
+   "pgn_sha256": "c7df1ba575741ab7720ddfe82ab27985f66e321931ed04d964d6337ff6982400"
+  },
+  "sf12": {
+   "games": 1000,
+   "F_wins": 436,
+   "draws": 406,
+   "F_losses": 158,
+   "unfinished": 0,
+   "pentanomial": [
+    5,
+    45,
+    165,
+    237,
+    48
+   ],
+   "score": 0.639,
+   "elo": 99.19746250109691,
+   "elo_ci95": [
+    85.74020925705618,
+    112.9510590738012
+   ],
+   "batches": 50,
+   "pgn_sha256": "8cfdaa8cd09a6ff7a2dfd3bbb3dd5c6cd3df954699313b25331fe129b77cb953"
+  },
+  "sf13": {
+   "games": 1000,
+   "F_wins": 448,
+   "draws": 408,
+   "F_losses": 144,
+   "unfinished": 0,
+   "pentanomial": [
+    5,
+    39,
+    175,
+    209,
+    72
+   ],
+   "score": 0.652,
+   "elo": 109.06734071413571,
+   "elo_ci95": [
+    94.78449424730512,
+    123.71654805360792
+   ],
+   "batches": 50,
+   "pgn_sha256": "9727708d372f43d79e5fe3dc7499c9acc64c964decc255d4d9692b938f7387ec"
+  },
+  "sf14": {
+   "games": 1000,
+   "F_wins": 463,
+   "draws": 405,
+   "F_losses": 132,
+   "unfinished": 0,
+   "pentanomial": [
+    5,
+    33,
+    163,
+    224,
+    75
+   ],
+   "score": 0.6655,
+   "elo": 119.5007750827408,
+   "elo_ci95": [
+    105.22193073681456,
+    134.1792030103955
+   ],
+   "batches": 50,
+   "pgn_sha256": "df230222da72c8bf80ae5a472668ca8872df9a3a265d1707d8a38a11d4e006f1"
+  },
+  "sf15": {
+   "games": 1000,
+   "F_wins": 423,
+   "draws": 414,
+   "F_losses": 163,
+   "unfinished": 0,
+   "pentanomial": [
+    4,
+    53,
+    171,
+    223,
+    49
+   ],
+   "score": 0.63,
+   "elo": 92.45553015463472,
+   "elo_ci95": [
+    78.8699552287483,
+    106.32322733598612
+   ],
+   "batches": 50,
+   "pgn_sha256": "648fe0d15356fee227ac32d01b35ec2aa88394526d99d7adde90dddc74107c90"
+  },
+  "sf151": {
+   "games": 1000,
+   "F_wins": 395,
+   "draws": 441,
+   "F_losses": 164,
+   "unfinished": 0,
+   "pentanomial": [
+    6,
+    52,
+    180,
+    229,
+    33
+   ],
+   "score": 0.6155,
+   "elo": 81.73268525195412,
+   "elo_ci95": [
+    68.76600614121627,
+    94.92697237108874
+   ],
+   "batches": 50,
+   "pgn_sha256": "cbe1ede23346bc9002bf4c6e5f45aaf51b8a7017b1433c90a5f2a89c7f1f1ba9"
+  },
+  "sf16": {
+   "games": 1000,
+   "F_wins": 385,
+   "draws": 418,
+   "F_losses": 197,
+   "unfinished": 0,
+   "pentanomial": [
+    6,
+    76,
+    181,
+    198,
+    39
+   ],
+   "score": 0.594,
+   "elo": 66.10416456159975,
+   "elo_ci95": [
+    52.378792083442846,
+    80.03659594764633
+   ],
+   "batches": 50,
+   "pgn_sha256": "4818a881243f8e4784c9bb4f9d8ef519ca59068ebf63c82ebf7da87436048fb4"
+  }
+ },
+ "probe": {
+  "binary_sha256": {
+   "fastchess": "c56681d42d763d742e4e4512ed5f41370322580c478d94030264b73ba568200c",
+   "sf14": "12d62658485af94c51a8ba8b18df05a55111c04a4214ac04319b403f7413e5f9",
+   "sf11": "e6f0c1a2dcefe8b9a23d1dad97a228abb1f4e87300fdec8045c3fc1dc9fa872f",
+   "sf16": "4ab32d73a2e0e7a3c9dbbdf96fe2233c269bee35e5a3ccdf0648a4d7f4dc0bc2",
+   "sf151": "1a766a88b9d4e28d11ff5d3c8931faacf5e2d0c246ad879d286e0aebe93fc317",
+   "sf12": "074d32a886c3052d027efd41475e7e2cdddff220ada0257e84b513623dc36807",
+   "sf15": "2b94245b545c4f766ec545c1315298c2180b8e39839bd4d9a748aa9f0364edf7",
+   "F": "1e28101476f9fa8790829b96a0281b8849256db3a15eacac28d2449710cee35e",
+   "sf13": "87b019ffcf99fdea2d241ff6ff300b327854aa08ea81bcb8a0307d5dec98c8c9"
+  },
+  "classical_bench": {
+   "F": {
+    "cmd": [
+     "F",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 2214753,
+    "nps": 1587636
+   },
+   "sf11": {
+    "cmd": [
+     "sf11",
+     "bench"
+    ],
+    "nodes": 5156767,
+    "nps": 2183220
+   },
+   "sf12": {
+    "cmd": [
+     "sf12",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 4068671,
+    "nps": 2077972
+   },
+   "sf13": {
+    "cmd": [
+     "sf13",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 4316644,
+    "nps": 1921925
+   },
+   "sf14": {
+    "cmd": [
+     "sf14",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 5854370,
+    "nps": 1943681
+   },
+   "sf15": {
+    "cmd": [
+     "sf15",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 10647795,
+    "nps": 1967805
+   },
+   "sf151": {
+    "cmd": [
+     "sf151",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 4666594,
+    "nps": 1926752
+   },
+   "sf16": {
+    "cmd": [
+     "sf16",
+     "bench",
+     "16",
+     "1",
+     "13",
+     "default",
+     "depth",
+     "classical"
+    ],
+    "nodes": 3684832,
+    "nps": 1864793
+   }
+  }
+ },
+ "replayed_plies": 978163,
+ "terminations": {
+  "normal": 5163,
+  "adjudication": 1837
+ },
+ "command_template": [
+  "/opt/bin/fastchess",
+  "-testEnv",
+  "-recover",
+  "-repeat",
+  "-games",
+  "2",
+  "-rounds",
+  "10",
+  "-ratinginterval",
+  "0",
+  "-scoreinterval",
+  "0",
+  "-autosaveinterval",
+  "0",
+  "-report",
+  "penta=true",
+  "-pgnout",
+  "file=/results/sf11-0001/games.pgn",
+  "append=false",
+  "-srand",
+  "202612050202",
+  "-draw",
+  "movenumber=34",
+  "movecount=8",
+  "score=20",
+  "-variant",
+  "standard",
+  "-concurrency",
+  "4",
+  "-openings",
+  "file=/opt/inputs/STC-field.epd",
+  "format=epd",
+  "order=sequential",
+  "plies=16",
+  "start=1",
+  "-engine",
+  "name=F",
+  "cmd=/opt/bin/F",
+  "tc=10+0.1",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=16",
+  "option.Move Overhead=10",
+  "option.Ponder=false",
+  "option.Use NNUE=false",
+  "-engine",
+  "name=sf11",
+  "cmd=/opt/bin/sf11",
+  "tc=10+0.1",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=16",
+  "option.Move Overhead=10",
+  "option.Ponder=false"
+ ],
+ "returncodes": [
+  0
+ ]
+}

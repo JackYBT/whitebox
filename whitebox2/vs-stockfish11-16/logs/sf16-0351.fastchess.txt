@@ -1,0 +1,50 @@
+Started game 1 of 20 (F vs sf16)
+Started game 2 of 20 (sf16 vs F)
+Started game 3 of 20 (F vs sf16)
+Started game 4 of 20 (sf16 vs F)
+Finished game 2 (sf16 vs F): 0-1 {Black mates}
+Started game 5 of 20 (F vs sf16)
+Finished game 1 (F vs sf16): 1-0 {White mates}
+Started game 6 of 20 (sf16 vs F)
+Finished game 4 (sf16 vs F): 0-1 {Black mates}
+Started game 7 of 20 (F vs sf16)
+Finished game 3 (F vs sf16): 0-1 {Black mates}
+Started game 8 of 20 (sf16 vs F)
+Finished game 6 (sf16 vs F): 1-0 {White mates}
+Started game 9 of 20 (F vs sf16)
+Finished game 5 (F vs sf16): 1/2-1/2 {Draw by insufficient mating material}
+Started game 10 of 20 (sf16 vs F)
+Finished game 8 (sf16 vs F): 0-1 {Black mates}
+Started game 11 of 20 (F vs sf16)
+Finished game 7 (F vs sf16): 1/2-1/2 {Draw by adjudication}
+Started game 12 of 20 (sf16 vs F)
+Finished game 10 (sf16 vs F): 0-1 {Black mates}
+Started game 13 of 20 (F vs sf16)
+Finished game 11 (F vs sf16): 1-0 {White mates}
+Started game 14 of 20 (sf16 vs F)
+Finished game 9 (F vs sf16): 1/2-1/2 {Draw by adjudication}
+Started game 15 of 20 (F vs sf16)
+Finished game 12 (sf16 vs F): 1-0 {White mates}
+Started game 16 of 20 (sf16 vs F)
+Finished game 13 (F vs sf16): 1-0 {White mates}
+Started game 17 of 20 (F vs sf16)
+Finished game 14 (sf16 vs F): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 18 of 20 (sf16 vs F)
+Finished game 15 (F vs sf16): 1/2-1/2 {Draw by adjudication}
+Started game 19 of 20 (F vs sf16)
+Finished game 16 (sf16 vs F): 0-1 {Black mates}
+Started game 20 of 20 (sf16 vs F)
+Finished game 17 (F vs sf16): 1-0 {White mates}
+Finished game 19 (F vs sf16): 1/2-1/2 {Draw by adjudication}
+Finished game 18 (sf16 vs F): 0-1 {Black mates}
+Finished game 20 (sf16 vs F): 0-1 {Black mates}
+--------------------------------------------------
+Results of F vs sf16 (10+0.1, 1t, 16MB, STC-field.epd):
+Elo: 147.19 +/- 118.21, nElo: 225.45 +/- 152.27
+LOS: 99.81 %, DrawRatio: 20.00 %, PairsRatio: 7.00
+Games: 20, Wins: 11, Losses: 3, Draws: 6, Points: 14.0 (70.00 %)
+Ptnml(0-2): [0, 1, 2, 5, 2], WL/DD Ratio: inf
+--------------------------------------------------
+Finished match
+Total Time: 00:02:53 (hours:minutes:seconds)
+

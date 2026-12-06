@@ -4,6 +4,20 @@
 
 **WhiteBox 2 is Stockfish 16 with its neural network switched off and its hand-written evaluation replaced by fitted tables distilled from Stockfish 19's NNUE. No neural network runs at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +69.5 ± 10.4 Elo (10+0.1) and +63.0 ± 8.9 Elo (60+0.6), and scored +72.3 ± 11.9 Elo over 1,000 games at 180+1.8. Against Stockfish 11, the last Stockfish before NNUE, it scored +107.5 [+93.4, +121.6] Elo at 10+0.1 and +103.7 [+77.3, +130.2] at 60+0.6.**
 
+### vs every Stockfish with its neural net off
+
+| Opponent (official release, `Use NNUE=false`) | WhiteBox 2 W / D / L | Elo, 95% interval | PGN |
+|---|---|---:|---|
+| Stockfish 11 (classical only) | 427 / 420 / 153 | **+97.7 [+84.2, +111.5]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf11.pgn) |
+| Stockfish 12 | 436 / 406 / 158 | **+99.2 [+85.7, +113.0]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf12.pgn) |
+| Stockfish 13 | 448 / 408 / 144 | **+109.1 [+94.8, +123.7]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf13.pgn) |
+| Stockfish 14 | 463 / 405 / 132 | **+119.5 [+105.2, +134.2]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf14.pgn) |
+| Stockfish 15 | 423 / 414 / 163 | **+92.5 [+78.9, +106.3]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf15.pgn) |
+| Stockfish 15.1 | 395 / 441 / 164 | **+81.7 [+68.8, +94.9]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf151.pgn) |
+| Stockfish 16 | 385 / 418 / 197 | **+66.1 [+52.4, +80.0]** | [games](whitebox2/vs-stockfish11-16/pgn/F-vs-sf16.pgn) |
+
+1,000 games per opponent at 10+0.1, one thread and 16 MiB hash, on 500 UHO openings played with both colours. Elo is logistic, with a pentanomial 95% interval. This is a separate run from the matches quoted above, so its Stockfish 11 and Stockfish 16 margins differ slightly from those numbers but fall within their intervals. Logs, engine builds, hashes and benches are in [`whitebox2/vs-stockfish11-16/`](whitebox2/vs-stockfish11-16/).
+
 ### Against full-strength Stockfish 19 (neural net on)
 
 WhiteBox 2 is far weaker than modern neural Stockfish. Against official Stockfish 19 (default net, no strength limit) over 1,000 games it scored **+5 =275 −720**, or **−311.8 Elo [−329.1, −295.6]**. It won 5 of 1,000 games, all by checkmate:
