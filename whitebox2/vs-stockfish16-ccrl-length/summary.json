@@ -1,0 +1,148 @@
+{
+ "engines": {
+  "F": "WhiteBox 2 = official Stockfish sf_16 (68e1e9b3) + WhiteBox2-FINAL.diff, Use NNUE=false",
+  "sf16": "official Stockfish sf_16 (68e1e9b3), Use NNUE=false"
+ },
+ "binary_sha256": {
+  "sf16": "4ab32d73a2e0e7a3c9dbbdf96fe2233c269bee35e5a3ccdf0648a4d7f4dc0bc2",
+  "F": "1e28101476f9fa8790829b96a0281b8849256db3a15eacac28d2449710cee35e",
+  "fastchess": "c56681d42d763d742e4e4512ed5f41370322580c478d94030264b73ba568200c"
+ },
+ "classical_bench": {
+  "F": {
+   "cmd": [
+    "F",
+    "bench",
+    "16",
+    "1",
+    "13",
+    "default",
+    "depth",
+    "classical"
+   ],
+   "nodes": 2214753,
+   "nps": 1325405
+  },
+  "sf16": {
+   "cmd": [
+    "sf16",
+    "bench",
+    "16",
+    "1",
+    "13",
+    "default",
+    "depth",
+    "classical"
+   ],
+   "nodes": 3684832,
+   "nps": 1591032
+  }
+ },
+ "startpos_nps_20s_hash256": {
+  "F": 1144177,
+  "sf16": 1406510
+ },
+ "containers_by_cpu (one container per opening pair, both engines on the same CPU)": {
+  "AMD EPYC Zen 3 (family 25 model 1)": 190,
+  "AMD EPYC Zen 4 (family 25 model 17)": 5,
+  "AMD EPYC Zen 2 (family 23 model 49)": 2,
+  "Intel Xeon Skylake/Cascade Lake-SP (family 6 model 85)": 1,
+  "Intel Xeon Sapphire Rapids (family 6 model 143)": 1,
+  "Intel Xeon Ice Lake-SP (family 6 model 106)": 1
+ },
+ "result": {
+  "games": 400,
+  "F_wins": 56,
+  "draws": 331,
+  "F_losses": 13,
+  "unfinished": 0,
+  "pentanomial": [
+   0,
+   7,
+   143,
+   50,
+   0
+  ],
+  "score": 0.55375,
+  "elo": 37.4942040443505,
+  "elo_ci95": [
+   25.631050474297783,
+   49.44512551828725
+  ]
+ },
+ "pgn_sha256": "eecd5d45cafa3bfe99649c035065aa628baaeffcbade750a619de88d2889bc0a",
+ "replayed_plies": 45814,
+ "terminations": {
+  "normal": 173,
+  "adjudication": 227
+ },
+ "game_duration_s": {
+  "median": 2405.0,
+  "mean": 2578.45,
+  "max": 8992
+ },
+ "plies_per_game": {
+  "median": 107.5,
+  "mean": 114.535
+ },
+ "command_template": [
+  "fastchess",
+  "-testEnv",
+  "-recover",
+  "-repeat",
+  "-games",
+  "2",
+  "-rounds",
+  "1",
+  "-ratinginterval",
+  "0",
+  "-scoreinterval",
+  "0",
+  "-autosaveinterval",
+  "0",
+  "-report",
+  "penta=true",
+  "-pgnout",
+  "file=games.pgn",
+  "append=false",
+  "-srand",
+  "202612060000",
+  "-draw",
+  "movenumber=34",
+  "movecount=8",
+  "score=20",
+  "-variant",
+  "standard",
+  "-concurrency",
+  "2",
+  "-openings",
+  "file=8moves-200.epd",
+  "format=epd",
+  "order=sequential",
+  "start=1",
+  "-engine",
+  "name=F",
+  "cmd=F",
+  "tc=40/900",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=256",
+  "option.Move Overhead=10",
+  "option.Ponder=false",
+  "option.Use NNUE=false",
+  "-engine",
+  "name=sf16",
+  "cmd=sf16",
+  "tc=40/900",
+  "proto=uci",
+  "option.Threads=1",
+  "option.Hash=256",
+  "option.Move Overhead=10",
+  "option.Ponder=false",
+  "option.Use NNUE=false"
+ ],
+ "returncodes": [
+  0
+ ],
+ "batches": 200
+}

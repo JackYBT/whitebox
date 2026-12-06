@@ -1,0 +1,14 @@
+Started game 1 of 2 (F vs sf16)
+Started game 2 of 2 (sf16 vs F)
+Finished game 2 (sf16 vs F): 1/2-1/2 {Draw by adjudication}
+Finished game 1 (F vs sf16): 1-0 {White mates}
+--------------------------------------------------
+Results of F vs sf16 (40/900, 1t, 256MB, 8moves-200.epd):
+Elo: 190.85 +/- 0.00, nElo: inf +/- -nan
+LOS: 100.00 %, DrawRatio: 0.00 %, PairsRatio: inf
+Games: 2, Wins: 1, Losses: 0, Draws: 1, Points: 1.5 (75.00 %)
+Ptnml(0-2): [0, 0, 0, 1, 0], WL/DD Ratio: -nan
+--------------------------------------------------
+Finished match
+Total Time: 01:05:30 (hours:minutes:seconds)
+

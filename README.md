@@ -4,6 +4,12 @@
 
 **WhiteBox 2 is Stockfish 16 with its neural network switched off and its hand-written evaluation replaced by fitted tables distilled from Stockfish 19's NNUE. No neural network runs at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +69.5 ± 10.4 Elo (10+0.1) and +63.0 ± 8.9 Elo (60+0.6), and scored +72.3 ± 11.9 Elo over 1,000 games at 180+1.8. Against Stockfish 11, the last Stockfish before NNUE, it scored +107.5 [+93.4, +121.6] Elo at 10+0.1 and +103.7 [+77.3, +130.2] at 60+0.6.**
 
+### At CCRL-length games
+
+At CCRL-length games (40 moves/15 min, 1 thread, 256 MiB hash, balanced 8-move openings, colour-reversed), WhiteBox 2 scored **+37.5 Elo [+25.6, +49.4]** over Stockfish 16 classical in 400 games (**56 / 331 / 13**). It lost no opening pair: it won 50 and drew 150. [All games, logs and settings](whitebox2/vs-stockfish16-ccrl-length/).
+
+Notes: the draw rate is 83%, so the margin is smaller than at 10+0.1. The openings (200 balanced positions from 8moves_v3, each played with both colours) differ from the UHO openings of the 10+0.1 runs, so this run does not separate a clock effect from an opening effect. The clock is wall time on cloud CPUs, not scaled to CCRL's reference CPU. There were no tablebases. Both engines ran with `Use NNUE=false`.
+
 ### vs every Stockfish with its neural net off
 
 | Opponent (official release, `Use NNUE=false`) | WhiteBox 2 W / D / L | Elo, 95% interval | PGN |
