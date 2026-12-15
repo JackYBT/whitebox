@@ -1,5 +1,30 @@
 # WhiteBox
 
+## WhiteBox 2-CH
+
+**WhiteBox 2-CH is WhiteBox 2 plus one search idea ported from Stockfish 19: static-evaluation correction history. Like WhiteBox 2, it runs no neural network at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +86.4 ± 11.4 Elo (10+0.1) and +90.2 ± 10.5 Elo (60+0.6). Against WhiteBox 2 it is stronger at the long clock (+25.6 ± 6.0 Elo, SPRT passed) and level at the short one (+3.4 ± 3.7, no decision after 12,000 games). That makes it the strongest classical engine we have measured, with one caveat: its edge over WhiteBox 2 appears only at the long clock.**
+
+Correction history keeps running records, during the game, of how far search results land from the static evaluation, keyed by pawn structure, the placement of knights and bishops, each side's non-pawn pieces, and the previous move. It adds that learned correction to the evaluation that search uses. The evaluation function itself is unchanged; the weights and update rates are Stockfish 19's.
+
+| WhiteBox 2-CH vs | Clock, test | Games | W / D / L | Elo, 95% interval | Result |
+|---|---|---:|---:|---:|---|
+| Stockfish 16 classical | 10+0.1, SPRT [0, 2] | 1,600 | 704 / 582 / 314 | +86.4 ± 11.4 | passed, LLR 2.93 |
+| Stockfish 16 classical | 60+0.6, SPRT [0.5, 2.5] | 1,476 | 603 / 645 / 228 | +90.2 ± 10.5 | passed, LLR 2.94 |
+| WhiteBox 2 | 10+0.1, SPRT [0, 2] | 12,000 | 3,456 / 5,206 / 3,338 | +3.4 ± 3.7 | no decision at the 12,000-game cap, LLR 0.94 |
+| WhiteBox 2 | 60+0.6, SPRT [0.5, 2.5] | 3,972 | 1,189 / 1,886 / 897 | +25.6 ± 6.0 | passed, LLR 2.94 |
+
+The 60+0.6 test against WhiteBox 2 first stopped undecided at its pre-set 3,000-game cap (+23.2 ± 6.9, LLR 2.02 of the 2.94 needed). It was then continued on the same openings, seed and binaries, with the SPRT bounds as the only stopping rule, and passed after 972 more games.
+
+Against the six-engine classical field (Stockfish 11, Stockfish 12 NNUE off, Berserk 4.7 HCE, Ethereal 12.50, Xiphos 0.6, Weiss 2.0), WhiteBox 2-CH's gain over Stockfish 16 classical is **+52.2 [+42.6, +61.6]** Elo at 10+0.1 and **+65.7 [+49.0, +82.8]** at 60+0.6. WhiteBox 2 gained +55.3 and +46.8 in the same run, so the field does not separate the two engines at either clock: −3.2 [−12.2, +5.5] at 10+0.1 and +18.8 [0.0, +37.9] at 60+0.6. As with WhiteBox 2, these field gains are smaller than the direct margins against Stockfish 16. WhiteBox 2-CH outscored every engine in the field at both clocks.
+
+Same harness as WhiteBox 2: UHO_Lichess_4852_v1 openings, colour-reversed pairs, one thread, `Use NNUE=false`, fishtest's statistics, clocks scaled to fishtest's reference speed (3.533+0.035 and 20.400+0.204 on the test machines), x86-64 cloud containers. These are independent fishtest-style runs, not official fishtest. WhiteBox 2-CH runs at about 0.82 times the speed (nodes per second) of Stockfish 16 classical (WhiteBox 2: 0.84); all clock results include that cost. Classical bench 2,484,021. Details: [SPRT result blocks](whitebox2-ch/evidence/SPRT.txt), [all 19,048 SPRT games](whitebox2-ch/evidence/pgn/), [six-engine field](whitebox2-ch/evidence/FIELD.md), [method and fixed-length matches](whitebox2-ch/evidence/README.md).
+
+```sh
+whitebox2-ch/build.sh         # optional argument: Stockfish ARCH, e.g. x86-64-avx2
+```
+
+This copies the bundled Stockfish 16 source, applies [`whitebox2-ch/WhiteBox2-CH-on-sf16.diff`](whitebox2-ch/WhiteBox2-CH-on-sf16.diff) (WhiteBox 2 plus correction history, against `sf_16`) and [`whitebox2-ch/WhiteBox2-CH-defaults.diff`](whitebox2-ch/WhiteBox2-CH-defaults.diff) (UCI name `WhiteBox 2-CH`, `Use NNUE` off by default; no evaluation or search change), builds `whitebox2-ch/build/whitebox2-ch`, and checks that `bench 16 1 13 default depth classical` searches exactly 2,484,021 nodes. [`whitebox2-ch/CH-on-WhiteBox2.diff`](whitebox2-ch/CH-on-WhiteBox2.diff) shows the correction-history change alone, on top of WhiteBox 2. The matches above were played with the engine patch and `Use NNUE=false` set explicitly.
+
 ## WhiteBox 2
 
 **WhiteBox 2 is Stockfish 16 with its neural network switched off and its hand-written evaluation replaced by fitted tables distilled from Stockfish 19's NNUE. No neural network runs at play time. Against untouched Stockfish 16 classical it passed fishtest-style SPRTs at +69.5 ± 10.4 Elo (10+0.1) and +63.0 ± 8.9 Elo (60+0.6), and scored +72.3 ± 11.9 Elo over 1,000 games at 180+1.8. Against Stockfish 11, the last Stockfish before NNUE, it scored +107.5 [+93.4, +121.6] Elo at 10+0.1 and +103.7 [+77.3, +130.2] at 60+0.6.**

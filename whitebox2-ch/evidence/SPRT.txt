@@ -1,0 +1,55 @@
+# WhiteBox 2-CH = WhiteBox 2 + Stockfish 19 correction history. Result blocks.
+# Engine labels in the PGNs: WhiteBox2-CH (this engine), WhiteBox2 (WhiteBox 2), SF16-classical (official sf_16).
+
+WhiteBox 2-CH: WhiteBox2-on-sf16.diff (WhiteBox 2) plus Stockfish 19's static-evaluation correction history, on Stockfish 16
+
+Independent fishtest-style runs (no official test URL).
+
+== vs Stockfish 16 classical ==
+
+Passed STC 10+0.1, Threads=1, Hash=16 MB:
+LLR: 2.93339 (-2.94444,2.94444) <0.00,2.00> normalized
+Effective overshoot-corrected bounds at the crossing: (-2.944439,2.912515)
+Total: 1600 W: 704 L: 314 D: 582
+Ptnml(0-2): 14, 78, 310, 300, 98
+Elo: +86.43 +/- 11.41 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 3.533+0.035
+PGN: pgn/WhiteBox2-CH-vs-sf16-STC.pgn.gz
+
+Passed LTC 60+0.6, Threads=1, Hash=64 MB:
+LLR: 2.93842 (-2.94444,2.94444) <0.50,2.50> normalized
+Effective overshoot-corrected bounds at the crossing: (-2.944439,2.931070)
+Total: 1476 W: 603 L: 228 D: 645
+Ptnml(0-2): 3, 62, 293, 317, 63
+Elo: +90.25 +/- 10.49 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 20.400+0.204
+PGN: pgn/WhiteBox2-CH-vs-sf16-LTC.pgn.gz
+
+== vs WhiteBox 2 ==
+
+Inconclusive STC 10+0.1 at the registered cap of 12,000 games, Threads=1, Hash=16 MB:
+LLR: 0.93555 (-2.94444,2.94444) <0.00,2.00> normalized
+Total: 12000 W: 3456 L: 3338 D: 5206
+Ptnml(0-2): 131, 1486, 2736, 1428, 219
+Elo: +3.42 +/- 3.73 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 3.533+0.035
+PGN: pgn/WhiteBox2-CH-vs-WhiteBox2-STC.pgn.gz
+
+Passed LTC 60+0.6, Threads=1, Hash=64 MB:
+LLR: 2.93832 (-2.94444,2.94444) <0.50,2.50> normalized
+Effective overshoot-corrected bounds at the crossing: (-2.944439,2.929739)
+Total: 3972 W: 1189 L: 897 D: 1886
+Ptnml(0-2): 8, 398, 932, 590, 58
+Elo: +25.59 +/- 5.99 (95% pentanomial CI; logistic Elo)
+Actual calibrated TC: 20.400+0.204
+PGN: pgn/WhiteBox2-CH-vs-WhiteBox2-LTC.pgn.gz
+Note: this SPRT was first registered with a 3,000-game cap and stopped there undecided
+(Total: 3000 W: 894 L: 694 D: 1412, Ptnml 5, 306, 719, 424, 46, LLR 2.02, Elo +23.20 +/- 6.87).
+It was then continued on the same seed, openings, clocks, settings and binaries with the cap removed and
+only the SPRT bounds as the stopping rule; it crossed after 972 more games. Every path that passes this
+continuation also passes the same SPRT run without a cap, so the false-pass rate stays at fishtest's 5%.
+
+Book: UHO_Lichess_4852_v1.epd (sha256 7a7f6470615a69c6cf23d565417701d38732876f480af90d67b42abade35644a), order=random, plies=16
+Base: sf_16 68e1e9b3811e16cad014b590d7443b9063b3eb52, Use NNUE=false for every engine
+All engines: same compiler (Debian clang version 19.1.7 (3+b1)) and flags, x86-64-sse41-popcnt, -DNNUE_EMBEDDING_OFF, no PGO/LTO
+Bench: 2484021 (bench 16 1 13 default depth classical)

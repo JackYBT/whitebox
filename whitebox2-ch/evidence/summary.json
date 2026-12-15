@@ -1,0 +1,652 @@
+{
+ "engine": "WhiteBox 2-CH",
+ "patch": "whitebox2-ch/WhiteBox2-CH-on-sf16.diff",
+ "patch_sha256": "c62e4bbee940591ac8940e1399c9527450f5179f2375d8f5a479a0731753b0c4",
+ "base": "Stockfish sf_16 68e1e9b3811e16cad014b590d7443b9063b3eb52",
+ "bench_classical": {
+  "Stockfish 16 classical": 3684832,
+  "WhiteBox 2": 2214753,
+  "Stockfish 16 + correction history": 3106983,
+  "WhiteBox 2-CH": 2484021
+ },
+ "bench_command": "bench 16 1 13 default depth classical",
+ "tested_binaries_sha256_linux_x86_64": {
+  "Stockfish 16 + correction history": "d09b6d3e9fe098a73879700933b0b37fe38a9f2c78a7ff5d680ccd851db4548f",
+  "WhiteBox 2": "1e28101476f9fa8790829b96a0281b8849256db3a15eacac28d2449710cee35e",
+  "WhiteBox 2-CH": "f62ff90005228af33c0c7c2fcf9cab61e54083afce8fa4c093edac9a6bec44b5",
+  "Stockfish 16 classical": "4ab32d73a2e0e7a3c9dbbdf96fe2233c269bee35e5a3ccdf0648a4d7f4dc0bc2"
+ },
+ "compiler": "Debian clang version 19.1.7 (3+b1)",
+ "bench_nps_ratio_vs_sf16": {
+  "Stockfish 16 classical": 1.0,
+  "WhiteBox 2": 0.842,
+  "Stockfish 16 + correction history": 0.98,
+  "WhiteBox 2-CH": 0.823
+ },
+ "book": {
+  "name": "UHO_Lichess_4852_v1.epd",
+  "sha256": "7a7f6470615a69c6cf23d565417701d38732876f480af90d67b42abade35644a"
+ },
+ "harness": {
+  "fastchess": "7fe3497e",
+  "fishtest_stats": "d7567bda",
+  "threads": 1,
+  "draw_adjudication": "movenumber=34 movecount=8 score=20",
+  "resign_adjudication": null,
+  "clock_scaling_reference_nps": 672000
+ },
+ "sprts": [
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "hash_mb": 16,
+   "sprt_bounds_normalized_elo": [
+    0,
+    2
+   ],
+   "result": "passed",
+   "llr": 2.9334,
+   "wald_bounds": [
+    -2.9444,
+    2.9444
+   ],
+   "games": 1600,
+   "pairs": 800,
+   "wins": 704,
+   "draws": 582,
+   "losses": 314,
+   "pentanomial": [
+    14,
+    78,
+    310,
+    300,
+    98
+   ],
+   "elo": 86.43,
+   "elo95": 11.41,
+   "endings": {
+    "adjudication": 301,
+    "normal": 1299
+   },
+   "legal_plies": 205749,
+   "pgn": "pgn/WhiteBox2-CH-vs-sf16-STC.pgn.gz",
+   "pgn_gz_sha256": "69a0e32e7a66b0087a5fa3e4c6ab4955fa0181da16f6bd8830f6ba7946c7568e",
+   "pgn_sha256_uncompressed": "44be02984d4bdbda993a93749648dc171410f8ccaf81e1a25d78c09aba5890f9"
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.4+0.204",
+   "hash_mb": 64,
+   "sprt_bounds_normalized_elo": [
+    0.5,
+    2.5
+   ],
+   "result": "passed",
+   "llr": 2.9384,
+   "wald_bounds": [
+    -2.9444,
+    2.9444
+   ],
+   "games": 1476,
+   "pairs": 738,
+   "wins": 603,
+   "draws": 645,
+   "losses": 228,
+   "pentanomial": [
+    3,
+    62,
+    293,
+    317,
+    63
+   ],
+   "elo": 90.25,
+   "elo95": 10.49,
+   "endings": {
+    "adjudication": 393,
+    "normal": 1083
+   },
+   "legal_plies": 195368,
+   "pgn": "pgn/WhiteBox2-CH-vs-sf16-LTC.pgn.gz",
+   "pgn_gz_sha256": "df9514ab71a251f1c3e7191288415ed7a8df25d6155966dbba9038413e1dc230",
+   "pgn_sha256_uncompressed": "b909665579be472454b2a0912ba7fb652366c6c0cc52a72b122df715c527dcb3"
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "WhiteBox 2",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "hash_mb": 16,
+   "sprt_bounds_normalized_elo": [
+    0,
+    2
+   ],
+   "result": "inconclusive at the registered 12,000-game cap",
+   "llr": 0.9355,
+   "wald_bounds": [
+    -2.9444,
+    2.9444
+   ],
+   "games": 12000,
+   "pairs": 6000,
+   "wins": 3456,
+   "draws": 5206,
+   "losses": 3338,
+   "pentanomial": [
+    131,
+    1486,
+    2736,
+    1428,
+    219
+   ],
+   "elo": 3.42,
+   "elo95": 3.73,
+   "endings": {
+    "adjudication": 2545,
+    "normal": 9455
+   },
+   "legal_plies": 1537049,
+   "pgn": "pgn/WhiteBox2-CH-vs-WhiteBox2-STC.pgn.gz",
+   "pgn_gz_sha256": "92e9b91ed8e21b99e7f2649cef768132fbdbd8723d302440d6e8b10b483461fa",
+   "pgn_sha256_uncompressed": "6f8d894601e5d102abf2ce040bac316bb75c67e3b18ed61129e71f45fe003d65"
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "WhiteBox 2",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.4+0.204",
+   "hash_mb": 64,
+   "sprt_bounds_normalized_elo": [
+    0.5,
+    2.5
+   ],
+   "result": "passed",
+   "llr": 2.9383,
+   "wald_bounds": [
+    -2.9444,
+    2.9444
+   ],
+   "games": 3972,
+   "pairs": 1986,
+   "wins": 1189,
+   "draws": 1886,
+   "losses": 897,
+   "pentanomial": [
+    8,
+    398,
+    932,
+    590,
+    58
+   ],
+   "elo": 25.59,
+   "elo95": 5.99,
+   "endings": {
+    "adjudication": 1097,
+    "normal": 2875
+   },
+   "legal_plies": 537325,
+   "pgn": "pgn/WhiteBox2-CH-vs-WhiteBox2-LTC.pgn.gz",
+   "pgn_gz_sha256": "bfd3b8401f4a0a53e41d050f0c5bfd375ca508a99c52ba89c32dff69a48951d3",
+   "pgn_sha256_uncompressed": "af83414f30faac0391bb34f3547bd95ab1a6d3f32dbaf6b870d2110a00368582"
+  }
+ ],
+ "fixed_matches_pgn_not_included": [
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "games": 4000,
+   "wins": 1723,
+   "draws": 1530,
+   "losses": 747,
+   "pentanomial": [
+    28,
+    216,
+    762,
+    740,
+    254
+   ],
+   "elo": 86.52,
+   "elo95": 7.26
+  },
+  {
+   "engine": "Stockfish 16 + correction history",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "games": 4000,
+   "wins": 1287,
+   "draws": 1821,
+   "losses": 892,
+   "pentanomial": [
+    38,
+    365,
+    875,
+    608,
+    114
+   ],
+   "elo": 34.42,
+   "elo95": 6.67
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 + correction history",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "games": 4000,
+   "wins": 1418,
+   "draws": 1627,
+   "losses": 955,
+   "pentanomial": [
+    53,
+    336,
+    830,
+    657,
+    124
+   ],
+   "elo": 40.4,
+   "elo95": 6.89
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "WhiteBox 2",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "games": 4000,
+   "wins": 1159,
+   "draws": 1710,
+   "losses": 1131,
+   "pentanomial": [
+    46,
+    480,
+    940,
+    468,
+    66
+   ],
+   "elo": 2.43,
+   "elo95": 6.36
+  },
+  {
+   "engine": "WhiteBox 2",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "10+0.1",
+   "actual_tc": "3.533+0.035",
+   "games": 4000,
+   "wins": 1642,
+   "draws": 1573,
+   "losses": 785,
+   "pentanomial": [
+    45,
+    225,
+    755,
+    778,
+    197
+   ],
+   "elo": 75.61,
+   "elo95": 7.15
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.400+0.204",
+   "games": 2016,
+   "wins": 828,
+   "draws": 864,
+   "losses": 324,
+   "pentanomial": [
+    2,
+    91,
+    394,
+    443,
+    78
+   ],
+   "elo": 88.74,
+   "elo95": 8.84
+  },
+  {
+   "engine": "Stockfish 16 + correction history",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.400+0.204",
+   "games": 2016,
+   "wins": 627,
+   "draws": 1020,
+   "losses": 369,
+   "pentanomial": [
+    1,
+    150,
+    474,
+    356,
+    27
+   ],
+   "elo": 44.71,
+   "elo95": 8.07
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "Stockfish 16 + correction history",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.400+0.204",
+   "games": 3024,
+   "wins": 1025,
+   "draws": 1403,
+   "losses": 596,
+   "pentanomial": [
+    6,
+    204,
+    694,
+    571,
+    37
+   ],
+   "elo": 49.62,
+   "elo95": 6.6
+  },
+  {
+   "engine": "WhiteBox 2-CH",
+   "opponent": "WhiteBox 2",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.400+0.204",
+   "games": 3024,
+   "wins": 884,
+   "draws": 1480,
+   "losses": 660,
+   "pentanomial": [
+    6,
+    283,
+    727,
+    473,
+    23
+   ],
+   "elo": 25.78,
+   "elo95": 6.56
+  },
+  {
+   "engine": "WhiteBox 2",
+   "opponent": "Stockfish 16 classical",
+   "nominal_tc": "60+0.6",
+   "actual_tc": "20.400+0.204",
+   "games": 2016,
+   "wins": 783,
+   "draws": 876,
+   "losses": 357,
+   "pentanomial": [
+    13,
+    101,
+    395,
+    445,
+    54
+   ],
+   "elo": 74.54,
+   "elo95": 8.9
+  }
+ ],
+ "field_run_pgn_not_included": {
+  "10+0.1": {
+   "games_per_cell": 1000,
+   "gain_over_sf16": {
+    "WhiteBox 2-CH": {
+     "elo": 52.2,
+     "ci95": [
+      42.6,
+      61.6
+     ]
+    },
+    "WhiteBox 2": {
+     "elo": 55.3,
+     "ci95": [
+      46.4,
+      64.4
+     ]
+    }
+   },
+   "whitebox2_ch_minus_whitebox2": {
+    "elo": -3.2,
+    "ci95": [
+     -12.2,
+     5.5
+    ]
+   },
+   "whitebox2_ch_vs_each_opponent": {
+    "Stockfish 11": {
+     "wins": 454,
+     "draws": 397,
+     "losses": 149,
+     "pentanomial": [
+      1,
+      34,
+      183,
+      223,
+      59
+     ],
+     "elo": 109.5,
+     "ci95": [
+      96.2,
+      122.7
+     ]
+    },
+    "Stockfish 12 NNUE off": {
+     "wins": 453,
+     "draws": 394,
+     "losses": 153,
+     "pentanomial": [
+      5,
+      39,
+      170,
+      223,
+      63
+     ],
+     "elo": 107.5,
+     "ci95": [
+      93.4,
+      121.6
+     ]
+    },
+    "Berserk 4.7 HCE": {
+     "wins": 497,
+     "draws": 377,
+     "losses": 126,
+     "pentanomial": [
+      4,
+      21,
+      139,
+      272,
+      64
+     ],
+     "elo": 135.4,
+     "ci95": [
+      121.9,
+      148.8
+     ]
+    },
+    "Ethereal 12.50": {
+     "wins": 718,
+     "draws": 258,
+     "losses": 24,
+     "pentanomial": [
+      0,
+      2,
+      26,
+      248,
+      224
+     ],
+     "elo": 297.3,
+     "ci95": [
+      279.5,
+      315.1
+     ]
+    },
+    "Xiphos 0.6": {
+     "wins": 723,
+     "draws": 253,
+     "losses": 24,
+     "pentanomial": [
+      0,
+      0,
+      32,
+      237,
+      231
+     ],
+     "elo": 300.6,
+     "ci95": [
+      282.6,
+      318.7
+     ]
+    },
+    "Weiss 2.0": {
+     "wins": 812,
+     "draws": 176,
+     "losses": 12,
+     "pentanomial": [
+      0,
+      0,
+      15,
+      170,
+      315
+     ],
+     "elo": 381.7,
+     "ci95": [
+      358.4,
+      405.0
+     ]
+    }
+   },
+   "time_forfeits": 4
+  },
+  "60+0.6": {
+   "games_per_cell": 200,
+   "gain_over_sf16": {
+    "WhiteBox 2-CH": {
+     "elo": 65.7,
+     "ci95": [
+      49.0,
+      82.8
+     ]
+    },
+    "WhiteBox 2": {
+     "elo": 46.8,
+     "ci95": [
+      26.6,
+      65.2
+     ]
+    }
+   },
+   "whitebox2_ch_minus_whitebox2": {
+    "elo": 18.8,
+    "ci95": [
+     0.0,
+     37.9
+    ]
+   },
+   "whitebox2_ch_vs_each_opponent": {
+    "Stockfish 11": {
+     "wins": 92,
+     "draws": 83,
+     "losses": 25,
+     "pentanomial": [
+      0,
+      3,
+      33,
+      58,
+      6
+     ],
+     "elo": 121.1,
+     "ci95": [
+      96.7,
+      145.4
+     ]
+    },
+    "Stockfish 12 NNUE off": {
+     "wins": 95,
+     "draws": 85,
+     "losses": 20,
+     "pentanomial": [
+      0,
+      3,
+      30,
+      56,
+      11
+     ],
+     "elo": 137.0,
+     "ci95": [
+      109.8,
+      164.1
+     ]
+    },
+    "Berserk 4.7 HCE": {
+     "wins": 91,
+     "draws": 92,
+     "losses": 17,
+     "pentanomial": [
+      0,
+      3,
+      27,
+      63,
+      7
+     ],
+     "elo": 134.9,
+     "ci95": [
+      110.2,
+      159.7
+     ]
+    },
+    "Ethereal 12.50": {
+     "wins": 140,
+     "draws": 57,
+     "losses": 3,
+     "pentanomial": [
+      0,
+      0,
+      4,
+      55,
+      41
+     ],
+     "elo": 291.3,
+     "ci95": [
+      255.1,
+      327.5
+     ]
+    },
+    "Xiphos 0.6": {
+     "wins": 137,
+     "draws": 62,
+     "losses": 1,
+     "pentanomial": [
+      0,
+      0,
+      2,
+      60,
+      38
+     ],
+     "elo": 288.0,
+     "ci95": [
+      254.9,
+      321.2
+     ]
+    },
+    "Weiss 2.0": {
+     "wins": 154,
+     "draws": 45,
+     "losses": 1,
+     "pentanomial": [
+      0,
+      0,
+      1,
+      45,
+      54
+     ],
+     "elo": 350.2,
+     "ci95": [
+      307.0,
+      393.4
+     ]
+    }
+   },
+   "time_forfeits": 3
+  }
+ }
+}

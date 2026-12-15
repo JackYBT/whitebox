@@ -1,0 +1,442 @@
+diff -ruN a/src/movepick.h b/src/movepick.h
+--- a/src/movepick.h
++++ b/src/movepick.h
+@@ -29,6 +29,9 @@
+ 
+ namespace Stockfish {
+ 
++constexpr int PAWN_CORR_LIMIT = 1024;  // correction-history range (Stockfish 19)
++constexpr int PAWN_CORR_SIZE  = 16384; // pawn-key buckets
++
+ /// StatsEntry stores the stat table value. It is usually a number but could
+ /// be a move or even a nested history. We use a class instead of naked value
+ /// to directly call history update operator<<() on the entry so to use stats
+@@ -98,6 +101,9 @@
+ 
+ /// PieceToHistory is like ButterflyHistory but is addressed by a move's [piece][to]
+ using PieceToHistory = Stats<int16_t, 29952, PIECE_NB, SQUARE_NB>;
++
++/// Continuation correction history entry (Stockfish 19): static-eval error by [piece][to] of a later move
++using CorrectionPieceToHistory = Stats<int16_t, PAWN_CORR_LIMIT, PIECE_NB, SQUARE_NB>;
+ 
+ /// ContinuationHistory is the combined history of a given pair of moves, usually
+ /// the current one given a previous one. The nested history table is based on
+diff -ruN a/src/position.cpp b/src/position.cpp
+--- a/src/position.cpp
++++ b/src/position.cpp
+@@ -370,7 +370,8 @@
+ 
+ void Position::set_state() const {
+ 
+-  st->key = st->materialKey = 0;
++  st->key = st->materialKey = st->minorKey = 0;
++  st->nonPawnKey[WHITE] = st->nonPawnKey[BLACK] = 0;
+   st->pawnKey = Zobrist::noPawns;
+   st->nonPawnMaterial[WHITE] = st->nonPawnMaterial[BLACK] = VALUE_ZERO;
+   st->kpsq[WHITE] = st->kpsq[BLACK] = SCORE_ZERO;
+@@ -385,6 +386,13 @@
+       Piece pc = piece_on(s);
+       st->key ^= Zobrist::psq[pc][s];
+ 
++      if (type_of(pc) != PAWN)
++      {
++          st->nonPawnKey[color_of(pc)] ^= Zobrist::psq[pc][s];
++          if (type_of(pc) == KNIGHT || type_of(pc) == BISHOP)
++              st->minorKey ^= Zobrist::psq[pc][s];
++      }
++
+       if (type_of(pc) == PAWN)
+           st->pawnKey ^= Zobrist::psq[pc][s];
+ 
+@@ -775,6 +783,7 @@
+       }
+ 
+       k ^= Zobrist::psq[captured][rfrom] ^ Zobrist::psq[captured][rto];
++      st->nonPawnKey[us] ^= Zobrist::psq[captured][rfrom] ^ Zobrist::psq[captured][rto];
+       captured = NO_PIECE;
+   }
+ 
+@@ -800,7 +809,12 @@
+           st->pawnKey ^= Zobrist::psq[captured][capsq];
+       }
+       else
++      {
+           st->nonPawnMaterial[them] -= PieceValue[MG][captured];
++          st->nonPawnKey[them] ^= Zobrist::psq[captured][capsq];
++          if (type_of(captured) == KNIGHT || type_of(captured) == BISHOP)
++              st->minorKey ^= Zobrist::psq[captured][capsq];
++      }
+ 
+       if (Eval::useNNUE)
+       {
+@@ -828,6 +842,12 @@
+ 
+   // Update hash key
+   k ^= Zobrist::psq[pc][from] ^ Zobrist::psq[pc][to];
++  if (type_of(pc) != PAWN)
++  {
++      st->nonPawnKey[us] ^= Zobrist::psq[pc][from] ^ Zobrist::psq[pc][to];
++      if (type_of(pc) == KNIGHT || type_of(pc) == BISHOP)
++          st->minorKey ^= Zobrist::psq[pc][from] ^ Zobrist::psq[pc][to];
++  }
+ 
+   // Reset en passant square
+   if (st->epSquare != SQ_NONE)
+@@ -908,6 +928,10 @@
+           st->pawnKey ^= Zobrist::psq[pc][to];
+           st->materialKey ^=  Zobrist::psq[promotion][pieceCount[promotion]-1]
+                             ^ Zobrist::psq[pc][pieceCount[pc]];
++
++          st->nonPawnKey[us] ^= Zobrist::psq[promotion][to];
++          if (type_of(promotion) == KNIGHT || type_of(promotion) == BISHOP)
++              st->minorKey ^= Zobrist::psq[promotion][to];
+ 
+           // Update material
+           st->nonPawnMaterial[us] += PieceValue[MG][promotion];
+diff -ruN a/src/position.h b/src/position.h
+--- a/src/position.h
++++ b/src/position.h
+@@ -46,6 +46,8 @@
+   // Copied when making a move
+   Key    pawnKey;
+   Key    materialKey;
++  Key    minorKey;              // knights and bishops of both colours (for correction history)
++  Key    nonPawnKey[COLOR_NB];  // each side's pieces other than pawns, king included (for correction history)
+   Value  nonPawnMaterial[COLOR_NB];
+   int    castlingRights;
+   int    rule50;
+@@ -157,6 +159,8 @@
+   Key key() const;
+   Key key_after(Move m) const;
+   Key material_key() const;
++  Key minor_key() const { return st->minorKey; }
++  Key non_pawn_key(Color c) const { return st->nonPawnKey[c]; }
+   Key pawn_key() const;
+ 
+   // Other properties of the position
+diff -ruN a/src/search.cpp b/src/search.cpp
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -39,6 +39,53 @@
+ 
+ namespace Stockfish {
+ 
++namespace {
++
++  // Static evaluation correction history (Stockfish 19): the search keeps running records of how far search results
++  // land from the static evaluation, per side to move and per (a) pawn structure, (b) placement of all knights and
++  // bishops, (c) placement of each side's pieces other than pawns (king included), and (d) the last move as seen
++  // from two and four plies earlier, and adds the weighted sum to the static evaluation that search uses.
++  // evaluate() itself is unchanged. Weights and update rates are Stockfish 19's.
++
++  int correction_value(const Thread* th, const Position& pos, const Search::Stack* ss) {
++    const Color us = pos.side_to_move();
++    int cv =  15341 * int(th->pawnCorrectionHistory[pos.pawn_key() & (PAWN_CORR_SIZE - 1)][us])
++            + 10569 * int(th->minorCorrectionHistory[pos.minor_key() & (PAWN_CORR_SIZE - 1)][us])
++            + 12906 * (  int(th->nonPawnCorrectionHistory[WHITE][pos.non_pawn_key(WHITE) & (PAWN_CORR_SIZE - 1)][us])
++                       + int(th->nonPawnCorrectionHistory[BLACK][pos.non_pawn_key(BLACK) & (PAWN_CORR_SIZE - 1)][us]));
++    const Move m = (ss-1)->currentMove;
++    if (is_ok(m))
++    {
++        const Square to = to_sq(m);
++        cv += 8761 * (  int((*(ss-2)->continuationCorrectionHistory)[pos.piece_on(to)][to])
++                      + int((*(ss-4)->continuationCorrectionHistory)[pos.piece_on(to)][to]));
++    }
++    else
++        cv += 64049;
++    return cv;
++  }
++
++  Value to_corrected_static_eval(Value v, int cv) {
++    return std::clamp(Value(v + cv / 131072), VALUE_TB_LOSS_IN_MAX_PLY + 1, VALUE_TB_WIN_IN_MAX_PLY - 1);
++  }
++
++  void update_correction_history(Thread* th, const Position& pos, const Search::Stack* ss, int bonus) {
++    const Color us = pos.side_to_move();
++    th->pawnCorrectionHistory[pos.pawn_key() & (PAWN_CORR_SIZE - 1)][us] << bonus;
++    th->minorCorrectionHistory[pos.minor_key() & (PAWN_CORR_SIZE - 1)][us] << bonus * 150 / 128;
++    th->nonPawnCorrectionHistory[WHITE][pos.non_pawn_key(WHITE) & (PAWN_CORR_SIZE - 1)][us] << bonus * 186 / 128;
++    th->nonPawnCorrectionHistory[BLACK][pos.non_pawn_key(BLACK) & (PAWN_CORR_SIZE - 1)][us] << bonus * 186 / 128;
++    const Move m = (ss-1)->currentMove;
++    if (is_ok(m))
++    {
++        const Square to = to_sq(m);
++        const Piece pc = pos.piece_on(to);
++        (*(ss-2)->continuationCorrectionHistory)[pc][to] << bonus * 130 / 128;
++        (*(ss-4)->continuationCorrectionHistory)[pc][to] << bonus * 70 / 128;
++    }
++  }
++}
++
+ namespace Search {
+ 
+   LimitsType Limits;
+@@ -281,6 +328,7 @@
+   for (int i = 7; i > 0; --i)
+   {
+       (ss-i)->continuationHistory = &this->continuationHistory[0][0][NO_PIECE][0]; // Use as a sentinel
++      (ss-i)->continuationCorrectionHistory = &this->continuationCorrectionHistory[NO_PIECE][0];
+       (ss-i)->staticEval = VALUE_NONE;
+   }
+ 
+@@ -546,6 +594,7 @@
+     Move ttMove, move, excludedMove, bestMove;
+     Depth extension, newDepth;
+     Value bestValue, value, ttValue, eval, maxValue, probCutBeta;
++    Value unadjustedStaticEval = VALUE_NONE;
+     bool givesCheck, improving, priorCapture, singularQuietLMR;
+     bool capture, moveCountPruning, ttCapture;
+     Piece movedPiece;
+@@ -704,6 +753,9 @@
+     CapturePieceToHistory& captureHistory = thisThread->captureHistory;
+ 
+     // Step 6. Static evaluation of the position
++    const int correctionValue = correction_value(thisThread, pos, ss);
++    // Size of the correction in eval units; Stockfish 19 treats it as evaluation uncertainty
++    const int corrAbs = std::abs(correctionValue) / 131072;
+     if (ss->inCheck)
+     {
+         // Skip early pruning when in check
+@@ -716,17 +768,19 @@
+     {
+         // Providing the hint that this node's accumulator will be used often brings significant Elo gain (13 Elo)
+         Eval::NNUE::hint_common_parent_position(pos);
+-        eval = ss->staticEval;
++        unadjustedStaticEval = eval = ss->staticEval;
+     }
+     else if (ss->ttHit)
+     {
+         // Never assume anything about values stored in TT
+-        ss->staticEval = eval = tte->eval();
+-        if (eval == VALUE_NONE)
+-            ss->staticEval = eval = evaluate(pos);
++        unadjustedStaticEval = tte->eval();
++        if (unadjustedStaticEval == VALUE_NONE)
++            unadjustedStaticEval = evaluate(pos);
+         else if (PvNode)
+             Eval::NNUE::hint_common_parent_position(pos);
+ 
++        ss->staticEval = eval = to_corrected_static_eval(unadjustedStaticEval, correctionValue);
++
+         // ttValue can be used as a better position evaluation (~7 Elo)
+         if (    ttValue != VALUE_NONE
+             && (tte->bound() & (ttValue > eval ? BOUND_LOWER : BOUND_UPPER)))
+@@ -734,9 +788,10 @@
+     }
+     else
+     {
+-        ss->staticEval = eval = evaluate(pos);
+-        // Save static evaluation into transposition table
+-        tte->save(posKey, VALUE_NONE, ss->ttPv, BOUND_NONE, DEPTH_NONE, MOVE_NONE, eval);
++        unadjustedStaticEval = evaluate(pos);
++        ss->staticEval = eval = to_corrected_static_eval(unadjustedStaticEval, correctionValue);
++        // Save static evaluation into transposition table (as it was before correction history)
++        tte->save(posKey, VALUE_NONE, ss->ttPv, BOUND_NONE, DEPTH_NONE, MOVE_NONE, unadjustedStaticEval);
+     }
+ 
+     // Use static evaluation difference to improve quiet move ordering (~4 Elo)
+@@ -769,7 +824,7 @@
+     // The depth condition is important for mate finding.
+     if (   !ss->ttPv
+         &&  depth < 9
+-        &&  eval - futility_margin(depth, improving) - (ss-1)->statScore / TP::FutStatDiv >= beta
++        &&  eval - futility_margin(depth, improving) - (ss-1)->statScore / TP::FutStatDiv - corrAbs * 2 / 3 >= beta
+         &&  eval >= beta
+         &&  eval < 24923) // larger than VALUE_KNOWN_WIN, but smaller than TB wins
+         return eval;
+@@ -792,6 +847,7 @@
+ 
+         ss->currentMove = MOVE_NULL;
+         ss->continuationHistory = &thisThread->continuationHistory[0][0][NO_PIECE][0];
++        ss->continuationCorrectionHistory = &thisThread->continuationCorrectionHistory[NO_PIECE][0];
+ 
+         pos.do_null_move(st);
+ 
+@@ -867,6 +923,7 @@
+                                                                           [true]
+                                                                           [pos.moved_piece(move)]
+                                                                           [to_sq(move)];
++                ss->continuationCorrectionHistory = &thisThread->continuationCorrectionHistory[pos.moved_piece(move)][to_sq(move)];
+ 
+                 pos.do_move(move, st);
+ 
+@@ -882,7 +939,7 @@
+                 if (value >= probCutBeta)
+                 {
+                     // Save ProbCut data into transposition table
+-                    tte->save(posKey, value_to_tt(value, ss->ply), ss->ttPv, BOUND_LOWER, depth - 3, move, ss->staticEval);
++                    tte->save(posKey, value_to_tt(value, ss->ply), ss->ttPv, BOUND_LOWER, depth - 3, move, unadjustedStaticEval);
+                     return value;
+                 }
+             }
+@@ -1078,7 +1135,7 @@
+ 
+                   // Avoid search explosion by limiting the number of double extensions
+                   if (  !PvNode
+-                      && value < singularBeta - 21
++                      && value < singularBeta - 21 + corrAbs * 2 / 3
+                       && ss->doubleExtensions <= 11)
+                   {
+                       extension = 2;
+@@ -1092,7 +1149,16 @@
+               // that multiple moves fail high, and we can prune the whole subtree by returning
+               // a soft bound.
+               else if (singularBeta >= beta)
++              {
++                  // Stockfish 19 also learns the static-evaluation error from a multi-cut
++                  if (!ss->inCheck && value > ss->staticEval)
++                  {
++                      int bonus = std::clamp(int(value - ss->staticEval) * singularDepth * 177 / 1024,
++                                             -PAWN_CORR_LIMIT / 4, PAWN_CORR_LIMIT / 4);
++                      update_correction_history(thisThread, pos, ss, bonus);
++                  }
+                   return singularBeta;
++              }
+ 
+               // If the eval of ttMove is greater than beta, we reduce it (negative extension) (~7 Elo)
+               else if (ttValue >= beta)
+@@ -1133,6 +1199,7 @@
+                                                                 [capture]
+                                                                 [movedPiece]
+                                                                 [to_sq(move)];
++      ss->continuationCorrectionHistory = &thisThread->continuationCorrectionHistory[movedPiece][to_sq(move)];
+ 
+       // Step 16. Make the move
+       pos.do_move(move, st, givesCheck);
+@@ -1178,7 +1245,9 @@
+                      - 4006;
+ 
+       // Decrease/increase reduction for moves with a good/bad history (~25 Elo)
+-      r -= ss->statScore / (11124 + 4740 * (depth > 5 && depth < 22));
++      // and reduce less when the correction history says the static evaluation is unreliable (Stockfish 19)
++      const int lmrDivisor = 11124 + 4740 * (depth > 5 && depth < 22);
++      r -= (ss->statScore + corrAbs * lmrDivisor / 206) / lmrDivisor;
+ 
+       // Step 17. Late moves reduction / extension (LMR, ~117 Elo)
+       // We use various heuristics for the sons of a node after the first son has
+@@ -1389,8 +1458,19 @@
+         tte->save(posKey, value_to_tt(bestValue, ss->ply), ss->ttPv,
+                   bestValue >= beta ? BOUND_LOWER :
+                   PvNode && bestMove ? BOUND_EXACT : BOUND_UPPER,
+-                  depth, bestMove, ss->staticEval);
++                  depth, bestMove, unadjustedStaticEval);
+ 
++    // Update the correction history if the best move is not a capture and the error direction matches
++    // whether we are above or below the static evaluation (Stockfish 19 rule).
++    if (   !ss->inCheck
++        && !(bestMove && pos.capture(bestMove))
++        && (bestValue > ss->staticEval) == bool(bestMove))
++    {
++        int bonus = std::clamp(int(bestValue - ss->staticEval) * depth * (bestMove ? 12 : 18) / 128,
++                               -PAWN_CORR_LIMIT / 4, PAWN_CORR_LIMIT / 4);
++        update_correction_history(thisThread, pos, ss, 1061 * bonus / 1024);
++    }
++
+     assert(bestValue > -VALUE_INFINITE && bestValue < VALUE_INFINITE);
+ 
+     return bestValue;
+@@ -1419,6 +1499,7 @@
+     Move ttMove, move, bestMove;
+     Depth ttDepth;
+     Value bestValue, value, ttValue, futilityValue, futilityBase;
++    Value unadjustedStaticEval = VALUE_NONE;
+     bool pvHit, givesCheck, capture;
+     int moveCount;
+ 
+@@ -1469,18 +1550,25 @@
+         if (ss->ttHit)
+         {
+             // Never assume anything about values stored in TT
+-            if ((ss->staticEval = bestValue = tte->eval()) == VALUE_NONE)
+-                ss->staticEval = bestValue = evaluate(pos);
++            if ((unadjustedStaticEval = tte->eval()) == VALUE_NONE)
++                unadjustedStaticEval = evaluate(pos);
++            ss->staticEval = bestValue =
++                to_corrected_static_eval(unadjustedStaticEval, correction_value(thisThread, pos, ss));
+ 
+             // ttValue can be used as a better position evaluation (~13 Elo)
+             if (    ttValue != VALUE_NONE
+                 && (tte->bound() & (ttValue > bestValue ? BOUND_LOWER : BOUND_UPPER)))
+                 bestValue = ttValue;
+         }
++        else if ((ss-1)->currentMove != MOVE_NULL)
++        {
++            unadjustedStaticEval = evaluate(pos);
++            ss->staticEval = bestValue =
++                to_corrected_static_eval(unadjustedStaticEval, correction_value(thisThread, pos, ss));
++        }
+         else
+             // In case of null move search use previous static eval with a different sign
+-            ss->staticEval = bestValue = (ss-1)->currentMove != MOVE_NULL ? evaluate(pos)
+-                                                                          : -(ss-1)->staticEval;
++            ss->staticEval = bestValue = unadjustedStaticEval = -(ss-1)->staticEval;
+ 
+         // Stand pat. Return immediately if static value is at least beta
+         if (bestValue >= beta)
+@@ -1488,7 +1576,7 @@
+             // Save gathered info in transposition table
+             if (!ss->ttHit)
+                 tte->save(posKey, value_to_tt(bestValue, ss->ply), false, BOUND_LOWER,
+-                          DEPTH_NONE, MOVE_NONE, ss->staticEval);
++                          DEPTH_NONE, MOVE_NONE, unadjustedStaticEval);
+ 
+             return bestValue;
+         }
+@@ -1583,6 +1671,7 @@
+                                                                   [capture]
+                                                                   [pos.moved_piece(move)]
+                                                                   [to_sq(move)];
++        ss->continuationCorrectionHistory = &thisThread->continuationCorrectionHistory[pos.moved_piece(move)][to_sq(move)];
+ 
+         quietCheckEvasions += !capture && ss->inCheck;
+ 
+@@ -1626,7 +1715,7 @@
+     // Save gathered info in transposition table
+     tte->save(posKey, value_to_tt(bestValue, ss->ply), pvHit,
+               bestValue >= beta ? BOUND_LOWER : BOUND_UPPER,
+-              ttDepth, bestMove, ss->staticEval);
++              ttDepth, bestMove, unadjustedStaticEval);
+ 
+     assert(bestValue > -VALUE_INFINITE && bestValue < VALUE_INFINITE);
+ 
+diff -ruN a/src/search.h b/src/search.h
+--- a/src/search.h
++++ b/src/search.h
+@@ -39,6 +39,7 @@
+ struct Stack {
+   Move* pv;
+   PieceToHistory* continuationHistory;
++  CorrectionPieceToHistory* continuationCorrectionHistory;
+   int ply;
+   Move currentMove;
+   Move excludedMove;
+diff -ruN a/src/thread.cpp b/src/thread.cpp
+--- a/src/thread.cpp
++++ b/src/thread.cpp
+@@ -60,6 +60,12 @@
+   counterMoves.fill(MOVE_NONE);
+   mainHistory.fill(0);
+   captureHistory.fill(0);
++  pawnCorrectionHistory.fill(0);
++  minorCorrectionHistory.fill(0);
++  nonPawnCorrectionHistory.fill(0);
++  for (auto& pcHist : continuationCorrectionHistory)
++      for (auto& h : pcHist)
++          h.fill(0);
+ 
+   for (bool inCheck : { false, true })
+       for (StatsType c : { NoCaptures, Captures })
+diff -ruN a/src/thread.h b/src/thread.h
+--- a/src/thread.h
++++ b/src/thread.h
+@@ -73,6 +73,10 @@
+   ButterflyHistory mainHistory;
+   CapturePieceToHistory captureHistory;
+   ContinuationHistory continuationHistory[2][2];
++  Stats<int16_t, PAWN_CORR_LIMIT, PAWN_CORR_SIZE, COLOR_NB> pawnCorrectionHistory;
++  Stats<int16_t, PAWN_CORR_LIMIT, PAWN_CORR_SIZE, COLOR_NB> minorCorrectionHistory;
++  Stats<int16_t, PAWN_CORR_LIMIT, COLOR_NB, PAWN_CORR_SIZE, COLOR_NB> nonPawnCorrectionHistory;
++  CorrectionPieceToHistory continuationCorrectionHistory[PIECE_NB][SQUARE_NB];
+ };
+ 
+ 
